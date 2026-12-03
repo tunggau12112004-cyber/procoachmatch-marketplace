@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ProCoachMatch AI — Ghép đôi Coach & 1-1 Coaching OS</title>
+  <title>ProCoachMatch AI — Sảnh HLV & Hệ điều hành 1-1</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -140,7 +140,7 @@
         </div>
       </section>
 
-      <!-- 2. DANH SÁCH 6 HLV MẪU + CHỨNG CHỈ + SO SÁNH -->
+      <!-- 2. DANH SÁCH 6 HLV + KÉO THẢ ẢNH CẠNH THÀNH TÍCH + SO SÁNH -->
       <section id="matching-section" class="space-y-4">
         <div class="flex flex-wrap items-end justify-between gap-3">
           <div>
@@ -1022,9 +1022,9 @@
         id: "coach_liem_luu",
         name: "Liêm Lưu",
         email: "liemluu.pro@gmail.com",
-        levelVi: "IFBB Pro Thể hình đầu tiên của VN",
-        levelEn: "First Vietnamese IFBB Pro Bodybuilder",
-        certTitle: "IFBB Pro Card • Bằng Dinh dưỡng Thể thao",
+        achievementsVi: "IFBB Pro Thể hình đầu tiên của Việt Nam • Bằng Dinh dưỡng Thể thao",
+        achievementsEn: "First Vietnamese IFBB Pro Bodybuilder • Sports Nutrition Credential",
+        certTitle: "IFBB Pro Card • Dinh dưỡng Thể thao",
         certStatus: "verified",
         certFileName: "liem-luu-ifbb-pro.jpg",
         avatarDataUrl: "",
@@ -1047,8 +1047,8 @@
         id: "coach_vu_minh_hieu",
         name: "Vũ Minh Hiếu",
         email: "vuminhhieu.ifbbpro@gmail.com",
-        levelVi: "IFBB Pro Men's Physique",
-        levelEn: "IFBB Pro Men's Physique",
+        achievementsVi: "IFBB Pro Men's Physique",
+        achievementsEn: "IFBB Pro Men's Physique",
         certTitle: "IFBB Pro Card Men's Physique",
         certStatus: "verified",
         certFileName: "vu-minh-hieu-pro.jpg",
@@ -1072,8 +1072,8 @@
         id: "coach_hoang_hai_dang",
         name: "Hoàng Hải Đăng",
         email: "hoanghaidang.ifbbpro@gmail.com",
-        levelVi: "IFBB Pro Men's Physique",
-        levelEn: "IFBB Pro Men's Physique",
+        achievementsVi: "IFBB Pro Men's Physique",
+        achievementsEn: "IFBB Pro Men's Physique",
         certTitle: "IFBB Pro Card Men's Physique",
         certStatus: "verified",
         certFileName: "hoang-hai-dang-pro.jpg",
@@ -1097,9 +1097,9 @@
         id: "coach_le_trung_chinh",
         name: "Lê Trung Chính",
         email: "letrungchinh.pro@gmail.com",
-        levelVi: "7x IFBB Pro • 10 điểm Mr. Olympia Qualifier",
-        levelEn: "7x IFBB Pro • 10-Pt Olympia Qualifier",
-        certTitle: "7x IFBB Pro Card • 10 Points Olympia Qualifier",
+        achievementsVi: "7 IFBB Pro • 10 điểm Mr. Olympia Qualifier",
+        achievementsEn: "7x IFBB Pro • 10 Points Mr. Olympia Qualifier",
+        certTitle: "7 IFBB Pro • 10 Points Olympia Qualifier",
         certStatus: "verified",
         certFileName: "le-trung-chinh-olympia.jpg",
         avatarDataUrl: "",
@@ -1122,9 +1122,9 @@
         id: "coach_pham_van_mach",
         name: "Phạm Văn Mách",
         email: "phamvanmach.champ@gmail.com",
-        levelVi: "Kiện tướng Thể hình Quốc gia & Thế giới",
-        levelEn: "National & World Bodybuilding Champion",
-        certTitle: "Huy chương Vàng Quốc gia & Thế giới • HLV Thể hình",
+        achievementsVi: "Kiện tướng Thể hình Quốc gia & Thế giới",
+        achievementsEn: "National & World Bodybuilding Champion",
+        certTitle: "Kiện tướng Thể hình Quốc gia • HLV Thể hình",
         certStatus: "verified",
         certFileName: "pham-van-mach-champ.jpg",
         avatarDataUrl: "",
@@ -1147,9 +1147,9 @@
         id: "coach_tran_minh",
         name: "Trần Minh",
         email: "tranminh.nasm@gmail.com",
-        levelVi: "HLV Chứng chỉ NASM-CPT",
-        levelEn: "NASM-CPT Certified Coach",
-        certTitle: "NASM-CPT • Corrective Exercise Specialization",
+        achievementsVi: "HLV Chứng chỉ NASM-CPT • Nền tảng & Phục hồi",
+        achievementsEn: "NASM-CPT Certified • Foundation & Recovery",
+        certTitle: "NASM-CPT • Corrective Exercise",
         certStatus: "verified",
         certFileName: "tran-minh-nasm.pdf",
         avatarDataUrl: "",
@@ -1172,7 +1172,6 @@
 
     let pendingCertUploadDataUrl = "";
     let pendingCertUploadFileName = "";
-
     let supabaseClient = null;
     let currentUser = null;
     let currentProfile = null;
@@ -1214,8 +1213,78 @@
     function toast(msg) { const el = document.getElementById("toast-banner"); el.textContent = msg; el.classList.add("show"); clearTimeout(window.__t); window.__t = setTimeout(() => el.classList.remove("show"), 4200); }
     function scrollToSection(id) { document.getElementById(id)?.scrollIntoView({ behavior: "smooth" }); }
 
+    function compressImageFile(file, maxDim = 900, quality = 0.82) {
+      return new Promise((resolve) => {
+        const rd = new FileReader();
+        rd.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            let { width, height } = img;
+            if (width > maxDim || height > maxDim) {
+              if (width > height) { height = Math.round((height * maxDim) / width); width = maxDim; }
+              else { width = Math.round((width * maxDim) / height); height = maxDim; }
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = width; canvas.height = height;
+            canvas.getContext("2d").drawImage(img, 0, 0, width, height);
+            const compressedDataUrl = canvas.toDataURL("image/jpeg", quality);
+            resolve({ mimeType: "image/jpeg", dataUrl: compressedDataUrl, base64: compressedDataUrl.split(",")[1] });
+          };
+          img.src = rd.result;
+        };
+        rd.readAsDataURL(file);
+      });
+    }
+
+    async function attachPhotoToCoach(coachId, file) {
+      if (!file || !file.type.startsWith("image/")) {
+        return toast(currentLang === "vi" ? "Hãy chọn hoặc kéo thả file ảnh (JPG, PNG, WEBP)." : "Please pick or drop an image file.");
+      }
+      const compressed = await compressImageFile(file, 900, 0.84);
+      const coach = COACH_DIRECTORY.find(x => x.id === coachId);
+      if (!coach) return;
+      coach.avatarDataUrl = compressed.dataUrl;
+      coach.certFileName = file.name;
+      renderCoachMarketplace();
+      renderCompareTable();
+      toast(currentLang === "vi" ? `Đã gắn ảnh cho ${coach.name}` : `Attached photo for ${coach.name}`);
+    }
+
+    function handleCoachPhotoDragOver(e, el) {
+      e.preventDefault();
+      e.stopPropagation();
+      if (e.dataTransfer) e.dataTransfer.dropEffect = "copy";
+      el.classList.add("border-[#d4ff00]", "bg-[#18181d]");
+    }
+
+    function handleCoachPhotoDragLeave(e, el) {
+      e.stopPropagation();
+      el.classList.remove("border-[#d4ff00]", "bg-[#18181d]");
+    }
+
+    async function handleCoachPhotoDrop(e, coachId, el) {
+      e.preventDefault();
+      e.stopPropagation();
+      el.classList.remove("border-[#d4ff00]", "bg-[#18181d]");
+      const files = Array.from(e.dataTransfer?.files || []);
+      const imgFile = files.find(f => f.type.startsWith("image/")) || files[0];
+      if (imgFile) await attachPhotoToCoach(coachId, imgFile);
+    }
+
+    function triggerCoachPhotoUpload(coachId, e) {
+      e.stopPropagation();
+      const input = document.createElement("input");
+      input.type = "file";
+      input.accept = "image/*";
+      input.onchange = async (ev) => {
+        const file = ev.target.files?.[0];
+        if (file) await attachPhotoToCoach(coachId, file);
+      };
+      input.click();
+    }
+
     function populateCoachDropdowns() {
-      const optionsHtml = COACH_DIRECTORY.map(c => `<option value="${esc(c.email)}">${esc(c.name)} — ${esc(currentLang === "vi" ? c.levelVi : c.levelEn)}</option>`).join("");
+      const optionsHtml = COACH_DIRECTORY.map(c => `<option value="${esc(c.email)}">${esc(c.name)} — ${esc(currentLang === "vi" ? c.achievementsVi : c.achievementsEn)}</option>`).join("");
       const aSel = document.getElementById("auth-coach-select");
       const oSel = document.getElementById("oauth-coach-select");
       const cSel = document.getElementById("cert-coach-select");
@@ -1287,35 +1356,15 @@
       toast(currentLang === "vi" ? `Đã cập nhật chứng chỉ & huy hiệu cho ${c.name}` : `Updated certificate & badge for ${c.name}`);
     }
 
-    function triggerCoachPhotoUpload(coachId, e) {
-      e.stopPropagation();
-      const input = document.createElement("input");
-      input.type = "file";
-      input.accept = "image/*";
-      input.onchange = async (ev) => {
-        const f = ev.target.files?.[0];
-        if (!f) return;
-        const compressed = await compressImageFile(f, 800, 0.82);
-        const c = COACH_DIRECTORY.find(x => x.id === coachId);
-        if (c) {
-          c.avatarDataUrl = compressed.dataUrl;
-          c.certFileName = f.name;
-          renderCoachMarketplace();
-          toast(currentLang === "vi" ? `Đã gắn ảnh cho ${c.name}` : `Attached photo for ${c.name}`);
-        }
-      };
-      input.click();
-    }
-
     function getCertBadgeHtml(status) {
       const isVi = currentLang === "vi";
       if (status === "verified") {
-        return `<span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[10px] font-bold">✓ ${isVi ? "Đã xác minh chứng chỉ" : "Verified Credential"}</span>`;
+        return `<span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[10px] font-bold">✓ ${isVi ? "Đã xác minh" : "Verified"}</span>`;
       }
       if (status === "pending") {
-        return `<span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 text-[10px] font-bold">⏳ ${isVi ? "Chờ kiểm duyệt" : "Pending Verification"}</span>`;
+        return `<span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 text-[10px] font-bold">⏳ ${isVi ? "Chờ duyệt" : "Pending"}</span>`;
       }
-      return `<span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/40 text-[10px] font-bold">! ${isVi ? "Cần bổ sung" : "Needs Review"}</span>`;
+      return `<span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/40 text-[10px] font-bold">! ${isVi ? "Cần bổ sung" : "Review"}</span>`;
     }
 
     function openLegalModal(type) {
@@ -1362,7 +1411,7 @@
       populateCoachDropdowns();
       renderCoachMarketplace();
       renderCompareTable();
-      if (currentProfile) renderWorkspace();
+      renderWorkspace();
     }
 
     function renderRestTimer() {
@@ -1440,7 +1489,7 @@
             </tr>
           </thead>
           <tbody>
-            <tr><td class="excel-cell text-zinc-400">${isVi ? "Chứng chỉ & Trạng thái" : "Credential & Status"}</td>${selected.map(c => `<td class="excel-cell text-emerald-300 font-semibold">${esc(c.certTitle)} (${c.certStatus})</td>`).join("")}</tr>
+            <tr><td class="excel-cell text-zinc-400">${isVi ? "Thành tích & Chứng chỉ" : "Achievements & Certs"}</td>${selected.map(c => `<td class="excel-cell text-emerald-300 font-semibold">${esc(isVi ? c.achievementsVi : c.achievementsEn)}</td>`).join("")}</tr>
             <tr><td class="excel-cell text-zinc-400">${isVi ? "Học phí tháng" : "Monthly Plan"}</td>${selected.map(c => `<td class="excel-cell text-[#d4ff00] font-bold">${esc(isVi ? c.priceVi : c.priceEn)}</td>`).join("")}</tr>
             <tr><td class="excel-cell text-zinc-400">${isVi ? "Tuần tập thử" : "7-Day Trial"}</td>${selected.map(c => `<td class="excel-cell text-white font-semibold">${esc(isVi ? c.trialVi : c.trialEn)}</td>`).join("")}</tr>
             <tr><td class="excel-cell text-zinc-400">${isVi ? "Slot trống / Phản hồi" : "Slots / Response"}</td>${selected.map(c => `<td class="excel-cell">${c.slotsLeft} slots • ${esc(c.responseTime)}</td>`).join("")}</tr>
@@ -1456,39 +1505,45 @@
 
       document.getElementById("coach-marketplace-grid").innerHTML = ranked.map(c => {
         const isCompared = compareCoachIds.includes(c.id);
-        const levelText = isVi ? c.levelVi : c.levelEn;
+        const achText = isVi ? c.achievementsVi : c.achievementsEn;
         const priceText = isVi ? c.priceVi : c.priceEn;
         const trialText = isVi ? c.trialVi : c.trialEn;
         const descText = isVi ? c.descVi : c.descEn;
         const proofText = isVi ? c.proofVi : c.proofEn;
 
-        const avatarBlock = c.avatarDataUrl
-          ? `<img src="${c.avatarDataUrl}" alt="${esc(c.name)}" class="w-full h-44 object-cover rounded-xl border border-zinc-800" />`
-          : `<div class="w-full h-44 rounded-xl bg-[#0a0a0c] border border-dashed border-zinc-700 flex flex-col items-center justify-center p-3 text-center gap-1.5">
-               <span class="px-2.5 py-0.5 rounded bg-[#d4ff00]/15 text-[#d4ff00] text-[10px] font-bold uppercase">${esc(levelText)}</span>
-               <span class="text-xs font-bold text-white">${esc(c.name)}</span>
-               <span class="text-[11px] text-zinc-400">${isVi ? "Chưa gắn ảnh — bấm nút Gắn ảnh để chọn ảnh HLV" : "No photo attached — click Attach Photo to pick image"}</span>
-             </div>`;
-
         return `
           <div class="panel rounded-xl p-4 flex flex-col justify-between gap-4 border ${isCompared ? 'border-[#d4ff00]' : 'border-zinc-800 hover:border-[#d4ff00]/60'} transition">
-            <div class="space-y-2.5">
-              <div class="relative">
-                ${avatarBlock}
-                <button type="button" onclick="triggerCoachPhotoUpload('${c.id}', event)" class="mt-2 w-full py-1.5 rounded-lg bg-[#18181d] hover:bg-zinc-800 border border-zinc-700 text-[11px] text-zinc-200 font-semibold cursor-pointer">
-                  ${isVi ? (c.avatarDataUrl ? "Đổi ảnh HLV" : "+ Gắn ảnh HLV từ máy") : (c.avatarDataUrl ? "Change Coach Photo" : "+ Attach Coach Photo")}
-                </button>
-              </div>
+            <div class="space-y-3">
+              <!-- ẢNH BÊN TRÁI + THÀNH TÍCH & CHỨNG CHỈ BÊN PHẢI -->
+              <div class="grid grid-cols-12 gap-3 items-stretch">
+                <div
+                  ondragover="handleCoachPhotoDragOver(event, this)"
+                  ondragleave="handleCoachPhotoDragLeave(event, this)"
+                  ondrop="handleCoachPhotoDrop(event, '${c.id}', this)"
+                  onclick="triggerCoachPhotoUpload('${c.id}', event)"
+                  class="col-span-5 min-h-[148px] rounded-xl bg-[#0a0a0c] border border-dashed border-zinc-700 hover:border-[#d4ff00]/70 overflow-hidden flex flex-col items-center justify-center p-2 text-center cursor-pointer transition"
+                >
+                  ${c.avatarDataUrl
+                    ? `<img src="${c.avatarDataUrl}" alt="${esc(c.name)}" class="w-full h-full object-cover rounded-lg" />`
+                    : `<span class="text-[11px] font-bold text-white leading-snug">${esc(c.name)}</span>
+                       <span class="text-[10px] text-[#d4ff00] mt-1">${isVi ? "Kéo thả hoặc bấm chọn ảnh" : "Drop or click to pick photo"}</span>`
+                  }
+                </div>
 
-              <div class="flex flex-wrap items-center justify-between gap-1.5 pt-1">
-                ${getCertBadgeHtml(c.certStatus)}
-                <span class="px-2 py-0.5 rounded bg-[#d4ff00]/15 text-[#d4ff00] text-[11px] font-extrabold">${isVi ? "Khớp" : "Match"} ${c.match.score}%</span>
-              </div>
-
-              <div>
-                <h3 class="text-base font-bold text-white">${esc(c.name)}</h3>
-                <p class="text-[11px] text-[#d4ff00] font-semibold mt-0.5">${esc(levelText)}</p>
-                <p class="text-[11px] text-zinc-400 mt-0.5">${isVi ? "Chứng chỉ:" : "Credential:"} <span class="text-zinc-200">${esc(c.certTitle)}</span></p>
+                <div class="col-span-7 flex flex-col justify-between space-y-1.5">
+                  <div class="flex flex-wrap items-center justify-between gap-1">
+                    ${getCertBadgeHtml(c.certStatus)}
+                    <span class="px-2 py-0.5 rounded bg-[#d4ff00]/15 text-[#d4ff00] text-[10px] font-extrabold">${isVi ? "Khớp" : "Match"} ${c.match.score}%</span>
+                  </div>
+                  <div>
+                    <h3 class="text-base font-bold text-white leading-tight">${esc(c.name)}</h3>
+                    <p class="text-[11px] text-[#d4ff00] font-semibold mt-1 leading-snug">${esc(achText)}</p>
+                    <p class="text-[11px] text-zinc-400 mt-1">${isVi ? "Chứng chỉ:" : "Credential:"} <span class="text-zinc-200">${esc(c.certTitle)}</span></p>
+                  </div>
+                  <button type="button" onclick="triggerCoachPhotoUpload('${c.id}', event)" class="w-full py-1 rounded-lg bg-[#18181d] hover:bg-zinc-800 border border-zinc-700 text-[10px] text-zinc-200 font-semibold cursor-pointer">
+                    ${isVi ? (c.avatarDataUrl ? "Đổi ảnh HLV" : "+ Chọn / Kéo thả ảnh") : (c.avatarDataUrl ? "Change Photo" : "+ Pick / Drop Photo")}
+                  </button>
+                </div>
               </div>
 
               <div class="grid grid-cols-3 gap-1.5 p-2 rounded-lg bg-[#0a0a0c] border border-zinc-800 text-[11px] text-center">
@@ -1499,7 +1554,7 @@
 
               <p class="text-xs text-zinc-300 leading-relaxed">${esc(descText)}</p>
               <p class="text-[11px] text-zinc-400 bg-[#0a0a0c] border border-zinc-800/80 rounded-lg p-2">
-                <strong class="text-white">${isVi ? "Học viên & Kết quả:" : "Client Proof:"}</strong> ${esc(proofText)}
+                <strong class="text-white">${isVi ? "Kết quả & Minh chứng:" : "Results & Proof:"}</strong> ${esc(proofText)}
               </p>
 
               <div class="pt-1 flex items-center justify-between text-xs">
@@ -2174,29 +2229,6 @@
         if (st) { st.className = "text-[11px] text-emerald-400"; st.textContent = (currentLang === "vi" ? "Đã lưu " : "Saved ") + nowStr; }
         toast(currentLang === "vi" ? "Đã đồng bộ dữ liệu lên Cloud!" : "Synced to Cloud!");
       }
-    }
-
-    function compressImageFile(file, maxDim = 1280, quality = 0.8) {
-      return new Promise((resolve) => {
-        const rd = new FileReader();
-        rd.onload = () => {
-          const img = new Image();
-          img.onload = () => {
-            let { width, height } = img;
-            if (width > maxDim || height > maxDim) {
-              if (width > height) { height = Math.round((height * maxDim) / width); width = maxDim; }
-              else { width = Math.round((width * maxDim) / height); height = maxDim; }
-            }
-            const canvas = document.createElement("canvas");
-            canvas.width = width; canvas.height = height;
-            canvas.getContext("2d").drawImage(img, 0, 0, width, height);
-            const compressedDataUrl = canvas.toDataURL("image/jpeg", quality);
-            resolve({ mimeType: "image/jpeg", dataUrl: compressedDataUrl, base64: compressedDataUrl.split(",")[1] });
-          };
-          img.src = rd.result;
-        };
-        rd.readAsDataURL(file);
-      });
     }
 
     async function addImageFiles(fileList) {
