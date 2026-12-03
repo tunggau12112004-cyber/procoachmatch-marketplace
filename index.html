@@ -763,6 +763,7 @@
     const SUPABASE_URL = "https://sieowidqinpoqjujabcc.supabase.co";
     const SUPABASE_KEY = "sb_publishable_UYdrLacVC8JQ4zqkdq_wAA_KN1KlPPQ";
     const MUSCLE_GROUPS = ["CHEST (v1)", "CHEST (v2)", "BACK", "SHOULDER", "ARM", "ABS", "QUAD", "HAMSTRING", "CARDIO"];
+    const COACH_PHOTO_STORAGE_KEY = "procoachmatch_coach_photos_v1";
 
     let currentLang = "vi";
 
@@ -1213,7 +1214,41 @@
     function toast(msg) { const el = document.getElementById("toast-banner"); el.textContent = msg; el.classList.add("show"); clearTimeout(window.__t); window.__t = setTimeout(() => el.classList.remove("show"), 4200); }
     function scrollToSection(id) { document.getElementById(id)?.scrollIntoView({ behavior: "smooth" }); }
 
-    function compressImageFile(file, maxDim = 900, quality = 0.82) {
+    function saveCoachPhotosToStorage() {
+      try {
+        const map = {};
+        COACH_DIRECTORY.forEach(c => {
+          map[c.id] = {
+            avatarDataUrl: c.avatarDataUrl || "",
+            certFileName: c.certFileName || "",
+            certTitle: c.certTitle || "",
+            certStatus: c.certStatus || "verified"
+          };
+        });
+        localStorage.setItem(COACH_PHOTO_STORAGE_KEY, JSON.stringify(map));
+      } catch (err) {
+        toast(currentLang === "vi" ? "Bộ nhớ trình duyệt đã đầy, hãy thử chọn ảnh nhỏ hơn." : "Browser storage quota reached; try a smaller image.");
+      }
+    }
+
+    function loadSavedCoachPhotos() {
+      try {
+        const raw = localStorage.getItem(COACH_PHOTO_STORAGE_KEY);
+        if (!raw) return;
+        const map = JSON.parse(raw);
+        COACH_DIRECTORY.forEach(c => {
+          const item = map[c.id];
+          if (item) {
+            if (item.avatarDataUrl) c.avatarDataUrl = item.avatarDataUrl;
+            if (item.certFileName) c.certFileName = item.certFileName;
+            if (item.certTitle) c.certTitle = item.certTitle;
+            if (item.certStatus) c.certStatus = item.certStatus;
+          }
+        });
+      } catch (_) {}
+    }
+
+    function compressImageFile(file, maxDim = 760, quality = 0.78) {
       return new Promise((resolve) => {
         const rd = new FileReader();
         rd.onload = () => {
@@ -1240,14 +1275,15 @@
       if (!file || !file.type.startsWith("image/")) {
         return toast(currentLang === "vi" ? "Hãy chọn hoặc kéo thả file ảnh (JPG, PNG, WEBP)." : "Please pick or drop an image file.");
       }
-      const compressed = await compressImageFile(file, 900, 0.84);
+      const compressed = await compressImageFile(file, 760, 0.78);
       const coach = COACH_DIRECTORY.find(x => x.id === coachId);
       if (!coach) return;
       coach.avatarDataUrl = compressed.dataUrl;
       coach.certFileName = file.name;
+      saveCoachPhotosToStorage();
       renderCoachMarketplace();
       renderCompareTable();
-      toast(currentLang === "vi" ? `Đã gắn ảnh cho ${coach.name}` : `Attached photo for ${coach.name}`);
+      toast(currentLang === "vi" ? `Đã lưu ảnh cho ${coach.name} (reload vẫn còn)` : `Saved photo for ${coach.name} (persists on reload)`);
     }
 
     function handleCoachPhotoDragOver(e, el) {
@@ -1331,7 +1367,7 @@
       pendingCertUploadFileName = file.name;
       document.getElementById("cert-file-preview-name").textContent = `Đã chọn file: ${file.name}`;
       if (file.type.startsWith("image/")) {
-        compressImageFile(file, 900, 0.82).then(res => {
+        compressImageFile(file, 760, 0.78).then(res => {
           pendingCertUploadDataUrl = res.dataUrl;
           const imgEl = document.getElementById("cert-file-preview-img");
           imgEl.src = res.dataUrl;
@@ -1350,10 +1386,11 @@
       if (pendingCertUploadFileName) c.certFileName = pendingCertUploadFileName;
       if (pendingCertUploadDataUrl) c.avatarDataUrl = pendingCertUploadDataUrl;
 
+      saveCoachPhotosToStorage();
       document.getElementById("cert-verify-modal").classList.add("hidden");
       renderCoachMarketplace();
       renderCompareTable();
-      toast(currentLang === "vi" ? `Đã cập nhật chứng chỉ & huy hiệu cho ${c.name}` : `Updated certificate & badge for ${c.name}`);
+      toast(currentLang === "vi" ? `Đã lưu chứng chỉ & ảnh cho ${c.name}` : `Saved certificate & photo for ${c.name}`);
     }
 
     function getCertBadgeHtml(status) {
@@ -2383,6 +2420,7 @@
     }
 
     (async function boot() {
+      loadSavedCoachPhotos();
       populateCoachDropdowns();
       renderCoachMarketplace();
       renderWorkspace();
