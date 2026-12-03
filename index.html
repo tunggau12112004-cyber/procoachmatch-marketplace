@@ -46,6 +46,9 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-2 text-xs">
+          <button type="button" onclick="syncCoachesFromCloud(true)" class="px-3 py-1.5 rounded-lg bg-[#18181d] hover:bg-zinc-800 border border-zinc-700 text-zinc-200 font-semibold cursor-pointer">
+            Tải lại dữ liệu Coach
+          </button>
           <button type="button" onclick="scrollToSection('matching-section')" class="px-3 py-1.5 rounded-lg bg-[#18181d] hover:bg-zinc-800 border border-zinc-700 text-zinc-200 font-semibold cursor-pointer">
             Tìm & So sánh Coach
           </button>
@@ -89,7 +92,7 @@
         </div>
       </section>
 
-      <!-- 1. HỒ SƠ HỌC VIÊN (ĐẦY ĐỦ Ô LỊCH RẢNH, DỤNG CỤ, CHẤN THƯƠNG) -->
+      <!-- 1. HỒ SƠ HỌC VIÊN -->
       <section id="intake-section" class="panel rounded-2xl p-5 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
@@ -139,7 +142,7 @@
         </div>
       </section>
 
-      <!-- 2. DANH SÁCH 6 COACH ĐỀ XUẤT (DỮ LIỆU MẪU DEMO) -->
+      <!-- 2. DANH SÁCH 6 COACH ĐỀ XUẤT -->
       <section id="matching-section" class="space-y-4">
         <div class="flex flex-wrap items-end justify-between gap-3">
           <div>
@@ -147,6 +150,9 @@
               <span class="text-[10px] font-bold uppercase text-[#d4ff00]">Bước 2 • Huy hiệu chứng chỉ & Điểm tương thích</span>
               <span class="px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30 text-[10px] font-bold">
                 Hồ sơ Coach mẫu để minh họa
+              </span>
+              <span id="coach-cloud-sync-badge" class="px-2 py-0.5 rounded bg-zinc-800 text-zinc-300 text-[10px] font-semibold">
+                Đồng bộ: Đang kiểm tra...
               </span>
             </div>
             <h2 class="font-display text-3xl font-bold uppercase text-white mt-0.5">6 Coach đề xuất cho bạn</h2>
@@ -180,7 +186,6 @@
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 text-xs">
-          <!-- DÀNH CHO HỌC VIÊN -->
           <div class="panel rounded-2xl p-5 space-y-4">
             <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
               <div>
@@ -218,7 +223,6 @@
             </div>
           </div>
 
-          <!-- DÀNH CHO COACH -->
           <div class="panel rounded-2xl p-5 space-y-4 border-[#d4ff00]/40">
             <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
               <div>
@@ -267,7 +271,7 @@
     </footer>
   </div>
 
-  <!-- MODAL NỘP & DUYỆT CHỨNG CHỈ (PHÂN QUYỀN ADMIN vs COACH) -->
+  <!-- MODAL NỘP & DUYỆT CHỨNG CHỈ -->
   <div id="cert-verify-modal" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
     <div class="max-w-2xl w-full panel rounded-2xl p-6 space-y-4 text-xs max-h-[90vh] overflow-y-auto">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-800 pb-3">
@@ -384,7 +388,6 @@
         <button type="button" onclick="switchAuthMode('forgot')" id="tab-auth-forgot" class="py-2 rounded-lg text-zinc-400 hover:text-white cursor-pointer">Quên mật khẩu</button>
       </div>
 
-      <!-- FORM ĐĂNG NHẬP / ĐĂNG KÝ -->
       <form id="auth-main-form" onsubmit="handleAuthSubmit(event)" class="space-y-3 text-xs">
         <div id="signup-extra-fields" class="hidden space-y-3">
           <div>
@@ -428,7 +431,6 @@
         </button>
       </form>
 
-      <!-- FORM QUÊN MẬT KHẨU (CÓ Ô EMAIL RÕ RÀNG) -->
       <form id="auth-forgot-form" onsubmit="handleForgotPasswordSubmit(event)" class="hidden space-y-3 text-xs">
         <p class="text-zinc-400 leading-relaxed">
           Nhập địa chỉ Gmail đã đăng ký để nhận liên kết đặt lại mật khẩu.
@@ -458,7 +460,7 @@
     </div>
   </div>
 
-  <!-- MÀN HÌNH ĐẶT LẠI MẬT KHẨU (ĐỦ Ô MẬT KHẨU MỚI + XÁC NHẬN + NÚT LƯU) -->
+  <!-- MÀN HÌNH ĐẶT LẠI MẬT KHẨU -->
   <div id="reset-password-screen" class="hidden min-h-screen flex items-center justify-center p-4">
     <div class="max-w-md w-full panel rounded-2xl p-6 space-y-4 shadow-2xl">
       <div class="flex items-center justify-between">
@@ -617,7 +619,6 @@
               </div>
             </div>
 
-            <!-- BỘ NHẬP NHÁP & PHÂN TÍCH ẢNH -->
             <div id="gemini-dropzone" ondragover="event.preventDefault();this.classList.add('border-[#d4ff00]')" ondragleave="this.classList.remove('border-[#d4ff00]')" ondrop="handleComposerDrop(event)" class="relative rounded-2xl bg-[#16171b] border border-zinc-700/80 p-3.5 transition shadow-lg space-y-2.5">
               <div id="composer-attachments" class="hidden flex flex-wrap gap-2.5 pb-2.5 border-b border-zinc-800"></div>
               <textarea id="composer-prompt" rows="2" onpaste="handleComposerPaste(event)" placeholder="Dán ảnh giáo án/bữa ăn (Ctrl+V) hoặc nhập yêu cầu đổi món, ước tính dinh dưỡng..." class="w-full bg-transparent text-sm text-white placeholder-zinc-400 resize-none focus:outline-none"></textarea>
@@ -642,7 +643,6 @@
               </div>
             </div>
 
-            <!-- TAB 1: WORKOUT -->
             <div id="pane-workout" class="panel rounded-xl p-4 space-y-4">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div id="muscle-pills" class="flex gap-1.5 overflow-x-auto pb-1"></div>
@@ -655,7 +655,6 @@
               <div id="workout-cards-list" class="space-y-3"></div>
             </div>
 
-            <!-- TAB 2: PROGRESS & KỶ LỤC -->
             <div id="pane-progress" class="hidden panel rounded-xl p-5 space-y-5">
               <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div class="p-4 rounded-xl bg-[#0a0a0c] border border-zinc-800">
@@ -685,7 +684,6 @@
               </div>
             </div>
 
-            <!-- TAB 3: CHECK-IN -->
             <div id="pane-checkin" class="hidden panel rounded-xl p-5 space-y-5">
               <div>
                 <h3 class="text-base font-bold text-white">Check-in hằng tuần & Điều chỉnh giáo án</h3>
@@ -721,7 +719,6 @@
               <div id="checkin-history-list" class="space-y-3"></div>
             </div>
 
-            <!-- TAB 4: MEALS & SUPPS -->
             <div id="pane-meals" class="hidden space-y-5">
               <div class="panel rounded-xl p-4 space-y-4">
                 <div class="flex flex-wrap items-center justify-between gap-2">
@@ -785,7 +782,6 @@
               </div>
             </div>
 
-            <!-- TAB 5: CHAT 1-1 -->
             <div id="pane-chat" class="hidden panel rounded-2xl overflow-hidden flex flex-col border border-zinc-800">
               <div class="px-4 py-3 bg-[#16171d] border-b border-zinc-800 flex flex-wrap items-center justify-between gap-2">
                 <div>
@@ -824,6 +820,8 @@
   <script>
     const SUPABASE_URL = "https://sieowidqinpoqjujabcc.supabase.co";
     const SUPABASE_KEY = "sb_publishable_UYdrLacVC8JQ4zqkdq_wAA_KN1KlPPQ";
+    const COACH_BUCKET = "coach-assets";
+    const COACH_TABLE = "coach_directory";
     const MUSCLE_GROUPS = ["NGỰC (v1)", "NGỰC (v2)", "LƯNG", "VAI", "TAY", "BỤNG", "ĐÙI TRƯỚC", "ĐÙI SAU", "CARDIO"];
     const COACH_STORAGE_KEY = "procoachmatch_coaches_v2";
     const MAX_CERT_BYTES = 5 * 1024 * 1024;
@@ -842,7 +840,7 @@
         expiryDate: "2027-05-12",
         certStatus: "verified",
         certFileName: "ho-so-chung-chi-rieng-tu.jpg",
-        avatarDataUrl: "",
+        avatarUrl: "",
         tier: "competitor",
         goals: ["physique", "hypertrophy"],
         priceText: "4.500.000đ / tháng",
@@ -867,7 +865,7 @@
         expiryDate: "2028-02-20",
         certStatus: "verified",
         certFileName: "ho-so-chung-chi-rieng-tu.jpg",
-        avatarDataUrl: "",
+        avatarUrl: "",
         tier: "competitor",
         goals: ["physique", "recomp"],
         priceText: "4.200.000đ / tháng",
@@ -892,7 +890,7 @@
         expiryDate: "2028-04-10",
         certStatus: "verified",
         certFileName: "ho-so-chung-chi-rieng-tu.jpg",
-        avatarDataUrl: "",
+        avatarUrl: "",
         tier: "intermediate",
         goals: ["hypertrophy", "recomp"],
         priceText: "3.800.000đ / tháng",
@@ -917,7 +915,7 @@
         expiryDate: "2027-09-01",
         certStatus: "verified",
         certFileName: "ho-so-chung-chi-rieng-tu.jpg",
-        avatarDataUrl: "",
+        avatarUrl: "",
         tier: "competitor",
         goals: ["physique", "hypertrophy"],
         priceText: "4.500.000đ / tháng",
@@ -942,7 +940,7 @@
         expiryDate: "2028-11-15",
         certStatus: "verified",
         certFileName: "ho-so-chung-chi-rieng-tu.jpg",
-        avatarDataUrl: "",
+        avatarUrl: "",
         tier: "intermediate",
         goals: ["hypertrophy", "physique"],
         priceText: "4.000.000đ / tháng",
@@ -967,7 +965,7 @@
         expiryDate: "2027-01-18",
         certStatus: "verified",
         certFileName: "ho-so-chung-chi-rieng-tu.pdf",
-        avatarDataUrl: "",
+        avatarUrl: "",
         tier: "beginner",
         goals: ["recomp", "hypertrophy"],
         priceText: "2.200.000đ / tháng",
@@ -982,7 +980,8 @@
     ];
 
     let certReviewerRole = "coach";
-    let pendingCertUploadDataUrl = "";
+    let pendingCertUploadBlob = null;
+    let pendingCertUploadUrl = "";
     let pendingCertUploadFileName = "";
     let supabaseClient = null;
     let currentUser = null;
@@ -1032,12 +1031,26 @@
       return "•".repeat(Math.max(4, clean.length - 4)) + clean.slice(-4);
     }
 
-    function saveCoachesToStorage() {
+    function applyCoachRecordToDirectory(item) {
+      if (!item || !item.id) return;
+      const c = COACH_DIRECTORY.find(x => x.id === item.id);
+      if (!c) return;
+      if (item.avatar_url || item.avatarUrl) c.avatarUrl = item.avatar_url || item.avatarUrl;
+      if (item.cert_file_name || item.certFileName) c.certFileName = item.cert_file_name || item.certFileName;
+      if (item.cert_title || item.certTitle) c.certTitle = item.cert_title || item.certTitle;
+      if (item.cert_issuer || item.certIssuer) c.certIssuer = item.cert_issuer || item.certIssuer;
+      if (item.cert_number || item.certNumber) c.certNumber = item.cert_number || item.certNumber;
+      if (item.issue_date || item.issueDate) c.issueDate = item.issue_date || item.issueDate;
+      if (item.expiry_date || item.expiryDate) c.expiryDate = item.expiry_date || item.expiryDate;
+      if (item.cert_status || item.certStatus) c.certStatus = item.cert_status || item.certStatus;
+    }
+
+    function saveCoachesToLocalStorage() {
       try {
         const map = {};
         COACH_DIRECTORY.forEach(c => {
           map[c.id] = {
-            avatarDataUrl: c.avatarDataUrl || "",
+            avatarUrl: c.avatarUrl || "",
             certFileName: c.certFileName || "",
             certTitle: c.certTitle || "",
             certIssuer: c.certIssuer || "",
@@ -1048,32 +1061,68 @@
           };
         });
         localStorage.setItem(COACH_STORAGE_KEY, JSON.stringify(map));
-      } catch (_) {
-        toast("Bộ nhớ trình duyệt đã đầy, hãy thử chọn ảnh nhỏ hơn.");
-      }
+      } catch (_) {}
     }
 
-    function loadSavedCoaches() {
+    function loadCoachesFromLocalStorage() {
       try {
         const raw = localStorage.getItem(COACH_STORAGE_KEY);
         if (!raw) return;
         const map = JSON.parse(raw);
-        COACH_DIRECTORY.forEach(c => {
-          const item = map[c.id];
-          if (!item) return;
-          if (item.avatarDataUrl) c.avatarDataUrl = item.avatarDataUrl;
-          if (item.certFileName) c.certFileName = item.certFileName;
-          if (item.certTitle) c.certTitle = item.certTitle;
-          if (item.certIssuer) c.certIssuer = item.certIssuer;
-          if (item.certNumber) c.certNumber = item.certNumber;
-          if (item.issueDate) c.issueDate = item.issueDate;
-          if (item.expiryDate) c.expiryDate = item.expiryDate;
-          if (item.certStatus) c.certStatus = item.certStatus;
-        });
+        Object.entries(map).forEach(([id, data]) => applyCoachRecordToDirectory({ id, ...data }));
       } catch (_) {}
     }
 
-    function compressImageFile(file, maxDim = 760, quality = 0.78) {
+    async function persistCoachToCloud(coach) {
+      if (!supabaseClient) return false;
+      const payload = {
+        id: coach.id,
+        name: coach.name,
+        email: coach.email,
+        avatar_url: coach.avatarUrl || "",
+        cert_title: coach.certTitle || "",
+        cert_issuer: coach.certIssuer || "",
+        cert_number: coach.certNumber || "",
+        issue_date: coach.issueDate || null,
+        expiry_date: coach.expiryDate || null,
+        cert_status: coach.certStatus || "pending",
+        cert_file_name: coach.certFileName || "",
+        updated_at: new Date().toISOString()
+      };
+      const { error } = await supabaseClient.from(COACH_TABLE).upsert(payload, { onConflict: "id" });
+      if (error) {
+        console.warn("Coach cloud table sync skipped:", error.message);
+        return false;
+      }
+      return true;
+    }
+
+    async function syncCoachesFromCloud(showToast = false) {
+      const badge = document.getElementById("coach-cloud-sync-badge");
+      if (!supabaseClient) {
+        if (badge) badge.textContent = "Đồng bộ: Chỉ máy này (chưa nối Supabase)";
+        return;
+      }
+      const { data, error } = await supabaseClient.from(COACH_TABLE).select("*");
+      if (error) {
+        if (badge) badge.textContent = "Đồng bộ: Dùng bộ nhớ máy (tạo bảng coach_directory để đồng bộ mọi thiết bị)";
+        if (showToast) toast("Chưa tìm thấy bảng coach_directory trên Supabase — đang dùng bộ nhớ thiết bị.");
+        return;
+      }
+      if (Array.isArray(data) && data.length) {
+        data.forEach(row => applyCoachRecordToDirectory(row));
+        saveCoachesToLocalStorage();
+        renderCoachMarketplace();
+        renderCompareTable();
+      }
+      if (badge) {
+        badge.className = "px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-[10px] font-bold";
+        badge.textContent = "Đồng bộ: Mọi thiết bị (Supabase)";
+      }
+      if (showToast) toast("Đã tải dữ liệu Coach mới nhất từ Cloud!");
+    }
+
+    function compressImageToBlob(file, maxDim = 800, quality = 0.8) {
       return new Promise((resolve) => {
         const rd = new FileReader();
         rd.onload = () => {
@@ -1087,13 +1136,37 @@
             const canvas = document.createElement("canvas");
             canvas.width = width; canvas.height = height;
             canvas.getContext("2d").drawImage(img, 0, 0, width, height);
-            const compressedDataUrl = canvas.toDataURL("image/jpeg", quality);
-            resolve({ mimeType: "image/jpeg", dataUrl: compressedDataUrl, base64: compressedDataUrl.split(",")[1] });
+            const dataUrl = canvas.toDataURL("image/jpeg", quality);
+            canvas.toBlob((blob) => {
+              resolve({
+                blob,
+                mimeType: "image/jpeg",
+                dataUrl,
+                base64: dataUrl.split(",")[1]
+              });
+            }, "image/jpeg", quality);
           };
           img.src = rd.result;
         };
         rd.readAsDataURL(file);
       });
+    }
+
+    async function uploadImageAndGetUrl(coachId, file, compressedObj) {
+      if (supabaseClient && compressedObj?.blob) {
+        const filePath = `${coachId}/${Date.now()}_${Math.random().toString(36).slice(2, 7)}.jpg`;
+        const { error: upErr } = await supabaseClient.storage
+          .from(COACH_BUCKET)
+          .upload(filePath, compressedObj.blob, { contentType: "image/jpeg", upsert: true });
+
+        if (!upErr) {
+          const { data: pubData } = supabaseClient.storage.from(COACH_BUCKET).getPublicUrl(filePath);
+          if (pubData?.publicUrl) return { url: pubData.publicUrl, fromCloud: true };
+        } else {
+          console.warn("Storage upload error:", upErr.message);
+        }
+      }
+      return { url: compressedObj.dataUrl, fromCloud: false };
     }
 
     async function attachPhotoToCoach(coachId, file) {
@@ -1103,14 +1176,26 @@
       if (file.size > MAX_CERT_BYTES) {
         return toast("File vượt quá giới hạn 5MB.");
       }
-      const compressed = await compressImageFile(file, 760, 0.78);
       const coach = COACH_DIRECTORY.find(x => x.id === coachId);
       if (!coach) return;
-      coach.avatarDataUrl = compressed.dataUrl;
-      saveCoachesToStorage();
+
+      toast("Đang tải ảnh lên...");
+      const compressed = await compressImageToBlob(file, 800, 0.8);
+      const uploaded = await uploadImageAndGetUrl(coachId, file, compressed);
+      coach.avatarUrl = uploaded.url;
+
+      saveCoachesToLocalStorage();
+      const dbSaved = await persistCoachToCloud(coach);
       renderCoachMarketplace();
       renderCompareTable();
-      toast(`Đã lưu ảnh đại diện cho ${coach.name} (tải lại trang vẫn còn)`);
+
+      if (uploaded.fromCloud && dbSaved) {
+        toast(`Đã lưu ảnh cho ${coach.name} lên Cloud — mở trên điện thoại cũng thấy!`);
+      } else if (uploaded.fromCloud) {
+        toast(`Đã tải ảnh lên Storage cho ${coach.name}. Hãy tạo bảng coach_directory để mọi thiết bị tự nhận URL.`);
+      } else {
+        toast(`Đã lưu ảnh trên thiết bị này cho ${coach.name} (chưa bật bucket ${COACH_BUCKET} trên Supabase).`);
+      }
     }
 
     function handleCoachPhotoDragOver(e, el) {
@@ -1209,21 +1294,22 @@
         document.getElementById("cert-status-select").value = "pending";
       }
 
-      pendingCertUploadDataUrl = c.avatarDataUrl || "";
+      pendingCertUploadBlob = null;
+      pendingCertUploadUrl = c.avatarUrl || "";
       pendingCertUploadFileName = c.certFileName || "";
       document.getElementById("cert-file-preview-name").textContent = pendingCertUploadFileName
         ? `File lưu riêng tư: ${pendingCertUploadFileName}`
         : "";
       const imgEl = document.getElementById("cert-file-preview-img");
-      if (pendingCertUploadDataUrl && pendingCertUploadDataUrl.startsWith("data:image")) {
-        imgEl.src = pendingCertUploadDataUrl;
+      if (pendingCertUploadUrl && (pendingCertUploadUrl.startsWith("http") || pendingCertUploadUrl.startsWith("data:image"))) {
+        imgEl.src = pendingCertUploadUrl;
         imgEl.classList.remove("hidden");
       } else {
         imgEl.classList.add("hidden");
       }
     }
 
-    function handleCertFilePicked(e) {
+    async function handleCertFilePicked(e) {
       const file = e.target.files?.[0];
       if (!file) return;
       if (file.size > MAX_CERT_BYTES) {
@@ -1233,18 +1319,19 @@
       pendingCertUploadFileName = file.name;
       document.getElementById("cert-file-preview-name").textContent = `File riêng tư đã chọn: ${file.name} (${(file.size / 1024).toFixed(0)} KB)`;
       if (file.type.startsWith("image/")) {
-        compressImageFile(file, 760, 0.78).then(res => {
-          pendingCertUploadDataUrl = res.dataUrl;
-          const imgEl = document.getElementById("cert-file-preview-img");
-          imgEl.src = res.dataUrl;
-          imgEl.classList.remove("hidden");
-        });
+        const res = await compressImageToBlob(file, 800, 0.8);
+        pendingCertUploadBlob = res;
+        pendingCertUploadUrl = res.dataUrl;
+        const imgEl = document.getElementById("cert-file-preview-img");
+        imgEl.src = res.dataUrl;
+        imgEl.classList.remove("hidden");
       } else {
+        pendingCertUploadBlob = null;
         document.getElementById("cert-file-preview-img").classList.add("hidden");
       }
     }
 
-    function submitCertificateUpload(e) {
+    async function submitCertificateUpload(e) {
       e.preventDefault();
       const id = document.getElementById("cert-coach-select").value;
       const c = COACH_DIRECTORY.find(x => x.id === id);
@@ -1263,9 +1350,15 @@
       }
 
       if (pendingCertUploadFileName) c.certFileName = pendingCertUploadFileName;
-      if (pendingCertUploadDataUrl) c.avatarDataUrl = pendingCertUploadDataUrl;
+      if (pendingCertUploadBlob) {
+        const uploaded = await uploadImageAndGetUrl(c.id, null, pendingCertUploadBlob);
+        c.avatarUrl = uploaded.url;
+      } else if (pendingCertUploadUrl) {
+        c.avatarUrl = pendingCertUploadUrl;
+      }
 
-      saveCoachesToStorage();
+      saveCoachesToLocalStorage();
+      await persistCoachToCloud(c);
       document.getElementById("cert-verify-modal").classList.add("hidden");
       renderCoachMarketplace();
       renderCompareTable();
@@ -1420,8 +1513,8 @@
                   onclick="triggerCoachPhotoUpload('${c.id}', event)"
                   class="col-span-5 min-h-[154px] rounded-xl bg-[#0a0a0c] border border-dashed border-zinc-700 hover:border-[#d4ff00]/70 overflow-hidden flex flex-col items-center justify-center p-2 text-center cursor-pointer transition"
                 >
-                  ${c.avatarDataUrl
-                    ? `<img src="${c.avatarDataUrl}" alt="${esc(c.name)}" class="w-full h-full object-cover rounded-lg" />`
+                  ${c.avatarUrl
+                    ? `<img src="${esc(c.avatarUrl)}" alt="${esc(c.name)}" class="w-full h-full object-cover rounded-lg" />`
                     : `<span class="text-xs font-bold text-white leading-snug">${esc(c.name)}</span>
                        <span class="text-[10px] text-zinc-400 mt-0.5">${esc(c.tierLabel)}</span>
                        <span class="text-[10px] text-[#d4ff00] mt-1.5">Kéo thả hoặc chọn ảnh</span>`
@@ -1441,7 +1534,7 @@
                     <p class="text-[10px] text-zinc-400 mt-0.5">Đơn vị cấp: ${esc(c.certIssuer || "—")} • Số hiệu: <span class="font-mono">${esc(maskedNo)}</span></p>
                   </div>
                   <button type="button" onclick="triggerCoachPhotoUpload('${c.id}', event)" class="w-full py-1 rounded-lg bg-[#18181d] hover:bg-zinc-800 border border-zinc-700 text-[10px] text-zinc-200 font-semibold cursor-pointer">
-                    ${c.avatarDataUrl ? "Đổi ảnh Coach" : "+ Chọn / Kéo thả ảnh"}
+                    ${c.avatarUrl ? "Đổi ảnh Coach" : "+ Chọn / Kéo thả ảnh"}
                   </button>
                 </div>
               </div>
@@ -2182,7 +2275,7 @@
     async function addImageFiles(fileList) {
       const files = Array.from(fileList || []).filter(f => f.type.startsWith("image/"));
       for (const file of files) {
-        const compressed = await compressImageFile(file, 1280, 0.8);
+        const compressed = await compressImageToBlob(file, 1280, 0.8);
         composerImages.push({ id: "img_" + Date.now() + Math.random(), ...compressed });
       }
       renderComposerAttachments();
@@ -2288,8 +2381,8 @@
         }).subscribe();
     }
 
-    async function handleChatImageSelect(e) { const f = e.target.files?.[0]; e.target.value = ""; if (!f) return; const c = await compressImageFile(f, 1024, 0.78); chatImageBase64 = c.dataUrl; document.getElementById("chat-img-preview-thumb").src = chatImageBase64; document.getElementById("chat-img-preview-bar").classList.remove("hidden"); }
-    async function handleChatPaste(e) { const items = e.clipboardData?.items || []; for (const it of items) if (it.type.startsWith("image/")) { const f = it.getAsFile(); if (f) { e.preventDefault(); const c = await compressImageFile(f, 1024, 0.78); chatImageBase64 = c.dataUrl; document.getElementById("chat-img-preview-thumb").src = chatImageBase64; document.getElementById("chat-img-preview-bar").classList.remove("hidden"); } } }
+    async function handleChatImageSelect(e) { const f = e.target.files?.[0]; e.target.value = ""; if (!f) return; const c = await compressImageToBlob(f, 1024, 0.78); chatImageBase64 = c.dataUrl; document.getElementById("chat-img-preview-thumb").src = chatImageBase64; document.getElementById("chat-img-preview-bar").classList.remove("hidden"); }
+    async function handleChatPaste(e) { const items = e.clipboardData?.items || []; for (const it of items) if (it.type.startsWith("image/")) { const f = it.getAsFile(); if (f) { e.preventDefault(); const c = await compressImageToBlob(f, 1024, 0.78); chatImageBase64 = c.dataUrl; document.getElementById("chat-img-preview-thumb").src = chatImageBase64; document.getElementById("chat-img-preview-bar").classList.remove("hidden"); } } }
     function clearChatImage() { chatImageBase64 = null; document.getElementById("chat-img-preview-bar").classList.add("hidden"); }
 
     async function sendChatMessage(e) {
@@ -2330,11 +2423,12 @@
     }
 
     (async function boot() {
-      loadSavedCoaches();
+      loadCoachesFromLocalStorage();
       populateCoachDropdowns();
       renderCoachMarketplace();
       renderWorkspace();
       if (initSupabase()) {
+        await syncCoachesFromCloud(false);
         supabaseClient.auth.onAuthStateChange((event) => {
           if (event === "PASSWORD_RECOVERY") {
             isPasswordRecoveryFlow = true;
