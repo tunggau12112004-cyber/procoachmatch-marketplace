@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ProCoachMatch AI — Smart Coach Matching & 1-1 Coaching OS</title>
+  <title>ProCoachMatch AI — Ghép đôi Coach & 1-1 Coaching OS</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -34,7 +34,7 @@
   <div id="toast-banner" class="toast-banner"></div>
 
   <!-- ===================================================================== -->
-  <!-- PUBLIC MARKETPLACE & SMART MATCHING VIEW                              -->
+  <!-- SẢNH CÔNG KHAI & GHÉP ĐÔI COACH                                      -->
   <!-- ===================================================================== -->
   <div id="marketplace-landing" class="min-h-screen flex flex-col">
     <header class="bg-[#0e0e12] border-b border-zinc-800 sticky top-0 z-40">
@@ -42,7 +42,7 @@
         <div class="flex items-center gap-2.5">
           <span class="w-2 h-6 bg-[#d4ff00] inline-block"></span>
           <span class="font-display text-2xl font-extrabold uppercase text-white">PROCOACHMATCH <span class="text-[#d4ff00]">AI</span></span>
-          <span class="px-2 py-0.5 rounded bg-zinc-800 text-zinc-300 text-[10px] font-bold uppercase">MARKETPLACE & 1-1 OS</span>
+          <span data-i18n="hdr_tag" class="px-2 py-0.5 rounded bg-zinc-800 text-zinc-300 text-[10px] font-bold uppercase">SẢNH HLV & HỆ ĐIỀU HÀNH 1-1</span>
         </div>
 
         <div class="flex flex-wrap items-center gap-2 text-xs">
@@ -55,10 +55,13 @@
             Tìm & So sánh Coach
           </button>
           <button type="button" onclick="scrollToSection('intake-section')" data-i18n="nav_intake" class="px-3 py-1.5 rounded-lg bg-[#18181d] hover:bg-zinc-800 border border-zinc-700 text-zinc-200 font-semibold cursor-pointer">
-            Hồ sơ Học viên (1 lần)
+            Hồ sơ Học viên
           </button>
-          <button type="button" onclick="scrollToSection('business-model-section')" data-i18n="nav_biz" class="px-3 py-1.5 rounded-lg bg-[#18181d] hover:bg-zinc-800 border border-zinc-700 text-zinc-200 font-semibold cursor-pointer">
-            Gói & Doanh thu
+          <button type="button" onclick="scrollToSection('business-model-section')" data-i18n="nav_pricing" class="px-3 py-1.5 rounded-lg bg-[#18181d] hover:bg-zinc-800 border border-zinc-700 text-zinc-200 font-semibold cursor-pointer">
+            Bảng giá
+          </button>
+          <button type="button" onclick="openCertVerifyModal()" data-i18n="nav_cert" class="px-3 py-1.5 rounded-lg bg-[#18181d] hover:bg-zinc-800 border border-[#d4ff00]/40 text-[#d4ff00] font-semibold cursor-pointer">
+            Upload & Duyệt chứng chỉ
           </button>
           <button type="button" onclick="openAuthModal('login')" data-i18n="nav_login" class="px-3.5 py-1.5 rounded-lg btn-volt cursor-pointer">
             Đăng nhập / Đăng ký
@@ -71,14 +74,14 @@
       <!-- HERO -->
       <section class="panel rounded-2xl p-6 md:p-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
         <div class="space-y-3 max-w-2xl">
-          <span class="inline-block px-3 py-1 rounded-full bg-[#d4ff00]/15 text-[#d4ff00] border border-[#d4ff00]/30 text-[11px] font-bold uppercase">
-            Verified Credentials • 7-Day Trial • Set-by-Set Logs • Retention Alerts
+          <span data-i18n="hero_badge" class="inline-block px-3 py-1 rounded-full bg-[#d4ff00]/15 text-[#d4ff00] border border-[#d4ff00]/30 text-[11px] font-bold uppercase">
+            Chứng chỉ đã xác minh • Tập thử 7 ngày 299k • Nhật ký từng Set • Cảnh báo giữ chân
           </span>
           <h1 data-i18n="hero_title" class="font-display text-4xl md:text-5xl font-extrabold uppercase text-white leading-none">
             Ghép đôi đúng Coach, <span class="text-[#d4ff00]">tập thử 7 ngày</span> & theo dõi từng Set
           </h1>
           <p data-i18n="hero_desc" class="text-sm text-zinc-400 leading-relaxed">
-            So sánh trực diện các Coach đã xác minh chứng chỉ, thời gian phản hồi và slot còn trống. Trải nghiệm 7 ngày tập thử trước khi xuống tiền, sau đó bước vào không gian 1-1 ghi từng set tạ, check-in hằng tuần và cảnh báo giữ chân tự động.
+            So sánh trực diện các HLV kèm chứng chỉ, trạng thái kiểm duyệt, thời gian phản hồi và slot trống. Tập thử 7 ngày trước khi đăng ký gói tháng, sau đó ghi nhận từng set tạ, check-in hằng tuần và thực đơn trong một không gian 1-1.
           </p>
         </div>
         <div class="flex flex-wrap gap-2.5 text-xs">
@@ -86,65 +89,68 @@
             Tìm Coach phù hợp ngay
           </button>
           <button type="button" onclick="openAuthModal('signup', 'coach')" data-i18n="hero_cta_coach" class="px-4 py-3 rounded-xl bg-[#18181d] hover:bg-zinc-800 border border-zinc-700 text-white font-bold cursor-pointer">
-            Đăng ký làm HLV (Coach)
+            Đăng ký làm Huấn luyện viên
           </button>
         </div>
       </section>
 
-      <!-- 1. PRE-INTAKE PROFILE -->
+      <!-- 1. HỒ SƠ HỌC VIÊN -->
       <section id="intake-section" class="panel rounded-2xl p-5 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <span data-i18n="intake_step" class="text-[10px] font-bold uppercase text-[#d4ff00]">Bước 1 • Điền 1 lần dùng cho mọi Coach</span>
+            <span data-i18n="intake_step" class="text-[10px] font-bold uppercase text-[#d4ff00]">Bước 1 • Điền 1 lần cho mọi Coach</span>
             <h2 data-i18n="intake_title" class="text-lg font-bold text-white">Hồ sơ tập luyện & Thể trạng ban đầu</h2>
           </div>
-          <span data-i18n="intake_sub" class="text-[11px] text-zinc-400">Tự động tính điểm khớp và gửi thẳng cho Coach khi bạn chọn đồng hành</span>
+          <span data-i18n="intake_sub" class="text-[11px] text-zinc-400">Tự động tính độ tương thích và gửi kèm khi chọn Coach</span>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-5 gap-3 text-xs">
           <div>
             <label data-i18n="lbl_exp" class="block text-zinc-400 mb-1 font-semibold">Trình độ hiện tại</label>
             <select id="intake-exp" onchange="renderCoachMarketplace()" class="w-full input-box rounded-lg px-3 py-2 text-white">
-              <option value="beginner">Beginner (0–3 months)</option>
-              <option value="intermediate" selected>Intermediate (3+ months)</option>
-              <option value="competitor">Classic Physique / Competitor</option>
+              <option value="beginner">Mới tập (0–3 tháng)</option>
+              <option value="intermediate" selected>Đã có nền tảng (3+ tháng)</option>
+              <option value="competitor">Thi đấu / Thể hình nâng cao</option>
             </select>
           </div>
           <div>
             <label data-i18n="lbl_goal" class="block text-zinc-400 mb-1 font-semibold">Mục tiêu chính</label>
             <select id="intake-goal" onchange="renderCoachMarketplace()" class="w-full input-box rounded-lg px-3 py-2 text-white">
-              <option value="hypertrophy">Hypertrophy & Form Mastery</option>
-              <option value="recomp">Fat Loss / Body Recomp</option>
-              <option value="physique">Stage Prep / Competition</option>
+              <option value="hypertrophy">Tăng cơ & Chuẩn form</option>
+              <option value="recomp">Giảm mỡ & Tái tạo hình thể</option>
+              <option value="physique">Chuẩn bị thi đấu / Sân khấu</option>
             </select>
           </div>
           <div>
             <label data-i18n="lbl_budget" class="block text-zinc-400 mb-1 font-semibold">Ngân sách / tháng</label>
             <select id="intake-budget" onchange="renderCoachMarketplace()" class="w-full input-box rounded-lg px-3 py-2 text-white">
-              <option value="low">&lt; 2.500.000đ ($100)</option>
-              <option value="mid" selected>2.5M – 4.0M VND ($100–$160)</option>
-              <option value="high">&gt; 4.000.000đ ($160+)</option>
+              <option value="low">&lt; 2.500.000đ</option>
+              <option value="mid" selected>2.500.000đ – 4.000.000đ</option>
+              <option value="high">&gt; 4.000.000đ</option>
             </select>
           </div>
           <div>
             <label data-i18n="lbl_sched" class="block text-zinc-400 mb-1 font-semibold">Lịch rảnh & Dụng cụ</label>
-            <input id="intake-schedule" type="text" value="Morning 2-3h, Full Commercial Gym" class="w-full input-box rounded-lg px-3 py-2 text-white" />
+            <input id="intake-schedule" type="text" value="Sáng 2-3 tiếng, Phòng gym đầy đủ" class="w-full input-box rounded-lg px-3 py-2 text-white" />
           </div>
           <div>
             <label data-i18n="lbl_inj" class="block text-zinc-400 mb-1 font-semibold">Chấn thương / Lưu ý sức khỏe</label>
-            <input id="intake-injury" type="text" placeholder="e.g. Mild shoulder tightness / None" class="w-full input-box rounded-lg px-3 py-2 text-white" />
+            <input id="intake-injury" type="text" placeholder="Ví dụ: Căng nhẹ vai / Không có" class="w-full input-box rounded-lg px-3 py-2 text-white" />
           </div>
         </div>
       </section>
 
-      <!-- 2. COACH MARKETPLACE + COMPARE + VERIFIED CERTS -->
+      <!-- 2. DANH SÁCH 6 HLV MẪU + CHỨNG CHỈ + SO SÁNH -->
       <section id="matching-section" class="space-y-4">
         <div class="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <span data-i18n="match_step" class="text-[10px] font-bold uppercase text-[#d4ff00]">Bước 2 • Xác minh chứng chỉ & So sánh minh bạch</span>
-            <h2 data-i18n="match_title" class="font-display text-3xl font-bold uppercase text-white">Danh sách Coach đề xuất cho bạn (6 HLV mẫu)</h2>
+            <span data-i18n="match_step" class="text-[10px] font-bold uppercase text-[#d4ff00]">Bước 2 • Huy hiệu chứng chỉ & So sánh minh bạch</span>
+            <h2 data-i18n="match_title" class="font-display text-3xl font-bold uppercase text-white">Danh sách 6 Coach đề xuất cho bạn</h2>
           </div>
-          <div class="flex items-center gap-2 text-xs">
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <button type="button" onclick="openCertVerifyModal()" data-i18n="btn_cert_panel" class="px-3.5 py-2 rounded-lg bg-[#18181d] hover:bg-zinc-800 border border-zinc-700 text-white font-bold cursor-pointer">
+              Quản lý & Duyệt chứng chỉ
+            </button>
             <button type="button" onclick="toggleCompareDrawer()" id="btn-open-compare" class="px-3.5 py-2 rounded-lg bg-[#18181d] hover:bg-zinc-800 border border-[#d4ff00]/50 text-[#d4ff00] font-bold cursor-pointer">
               <span data-i18n="btn_compare_label">So sánh Coach đã chọn</span> (<span id="compare-count">0</span>/3)
             </button>
@@ -159,74 +165,77 @@
           <div id="compare-table-wrap" class="overflow-x-auto"></div>
         </div>
 
-        <div id="coach-marketplace-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        <div id="coach-marketplace-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
       </section>
 
-      <!-- 3. BUSINESS MODEL SPLIT BY AUDIENCE -->
+      <!-- 3. BẢNG GIÁ TÁCH BẠCH CHO HỌC VIÊN & COACH -->
       <section id="business-model-section" class="space-y-5">
         <div>
-          <h2 data-i18n="biz_title" class="font-display text-3xl font-bold uppercase text-white">Bảng gói & Cơ chế phí tách bạch</h2>
-          <p data-i18n="biz_sub" class="text-xs text-zinc-400">Phân tách rõ gói dành cho Học viên và gói phần mềm dành cho Coach để tránh nhầm lẫn đối tượng.</p>
+          <h2 data-i18n="biz_title" class="font-display text-3xl font-bold uppercase text-white">Bảng giá & Cơ chế phí tách bạch</h2>
+          <p data-i18n="biz_sub" class="text-xs text-zinc-400">Phân tách rõ gói dành cho Học viên và gói công cụ vận hành dành cho Coach.</p>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 text-xs">
-          <!-- FOR CLIENTS -->
+          <!-- DÀNH CHO HỌC VIÊN -->
           <div class="panel rounded-2xl p-5 space-y-4">
             <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
               <div>
-                <span class="px-2.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 font-bold uppercase text-[10px]">FOR CLIENTS</span>
-                <h3 data-i18n="for_clients_title" class="text-base font-bold text-white mt-1">Gói dành cho Học viên</h3>
+                <span data-i18n="badge_for_client" class="px-2.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 font-bold uppercase text-[10px]">DÀNH CHO HỌC VIÊN</span>
+                <h3 data-i18n="for_clients_title" class="text-base font-bold text-white mt-1">Các gói dành cho Học viên</h3>
               </div>
-              <span data-i18n="for_clients_badge" class="text-[11px] text-zinc-400">Tập thử trước khi cam kết</span>
+              <span data-i18n="for_clients_badge" class="text-[11px] text-zinc-400">Có tuần thử 7 ngày</span>
             </div>
 
-            <div class="p-3.5 rounded-xl bg-[#0a0a0c] border border-zinc-800 space-y-1">
+            <div class="p-3.5 rounded-xl bg-[#0a0a0c] border border-zinc-800 space-y-1.5">
               <div class="flex items-center justify-between">
                 <strong data-i18n="pkg_trial_name" class="text-white">Tuần tập thử 1-1 (7 ngày)</strong>
                 <span class="font-display text-xl font-extrabold text-[#d4ff00]">299.000đ ($12)</span>
               </div>
-              <p data-i18n="pkg_trial_desc" class="text-zinc-400 leading-relaxed">Trải nghiệm giáo án mẫu, chat làm quen và 1 buổi rà form/thực đơn với Coach trước khi ký gói tháng.</p>
+              <p data-i18n="pkg_trial_desc" class="text-zinc-400 leading-relaxed">Trải nghiệm giáo án mẫu, chat 1-1 và 1 phiên rà form/thực đơn với Coach trước khi ký gói tháng.</p>
+              <button type="button" onclick="openLegalModal('refund')" data-i18n="link_refund_cond" class="text-[11px] text-[#d4ff00] hover:underline cursor-pointer">
+                Xem điều kiện hoàn tiền tuần thử 299k →
+              </button>
             </div>
 
             <div class="p-3.5 rounded-xl bg-[#0a0a0c] border border-[#d4ff00]/40 space-y-1">
               <div class="flex items-center justify-between">
                 <strong data-i18n="pkg_1on1_name" class="text-white">Gói đồng hành 1-1 theo tháng</strong>
-                <span data-i18n="pkg_1on1_price" class="font-display text-xl font-extrabold text-[#d4ff00]">2.2M – 4.5M / mo</span>
+                <span data-i18n="pkg_1on1_price" class="font-display text-xl font-extrabold text-[#d4ff00]">2.2M – 4.5M / tháng</span>
               </div>
-              <p data-i18n="pkg_1on1_desc" class="text-zinc-400 leading-relaxed">Học viên thanh toán gói tháng qua nền tảng; nền tảng thu 15% phí kết nối trên tháng đầu (từ tháng thứ 2 giảm về 0% hoa hồng giao dịch).</p>
+              <p data-i18n="pkg_1on1_desc" class="text-zinc-400 leading-relaxed">Học viên đóng phí tháng qua nền tảng; nền tảng thu 15% phí kết nối trên tháng đầu (từ tháng thứ 2 giảm về 0% hoa hồng giao dịch).</p>
             </div>
 
             <div class="p-3.5 rounded-xl bg-[#0a0a0c] border border-zinc-800 space-y-1">
               <div class="flex items-center justify-between">
-                <strong data-i18n="pkg_self_name" class="text-white">Self-Guided Plus (Tự tập + Ghi Set + AI đổi món)</strong>
-                <span class="font-display text-xl font-extrabold text-[#d4ff00]">89.000đ / mo</span>
+                <strong data-i18n="pkg_self_name" class="text-white">Tự tập nâng cao (Ghi Set + AI đổi món)</strong>
+                <span data-i18n="pkg_self_price" class="font-display text-xl font-extrabold text-[#d4ff00]">89.000đ / tháng</span>
               </div>
-              <p data-i18n="pkg_self_desc" class="text-zinc-400 leading-relaxed">Dành cho người tự tập có kỷ luật: ghi từng set tạ, biểu đồ PR, danh sách đi chợ và tối đa 30 lượt AI/tháng.</p>
+              <p data-i18n="pkg_self_desc" class="text-zinc-400 leading-relaxed">Dành cho người tự tập có kỷ luật: ghi từng set tạ, biểu đồ PR, danh sách đi chợ và 30 lượt AI/tháng.</p>
             </div>
           </div>
 
-          <!-- FOR COACHES -->
+          <!-- DÀNH CHO COACH -->
           <div class="panel rounded-2xl p-5 space-y-4 border-[#d4ff00]/40">
             <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
               <div>
-                <span class="px-2.5 py-0.5 rounded bg-[#d4ff00]/15 text-[#d4ff00] font-bold uppercase text-[10px]">FOR COACHES</span>
-                <h3 data-i18n="for_coaches_title" class="text-base font-bold text-white mt-1">Gói phần mềm & Công cụ vận hành cho Coach</h3>
+                <span data-i18n="badge_for_coach" class="px-2.5 py-0.5 rounded bg-[#d4ff00]/15 text-[#d4ff00] font-bold uppercase text-[10px]">DÀNH CHO HUẤN LUYỆN VIÊN</span>
+                <h3 data-i18n="for_coaches_title" class="text-base font-bold text-white mt-1">Gói phần mềm vận hành cho Coach</h3>
               </div>
-              <span data-i18n="for_coaches_badge" class="text-[11px] text-[#d4ff00]">0% phí giao dịch từ tháng 2</span>
+              <span data-i18n="for_coaches_badge" class="text-[11px] text-[#d4ff00]">0% hoa hồng từ tháng 2</span>
             </div>
 
             <div class="p-4 rounded-xl bg-[#0a0a0c] border border-zinc-800 space-y-2">
               <div class="flex items-center justify-between">
-                <strong data-i18n="pkg_saas_name" class="text-white text-sm">Coach OS Pro Subscription</strong>
-                <span class="font-display text-2xl font-extrabold text-[#d4ff00]">399.000đ / mo</span>
+                <strong data-i18n="pkg_saas_name" class="text-white text-sm">Gói Coach OS Pro</strong>
+                <span data-i18n="pkg_saas_price" class="font-display text-2xl font-extrabold text-[#d4ff00]">399.000đ / tháng</span>
               </div>
               <p data-i18n="pkg_saas_why" class="text-zinc-300 leading-relaxed">
-                <strong>Tại sao Coach trả phí thuê bao này?</strong> Vì từ tháng thứ 2 nền tảng thu <strong>0% hoa hồng</strong> trên tiền học phí của Coach, đồng thời cung cấp sẵn sổ theo dõi set tạ, check-in tuần, cảnh báo nguy cơ nghỉ tập và 150 lượt AI/tháng để Coach tiết kiệm thời gian quản lý nhiều học viên mà không cần tự làm bảng Excel rời rạc.
+                <strong>Lý do Coach trả 399.000đ/tháng:</strong> Từ tháng thứ 2, nền tảng không thu hoa hồng trên học phí của Coach (0%), đổi lại Coach sử dụng công cụ quản lý roster học viên, lịch sử set tạ, check-in tuần, cảnh báo nguy cơ nghỉ tập và 150 lượt AI/tháng để tiết kiệm thời gian quản lý.
               </p>
               <ul data-i18n="pkg_saas_bullets" class="list-disc pl-5 text-zinc-400 space-y-1 pt-1">
-                <li>Quản lý toàn bộ roster học viên, lịch sử tạ & check-in trên một màn hình</li>
-                <li>Cảnh báo sớm học viên có dấu hiệu quá tải (RPE cao) hoặc chững cân</li>
-                <li>Bóc tách ảnh giáo án/bữa ăn bằng AI — Coach luôn là người duyệt cuối cùng</li>
+                <li>Theo dõi toàn bộ học viên, mức tạ và check-in tuần trên một màn hình</li>
+                <li>Cảnh báo sớm học viên RPE cao hoặc chững cân</li>
+                <li>Bóc tách ảnh giáo án/bữa ăn bằng AI — Coach duyệt trước khi áp dụng</li>
               </ul>
             </div>
           </div>
@@ -234,7 +243,7 @@
       </section>
     </main>
 
-    <!-- FOOTER: LEGAL, REFUND, CONTACT & DEMO NOTICE -->
+    <!-- FOOTER: PHÁP LÝ, HOÀN TIỀN 299K, LIÊN HỆ -->
     <footer class="bg-[#0b0b0e] border-t border-zinc-800 mt-10">
       <div class="max-w-7xl mx-auto px-4 py-6 text-xs text-zinc-400 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-3">
@@ -244,17 +253,63 @@
           <div class="flex flex-wrap gap-4 text-[#d4ff00]">
             <button type="button" onclick="openLegalModal('terms')" data-i18n="ft_terms" class="hover:underline cursor-pointer">Điều khoản sử dụng</button>
             <button type="button" onclick="openLegalModal('privacy')" data-i18n="ft_privacy" class="hover:underline cursor-pointer">Chính sách dữ liệu (Nghị định 13/2023)</button>
-            <button type="button" onclick="openLegalModal('refund')" data-i18n="ft_refund" class="hover:underline cursor-pointer">Hoàn tiền tuần thử 299k</button>
+            <button type="button" onclick="openLegalModal('refund')" data-i18n="ft_refund" class="hover:underline cursor-pointer">Điều kiện hoàn tiền 299k</button>
           </div>
         </div>
         <p data-i18n="ft_legal_note" class="text-[11px] text-zinc-500 leading-relaxed">
-          Lưu ý dự án / Demo: Dữ liệu coach, chỉ số tham khảo và điều khoản mẫu phục vụ trình bày sản phẩm; các quy định bảo vệ dữ liệu cá nhân (tham chiếu Nghị định 13/2023/NĐ-CP) và điều khoản thanh toán thực tế cần được tư vấn pháp lý rà soát cập nhật trước khi thương mại hóa.
+          Lưu ý dự án / Demo: Dữ liệu mẫu và điều khoản hiển thị phục vụ trình bày sản phẩm; các quy định bảo vệ dữ liệu cá nhân (tham chiếu Nghị định 13/2023/NĐ-CP) và chính sách thanh toán/hoàn tiền thực tế cần được rà soát pháp lý trước khi vận hành chính thức.
         </p>
       </div>
     </footer>
   </div>
 
-  <!-- LEGAL INFO MODAL -->
+  <!-- MODAL UPLOAD & DUYỆT CHỨNG CHỈ -->
+  <div id="cert-verify-modal" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
+    <div class="max-w-2xl w-full panel rounded-2xl p-6 space-y-4 text-xs max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
+        <div>
+          <span data-i18n="cert_badge" class="text-[10px] font-bold uppercase text-[#d4ff00]">XÁC MINH CHỨNG CHỈ</span>
+          <h3 data-i18n="cert_modal_title" class="text-base font-bold text-white mt-0.5">Tải lên chứng chỉ & Cập nhật trạng thái duyệt</h3>
+        </div>
+        <button type="button" onclick="document.getElementById('cert-verify-modal').classList.add('hidden')" class="text-zinc-400 hover:text-white text-lg cursor-pointer">×</button>
+      </div>
+
+      <form onsubmit="submitCertificateUpload(event)" class="space-y-3 bg-[#0a0a0c] p-4 rounded-xl border border-zinc-800">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div>
+            <label data-i18n="cert_lbl_coach" class="block text-zinc-400 mb-1 font-semibold">Chọn HLV</label>
+            <select id="cert-coach-select" onchange="loadCoachCertForm()" class="w-full input-box rounded-lg px-3 py-2 text-white"></select>
+          </div>
+          <div>
+            <label data-i18n="cert_lbl_status" class="block text-zinc-400 mb-1 font-semibold">Trạng thái kiểm duyệt</label>
+            <select id="cert-status-select" class="w-full input-box rounded-lg px-3 py-2 text-white">
+              <option value="verified">Đã xác minh (Verified)</option>
+              <option value="pending">Chờ kiểm duyệt (Pending)</option>
+              <option value="review">Cần bổ sung hồ sơ (Needs Review)</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label data-i18n="cert_lbl_title" class="block text-zinc-400 mb-1 font-semibold">Tên chứng chỉ / Bằng cấp / Thành tích</label>
+          <input id="cert-title-input" type="text" required placeholder="Ví dụ: IFBB Pro Card • Bằng Dinh dưỡng Thể thao" class="w-full input-box rounded-lg px-3 py-2 text-white" />
+        </div>
+
+        <div>
+          <label data-i18n="cert_lbl_file" class="block text-zinc-400 mb-1 font-semibold">Tải file / ảnh chứng chỉ (JPG, PNG, PDF)</label>
+          <input id="cert-file-input" type="file" accept="image/*,application/pdf" onchange="handleCertFilePicked(event)" class="w-full input-box rounded-lg px-3 py-2 text-zinc-300" />
+          <p id="cert-file-preview-name" class="text-[11px] text-[#d4ff00] mt-1"></p>
+          <img id="cert-file-preview-img" src="" class="hidden mt-2 max-h-36 rounded-lg border border-zinc-700" />
+        </div>
+
+        <div class="flex justify-end gap-2 pt-1">
+          <button type="submit" data-i18n="cert_btn_save" class="px-4 py-2 rounded-lg btn-volt cursor-pointer">Lưu chứng chỉ & Huy hiệu</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL PHÁP LÝ & ĐIỀU KIỆN HOÀN TIỀN 299K -->
   <div id="legal-modal" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
     <div class="max-w-lg w-full panel rounded-2xl p-6 space-y-4 text-xs">
       <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
@@ -269,7 +324,7 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- SCREEN 1: AUTH GATE                                                   -->
+  <!-- MÀN HÌNH ĐĂNG NHẬP / ĐĂNG KÝ                                         -->
   <!-- ===================================================================== -->
   <div id="auth-screen" class="hidden min-h-screen flex items-center justify-center p-4">
     <div class="max-w-md w-full panel rounded-2xl p-6 space-y-5 shadow-2xl">
@@ -288,7 +343,7 @@
 
       <div class="grid grid-cols-2 gap-1.5 bg-[#0a0a0c] p-1 rounded-xl border border-zinc-800 text-xs font-bold">
         <button type="button" onclick="switchAuthMode('login')" id="tab-auth-login" data-i18n="tab_login" class="py-2 rounded-lg bg-[#d4ff00] text-black cursor-pointer">Đăng nhập Gmail</button>
-        <button type="button" onclick="switchAuthMode('signup')" id="tab-auth-signup" data-i18n="tab_signup" class="py-2 rounded-lg text-zinc-400 hover:text-white cursor-pointer">Đăng ký tài khoản mới</button>
+        <button type="button" onclick="switchAuthMode('signup')" id="tab-auth-signup" data-i18n="tab_signup" class="py-2 rounded-lg text-zinc-400 hover:text-white cursor-pointer">Đăng ký tài khoản</button>
       </div>
 
       <form onsubmit="handleAuthSubmit(event)" class="space-y-3 text-xs">
@@ -298,24 +353,24 @@
             <div class="grid grid-cols-2 gap-2">
               <label class="p-2.5 rounded-lg bg-[#0a0a0c] border border-zinc-700 flex items-center gap-2 cursor-pointer">
                 <input type="radio" name="reg-role" value="client" checked onchange="toggleCoachSelectField()" class="accent-[#d4ff00]" />
-                <span class="font-bold text-white">Client</span>
+                <span data-i18n="role_client" class="font-bold text-white">Học viên</span>
               </label>
               <label class="p-2.5 rounded-lg bg-[#0a0a0c] border border-zinc-700 flex items-center gap-2 cursor-pointer">
                 <input type="radio" name="reg-role" value="coach" onchange="toggleCoachSelectField()" class="accent-[#d4ff00]" />
-                <span class="font-bold text-[#d4ff00]">Coach</span>
+                <span data-i18n="role_coach" class="font-bold text-[#d4ff00]">Huấn luyện viên</span>
               </label>
             </div>
           </div>
 
           <div>
             <label data-i18n="lbl_fullname" class="block text-zinc-400 mb-1 font-semibold">Họ và tên hiển thị</label>
-            <input id="auth-name" type="text" placeholder="e.g. Thanh Tung Le" class="w-full input-box rounded-lg px-3 py-2 text-white" />
+            <input id="auth-name" type="text" placeholder="Ví dụ: Lê Nguyễn Thanh Tùng" class="w-full input-box rounded-lg px-3 py-2 text-white" />
           </div>
 
           <div id="reg-coach-select-wrap" class="space-y-2">
             <label data-i18n="lbl_choose_coach" class="block text-zinc-400 mb-1 font-semibold">Chọn Coach đồng hành</label>
             <select id="auth-coach-select" onchange="syncCoachSelection('auth')" class="w-full input-box rounded-lg px-3 py-2 text-white"></select>
-            <input id="auth-coach-email" type="email" placeholder="Or enter custom Coach Gmail..." class="w-full input-box rounded-lg px-3 py-2 text-white text-[11px]" />
+            <input id="auth-coach-email" type="email" placeholder="Hoặc nhập Gmail Coach khác nếu có..." class="w-full input-box rounded-lg px-3 py-2 text-white text-[11px]" />
           </div>
         </div>
 
@@ -341,17 +396,11 @@
 
       <div class="relative flex py-1 items-center">
         <div class="flex-grow border-t border-zinc-800"></div>
-        <span class="flex-shrink mx-3 text-[11px] text-zinc-500">OR</span>
+        <span data-i18n="lbl_or" class="flex-shrink mx-3 text-[11px] text-zinc-500">HOẶC</span>
         <div class="flex-grow border-t border-zinc-800"></div>
       </div>
 
       <button type="button" id="btn-google-oauth" onclick="signInWithGoogleOAuth()" class="w-full py-2.5 rounded-xl bg-[#18181d] hover:bg-zinc-800 border border-zinc-700 text-xs font-bold text-white flex items-center justify-center gap-2.5 cursor-pointer transition">
-        <svg class="w-4 h-4" viewBox="0 0 24 24">
-          <path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.6l3.1-3.1C17.3 1.7 14.8 1 12 1 7.4 1 3.5 3.6 1.6 7.4l3.7 2.8C6.2 7.2 8.9 5 12 5z"/>
-          <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.6l3.7 2.9c2.2-2 3.7-5 3.7-8.7z"/>
-          <path fill="#FBBC05" d="M5.3 14.8c-.2-.8-.4-1.6-.4-2.5s.2-1.7.4-2.5L1.6 7C.6 9 0 11.2 0 13.5s.6 4.5 1.6 6.5l3.7-2.8z"/>
-          <path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3.1 0-5.8-2.1-6.7-5l-3.7 2.8C3.5 21.1 7.4 24 12 24z"/>
-        </svg>
         <span data-i18n="btn_google">Tiếp tục bằng Google (Gmail OAuth)</span>
       </button>
 
@@ -359,7 +408,7 @@
     </div>
   </div>
 
-  <!-- SCREEN 1.2: RESET PASSWORD -->
+  <!-- ĐẶT LẠI MẬT KHẨU -->
   <div id="reset-password-screen" class="hidden min-h-screen flex items-center justify-center p-4">
     <div class="max-w-md w-full panel rounded-2xl p-6 space-y-4 shadow-2xl">
       <h2 data-i18n="reset_title" class="text-xl font-bold text-white">Đặt lại mật khẩu</h2>
@@ -371,7 +420,7 @@
     </div>
   </div>
 
-  <!-- SCREEN 1.5: OAUTH ONBOARDING -->
+  <!-- HOÀN TẤT HỒ SƠ OAUTH -->
   <div id="oauth-onboarding-screen" class="hidden min-h-screen flex items-center justify-center p-4">
     <div class="max-w-md w-full panel rounded-2xl p-6 space-y-5 shadow-2xl">
       <div class="space-y-1">
@@ -384,18 +433,18 @@
         <div class="grid grid-cols-2 gap-2.5">
           <label class="p-3 rounded-xl bg-[#0a0a0c] border border-zinc-700 flex items-center gap-2 cursor-pointer">
             <input type="radio" name="oauth-role" value="client" checked onchange="toggleOAuthCoachField()" class="accent-[#d4ff00]" />
-            <span class="font-bold text-white">Client</span>
+            <span data-i18n="role_client" class="font-bold text-white">Học viên</span>
           </label>
           <label class="p-3 rounded-xl bg-[#0a0a0c] border border-zinc-700 flex items-center gap-2 cursor-pointer">
             <input type="radio" name="oauth-role" value="coach" onchange="toggleOAuthCoachField()" class="accent-[#d4ff00]" />
-            <span class="font-bold text-[#d4ff00]">Coach</span>
+            <span data-i18n="role_coach" class="font-bold text-[#d4ff00]">Huấn luyện viên</span>
           </label>
         </div>
 
         <input id="oauth-fullname" type="text" required placeholder="Tên hiển thị" class="w-full input-box rounded-lg px-3 py-2 text-white" />
         <div id="oauth-coach-email-wrap" class="space-y-2">
           <select id="oauth-coach-select" onchange="syncCoachSelection('oauth')" class="w-full input-box rounded-lg px-3 py-2 text-white"></select>
-          <input id="oauth-coach-email" type="email" placeholder="Or enter custom Coach Gmail" class="w-full input-box rounded-lg px-3 py-2 text-white text-[11px]" />
+          <input id="oauth-coach-email" type="email" placeholder="Hoặc nhập Gmail Coach khác" class="w-full input-box rounded-lg px-3 py-2 text-white text-[11px]" />
         </div>
 
         <button type="submit" data-i18n="onboard_btn" class="w-full py-2.5 rounded-xl btn-volt text-sm cursor-pointer">Vào không gian tập luyện</button>
@@ -404,7 +453,7 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- SCREEN 2: AUTHENTICATED 1-1 COACHING WORKSPACE                        -->
+  <!-- KHÔNG GIAN TẬP LUYỆN 1-1                                              -->
   <!-- ===================================================================== -->
   <div id="app-shell" class="hidden min-h-screen flex flex-col">
     <header class="bg-[#0e0e12] border-b border-zinc-800 sticky top-0 z-40">
@@ -442,7 +491,6 @@
     </header>
 
     <main class="max-w-7xl w-full mx-auto px-4 py-6 flex-1 space-y-5">
-      <!-- BẢNG "WHO NEEDS ATTENTION TODAY" CHO COACH -->
       <div id="coach-attention-board" class="hidden panel rounded-2xl p-4 space-y-3 border-amber-500/40 bg-gradient-to-r from-[#161512] to-[#121216]">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2">
@@ -451,14 +499,13 @@
             <span data-i18n="ai_guard_badge" class="px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 text-[10px] font-bold">AI gợi ý • Coach duyệt</span>
           </div>
           <div class="text-xs text-zinc-400">
-            <span data-i18n="lbl_retention">Tỷ lệ giữ chân tháng:</span> <strong id="coach-retention-label" class="text-emerald-400">--</strong> • <span data-i18n="lbl_mrr">Doanh thu dự kiến:</span> <strong class="text-[#d4ff00]" id="coach-mrr-label">--</strong>
+            <span data-i18n="lbl_retention">Tỷ lệ giữ chân:</span> <strong id="coach-retention-label" class="text-emerald-400">--</strong> • <span data-i18n="lbl_mrr">Doanh thu ước tính:</span> <strong class="text-[#d4ff00]" id="coach-mrr-label">--</strong>
           </div>
         </div>
         <div id="attention-cards-list" class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs"></div>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <!-- COACH SIDEBAR -->
         <div id="coach-sidebar" class="hidden lg:col-span-4 panel rounded-xl p-4 space-y-4">
           <div class="border-b border-zinc-800 pb-3">
             <h2 class="text-xs font-bold uppercase text-[#d4ff00]"><span data-i18n="lbl_roster">Học viên đang quản lý</span> (<span id="coach-client-count">0</span>)</h2>
@@ -467,7 +514,6 @@
           <div id="coach-roster-list" class="space-y-2"></div>
         </div>
 
-        <!-- MAIN WORKSPACE -->
         <div id="main-workspace-col" class="lg:col-span-12 space-y-5">
           <div id="coach-no-client-empty" class="hidden panel rounded-xl p-10 text-center space-y-2">
             <p data-i18n="empty_roster_title" class="font-display text-2xl font-bold uppercase text-white">Chưa có học viên nào liên kết với Gmail của bạn</p>
@@ -475,7 +521,6 @@
           </div>
 
           <div id="active-workspace-body" class="space-y-5">
-            <!-- HEADER CARD + NAVIGATION TABS -->
             <div class="panel rounded-xl p-4 space-y-3">
               <div class="flex flex-wrap items-center justify-between gap-3">
                 <div>
@@ -513,7 +558,7 @@
             <!-- AI COMPOSER -->
             <div id="gemini-dropzone" ondragover="event.preventDefault();this.classList.add('border-[#d4ff00]')" ondragleave="this.classList.remove('border-[#d4ff00]')" ondrop="handleComposerDrop(event)" class="relative rounded-2xl bg-[#16171b] border border-zinc-700/80 p-3.5 transition shadow-lg space-y-2.5">
               <div id="composer-attachments" class="hidden flex flex-wrap gap-2.5 pb-2.5 border-b border-zinc-800"></div>
-              <textarea id="composer-prompt" rows="2" onpaste="handleComposerPaste(event)" placeholder="Paste workout/meal screenshot (Ctrl+V) or ask AI to swap meals & estimate macros..." class="w-full bg-transparent text-sm text-white placeholder-zinc-400 resize-none focus:outline-none"></textarea>
+              <textarea id="composer-prompt" rows="2" onpaste="handleComposerPaste(event)" placeholder="Dán ảnh giáo án/bữa ăn (Ctrl+V) hoặc yêu cầu AI đổi món, ước tính Macro..." class="w-full bg-transparent text-sm text-white placeholder-zinc-400 resize-none focus:outline-none"></textarea>
 
               <div class="flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t border-zinc-800/80">
                 <div class="flex items-center gap-2 relative">
@@ -535,7 +580,7 @@
               </div>
             </div>
 
-            <!-- TAB 1: WORKOUT SET-BY-SET -->
+            <!-- TAB 1: WORKOUT -->
             <div id="pane-workout" class="panel rounded-xl p-4 space-y-4">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div id="muscle-pills" class="flex gap-1.5 overflow-x-auto pb-1"></div>
@@ -548,7 +593,7 @@
               <div id="workout-cards-list" class="space-y-3"></div>
             </div>
 
-            <!-- TAB 2: PROGRESS CHARTS & PR -->
+            <!-- TAB 2: PROGRESS & PR -->
             <div id="pane-progress" class="hidden panel rounded-xl p-5 space-y-5">
               <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div class="p-4 rounded-xl bg-[#0a0a0c] border border-zinc-800">
@@ -578,7 +623,7 @@
               </div>
             </div>
 
-            <!-- TAB 3: WEEKLY CHECK-IN + COACH 1-TAP APPROVAL -->
+            <!-- TAB 3: CHECK-IN -->
             <div id="pane-checkin" class="hidden panel rounded-xl p-5 space-y-5">
               <div>
                 <h3 data-i18n="ci_title" class="text-base font-bold text-white">Check-in hằng tuần & Điều chỉnh giáo án</h3>
@@ -601,9 +646,9 @@
                 <div>
                   <label data-i18n="ci_lbl_hun" class="block text-zinc-400 mb-1 font-semibold">Mức đói / Tuân thủ ăn</label>
                   <select id="ci-hunger" class="w-full input-box rounded-lg px-3 py-2 text-white">
-                    <option value="Stable energy & adherence">Stable energy & adherence</option>
-                    <option value="Slightly hungry late day">Slightly hungry late day</option>
-                    <option value="Too full / Hard to finish">Too full / Hard to finish</option>
+                    <option value="Năng lượng ổn định & bám thực đơn">Năng lượng ổn định & bám thực đơn</option>
+                    <option value="Hơi đói vào cuối ngày">Hơi đói vào cuối ngày</option>
+                    <option value="Khó ăn hết khẩu phần">Khó ăn hết khẩu phần</option>
                   </select>
                 </div>
                 <div class="flex items-end">
@@ -614,7 +659,7 @@
               <div id="checkin-history-list" class="space-y-3"></div>
             </div>
 
-            <!-- TAB 4: MEALS (GROCERY LIST) & SUPPS -->
+            <!-- TAB 4: MEALS & SUPPS -->
             <div id="pane-meals" class="hidden space-y-5">
               <div class="panel rounded-xl p-4 space-y-4">
                 <div class="flex flex-wrap items-center justify-between gap-2">
@@ -636,9 +681,9 @@
                   <table class="w-full border-collapse text-left">
                     <thead>
                       <tr class="excel-header">
-                        <th class="excel-cell w-12 text-center text-[#d4ff00]">Done</th>
-                        <th class="excel-cell">Meal / Time</th>
-                        <th class="excel-cell">Food & Portion (g)</th>
+                        <th class="excel-cell w-12 text-center text-[#d4ff00]">Xong</th>
+                        <th class="excel-cell">Bữa / Khung giờ</th>
+                        <th class="excel-cell">Món & Định lượng (g)</th>
                         <th class="excel-cell w-20 text-center">Protein</th>
                         <th class="excel-cell w-20 text-center">Carb</th>
                         <th class="excel-cell w-20 text-center">Fat</th>
@@ -654,7 +699,7 @@
               <div class="panel rounded-xl p-4 space-y-3">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <h3 data-i18n="supps_title" class="text-sm font-bold text-white">Protocol Supplements & Nhắc giờ dùng</h3>
+                    <h3 data-i18n="supps_title" class="text-sm font-bold text-white">Bổ sung dinh dưỡng & Nhắc giờ dùng</h3>
                     <p data-i18n="supps_disclaimer" class="text-[11px] text-amber-300">Lưu ý: Thông tin bổ sung chỉ mang tính tham khảo dinh dưỡng thể thao, không thay thế chỉ định y khoa.</p>
                   </div>
                   <button id="btn-add-supp" onclick="addSuppRow()" data-i18n="btn_add_supp" class="px-3 py-1.5 rounded-lg btn-volt text-xs cursor-pointer">+ Thêm mục</button>
@@ -664,11 +709,11 @@
                   <table class="w-full border-collapse text-left">
                     <thead>
                       <tr class="excel-header">
-                        <th class="excel-cell">Supplement</th>
-                        <th class="excel-cell">Day Type</th>
-                        <th class="excel-cell">Timing</th>
-                        <th class="excel-cell">Dosage</th>
-                        <th class="excel-cell">Allergies / Meds & Notes</th>
+                        <th class="excel-cell">Sản phẩm</th>
+                        <th class="excel-cell">Loại ngày</th>
+                        <th class="excel-cell">Giờ dùng</th>
+                        <th class="excel-cell">Liều lượng</th>
+                        <th class="excel-cell">Dị ứng / Thuốc & Ghi chú</th>
                         <th class="excel-cell w-10 text-center coach-only-col">×</th>
                       </tr>
                     </thead>
@@ -678,11 +723,11 @@
               </div>
             </div>
 
-            <!-- TAB 5: CHAT 1-1 & COACH WORKING HOURS -->
+            <!-- TAB 5: CHAT 1-1 -->
             <div id="pane-chat" class="hidden panel rounded-2xl overflow-hidden flex flex-col border border-zinc-800">
               <div class="px-4 py-3 bg-[#16171d] border-b border-zinc-800 flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <p id="chat-partner-title" class="text-sm font-bold text-white">1-1 Direct Channel</p>
+                  <p id="chat-partner-title" class="text-sm font-bold text-white">Kênh trao đổi 1-1</p>
                   <p data-i18n="chat_hours" class="text-[11px] text-zinc-400">
                     Giờ làm việc của Coach: <span class="text-[#d4ff00] font-semibold">08:00 – 21:00 hàng ngày</span> (tin nhắn ngoài giờ sẽ được phản hồi vào sáng hôm sau)
                   </p>
@@ -704,7 +749,7 @@
                   <input type="file" accept="image/*" onchange="handleChatImageSelect(event)" class="hidden" />
                 </label>
 
-                <input id="chat-input" type="text" onpaste="handleChatPaste(event)" placeholder="Message, paste Form Check video timestamp, or request adjustment..." class="flex-1 rounded-full bg-[#0a0a0c] border border-zinc-700 px-4 py-2 text-xs text-white focus:outline-none focus:border-[#d4ff00]" />
+                <input id="chat-input" type="text" onpaste="handleChatPaste(event)" placeholder="Nhắn tin, gửi mốc thời gian Form Check hoặc yêu cầu chỉnh giáo án..." class="flex-1 rounded-full bg-[#0a0a0c] border border-zinc-700 px-4 py-2 text-xs text-white focus:outline-none focus:border-[#d4ff00]" />
                 <button type="submit" data-i18n="btn_send" class="px-4 py-2 rounded-full btn-volt text-xs cursor-pointer">Gửi</button>
               </form>
             </div>
@@ -723,59 +768,78 @@
 
     const I18N = {
       vi: {
+        hdr_tag: "SẢNH HLV & HỆ ĐIỀU HÀNH 1-1",
         nav_find: "Tìm & So sánh Coach",
-        nav_intake: "Hồ sơ Học viên (1 lần)",
-        nav_biz: "Gói & Doanh thu",
+        nav_intake: "Hồ sơ Học viên",
+        nav_pricing: "Bảng giá",
+        nav_cert: "Upload & Duyệt chứng chỉ",
         nav_login: "Đăng nhập / Đăng ký",
+        hero_badge: "Chứng chỉ đã xác minh • Tập thử 7 ngày 299k • Nhật ký từng Set • Cảnh báo giữ chân",
         hero_title: 'Ghép đôi đúng Coach, <span class="text-[#d4ff00]">tập thử 7 ngày</span> & theo dõi từng Set',
-        hero_desc: "So sánh trực diện các Coach đã xác minh chứng chỉ, thời gian phản hồi và slot còn trống. Trải nghiệm 7 ngày tập thử trước khi xuống tiền, sau đó bước vào không gian 1-1 ghi từng set tạ, check-in hằng tuần và cảnh báo giữ chân tự động.",
+        hero_desc: "So sánh trực diện các HLV kèm chứng chỉ, trạng thái kiểm duyệt, thời gian phản hồi và slot trống. Tập thử 7 ngày trước khi đăng ký gói tháng, sau đó ghi nhận từng set tạ, check-in hằng tuần và thực đơn trong một không gian 1-1.",
         hero_cta_client: "Tìm Coach phù hợp ngay",
-        hero_cta_coach: "Đăng ký làm HLV (Coach)",
-        intake_step: "Bước 1 • Điền 1 lần dùng cho mọi Coach",
+        hero_cta_coach: "Đăng ký làm Huấn luyện viên",
+        intake_step: "Bước 1 • Điền 1 lần cho mọi Coach",
         intake_title: "Hồ sơ tập luyện & Thể trạng ban đầu",
-        intake_sub: "Tự động tính điểm khớp và gửi thẳng cho Coach khi bạn chọn đồng hành",
+        intake_sub: "Tự động tính độ tương thích và gửi kèm khi chọn Coach",
         lbl_exp: "Trình độ hiện tại",
         lbl_goal: "Mục tiêu chính",
         lbl_budget: "Ngân sách / tháng",
         lbl_sched: "Lịch rảnh & Dụng cụ",
         lbl_inj: "Chấn thương / Lưu ý sức khỏe",
-        match_step: "Bước 2 • Xác minh chứng chỉ & So sánh minh bạch",
-        match_title: "Danh sách Coach đề xuất cho bạn (6 HLV mẫu)",
+        match_step: "Bước 2 • Huy hiệu chứng chỉ & So sánh minh bạch",
+        match_title: "Danh sách 6 Coach đề xuất cho bạn",
+        btn_cert_panel: "Quản lý & Duyệt chứng chỉ",
         btn_compare_label: "So sánh Coach đã chọn",
         compare_heading: "Bảng so sánh trực diện các Coach đã chọn",
         btn_clear: "Xóa chọn",
-        biz_title: "Bảng gói & Cơ chế phí tách bạch",
-        biz_sub: "Phân tách rõ gói dành cho Học viên và gói phần mềm dành cho Coach để tránh nhầm lẫn đối tượng.",
-        for_clients_title: "Gói dành cho Học viên",
-        for_clients_badge: "Tập thử trước khi cam kết",
+        biz_title: "Bảng giá & Cơ chế phí tách bạch",
+        biz_sub: "Phân tách rõ gói dành cho Học viên và gói công cụ vận hành dành cho Coach.",
+        badge_for_client: "DÀNH CHO HỌC VIÊN",
+        for_clients_title: "Các gói dành cho Học viên",
+        for_clients_badge: "Có tuần thử 7 ngày",
         pkg_trial_name: "Tuần tập thử 1-1 (7 ngày)",
-        pkg_trial_desc: "Trải nghiệm giáo án mẫu, chat làm quen và 1 buổi rà form/thực đơn với Coach trước khi ký gói tháng.",
+        pkg_trial_desc: "Trải nghiệm giáo án mẫu, chat 1-1 và 1 phiên rà form/thực đơn với Coach trước khi ký gói tháng.",
+        link_refund_cond: "Xem điều kiện hoàn tiền tuần thử 299k →",
         pkg_1on1_name: "Gói đồng hành 1-1 theo tháng",
-        pkg_1on1_price: "2.2M – 4.5M / mo",
-        pkg_1on1_desc: "Học viên thanh toán gói tháng qua nền tảng; nền tảng thu 15% phí kết nối trên tháng đầu (từ tháng thứ 2 giảm về 0% hoa hồng giao dịch).",
-        pkg_self_name: "Self-Guided Plus (Tự tập + Ghi Set + AI đổi món)",
-        pkg_self_desc: "Dành cho người tự tập có kỷ luật: ghi từng set tạ, biểu đồ PR, danh sách đi chợ và tối đa 30 lượt AI/tháng.",
-        for_coaches_title: "Gói phần mềm & Công cụ vận hành cho Coach",
-        for_coaches_badge: "0% phí giao dịch từ tháng 2",
-        pkg_saas_name: "Coach OS Pro Subscription",
-        pkg_saas_why: "<strong>Tại sao Coach trả phí thuê bao này?</strong> Vì từ tháng thứ 2 nền tảng thu <strong>0% hoa hồng</strong> trên tiền học phí của Coach, đồng thời cung cấp sẵn sổ theo dõi set tạ, check-in tuần, cảnh báo nguy cơ nghỉ tập và 150 lượt AI/tháng để Coach tiết kiệm thời gian quản lý nhiều học viên.",
-        pkg_saas_bullets: "<li>Quản lý toàn bộ roster học viên, lịch sử tạ & check-in trên một màn hình</li><li>Cảnh báo sớm học viên có dấu hiệu quá tải (RPE cao) hoặc chững cân</li><li>Bóc tách ảnh giáo án/bữa ăn bằng AI — Coach luôn là người duyệt cuối cùng</li>",
+        pkg_1on1_price: "2.2M – 4.5M / tháng",
+        pkg_1on1_desc: "Học viên đóng phí tháng qua nền tảng; nền tảng thu 15% phí kết nối trên tháng đầu (từ tháng thứ 2 giảm về 0% hoa hồng giao dịch).",
+        pkg_self_name: "Tự tập nâng cao (Ghi Set + AI đổi món)",
+        pkg_self_price: "89.000đ / tháng",
+        pkg_self_desc: "Dành cho người tự tập có kỷ luật: ghi từng set tạ, biểu đồ PR, danh sách đi chợ và 30 lượt AI/tháng.",
+        badge_for_coach: "DÀNH CHO HUẤN LUYỆN VIÊN",
+        for_coaches_title: "Gói phần mềm vận hành cho Coach",
+        for_coaches_badge: "0% hoa hồng từ tháng 2",
+        pkg_saas_name: "Gói Coach OS Pro",
+        pkg_saas_price: "399.000đ / tháng",
+        pkg_saas_why: "<strong>Lý do Coach trả 399.000đ/tháng:</strong> Từ tháng thứ 2, nền tảng không thu hoa hồng trên học phí của Coach (0%), đổi lại Coach sử dụng công cụ quản lý roster học viên, lịch sử set tạ, check-in tuần, cảnh báo nguy cơ nghỉ tập và 150 lượt AI/tháng để tiết kiệm thời gian quản lý.",
+        pkg_saas_bullets: "<li>Theo dõi toàn bộ học viên, mức tạ và check-in tuần trên một màn hình</li><li>Cảnh báo sớm học viên RPE cao hoặc chững cân</li><li>Bóc tách ảnh giáo án/bữa ăn bằng AI — Coach duyệt trước khi áp dụng</li>",
+        cert_badge: "XÁC MINH CHỨNG CHỈ",
+        cert_modal_title: "Tải lên chứng chỉ & Cập nhật trạng thái duyệt",
+        cert_lbl_coach: "Chọn HLV",
+        cert_lbl_status: "Trạng thái kiểm duyệt",
+        cert_lbl_title: "Tên chứng chỉ / Bằng cấp / Thành tích",
+        cert_lbl_file: "Tải file / ảnh chứng chỉ (JPG, PNG, PDF)",
+        cert_btn_save: "Lưu chứng chỉ & Huy hiệu",
         ft_contact: "Liên hệ hỗ trợ: support@procoachmatch.ai • Cầu Giấy, Hà Nội",
         ft_terms: "Điều khoản sử dụng",
         ft_privacy: "Chính sách dữ liệu (Nghị định 13/2023)",
-        ft_refund: "Hoàn tiền tuần thử 299k",
-        ft_legal_note: "Lưu ý dự án / Demo: Dữ liệu coach, chỉ số tham khảo và điều khoản mẫu phục vụ trình bày sản phẩm; các quy định bảo vệ dữ liệu cá nhân (tham chiếu Nghị định 13/2023/NĐ-CP) và điều khoản thanh toán thực tế cần được tư vấn pháp lý rà soát cập nhật trước khi thương mại hóa.",
+        ft_refund: "Điều kiện hoàn tiền 299k",
+        ft_legal_note: "Lưu ý dự án / Demo: Dữ liệu mẫu và điều khoản hiển thị phục vụ trình bày sản phẩm; các quy định bảo vệ dữ liệu cá nhân (tham chiếu Nghị định 13/2023/NĐ-CP) và chính sách thanh toán/hoàn tiền thực tế cần được rà soát pháp lý trước khi vận hành chính thức.",
         btn_back_hall: "← Quay lại Sảnh Coach",
         auth_sub: "Đăng nhập hoặc đăng ký để vào không gian huấn luyện 1-1",
         tab_login: "Đăng nhập Gmail",
-        tab_signup: "Đăng ký tài khoản mới",
+        tab_signup: "Đăng ký tài khoản",
         lbl_role: "Bạn tham gia với vai trò nào?",
+        role_client: "Học viên",
+        role_coach: "Huấn luyện viên",
         lbl_fullname: "Họ và tên hiển thị",
         lbl_choose_coach: "Chọn Coach đồng hành",
         lbl_your_mail: "Địa chỉ Gmail của bạn",
         lbl_pw_8: "Mật khẩu (tối thiểu 8 ký tự)",
         btn_forgot: "Quên mật khẩu?",
         btn_submit_login: "Đăng nhập vào không gian riêng",
+        lbl_or: "HOẶC",
         btn_google: "Tiếp tục bằng Google (Gmail OAuth)",
         reset_title: "Đặt lại mật khẩu",
         reset_btn: "Lưu mật khẩu mới",
@@ -789,7 +853,7 @@
         attn_title: 'Bảng "Ai cần chú ý hôm nay" — Cảnh báo giữ chân AI',
         ai_guard_badge: "AI gợi ý • Coach duyệt",
         lbl_retention: "Tỷ lệ giữ chân:",
-        lbl_mrr: "Doanh thu dự kiến:",
+        lbl_mrr: "Doanh thu ước tính:",
         lbl_roster: "Học viên đang quản lý",
         empty_roster_title: "Chưa có học viên nào liên kết với Gmail của bạn",
         empty_roster_desc: "Khi học viên chọn bạn từ Sảnh Coach hoặc nhập Gmail của bạn, hồ sơ sẽ tự động xuất hiện tại đây.",
@@ -818,7 +882,7 @@
         meals_title: "Thực đơn cá nhân hóa (AI ước tính Macro • Coach duyệt)",
         btn_grocery: "Tạo danh sách đi chợ tuần",
         btn_add_meal: "+ Thêm bữa ăn",
-        supps_title: "Protocol Supplements & Nhắc giờ dùng",
+        supps_title: "Bổ sung dinh dưỡng & Nhắc giờ dùng",
         supps_disclaimer: "Lưu ý: Thông tin bổ sung chỉ mang tính tham khảo dinh dưỡng thể thao, không thay thế chỉ định y khoa.",
         btn_add_supp: "+ Thêm mục",
         chat_hours: 'Giờ làm việc của Coach: <span class="text-[#d4ff00] font-semibold">08:00 – 21:00 hàng ngày</span> (tin nhắn ngoài giờ sẽ được phản hồi vào sáng hôm sau)',
@@ -828,59 +892,78 @@
         btn_send: "Gửi"
       },
       en: {
+        hdr_tag: "COACH DIRECTORY & 1-1 OS",
         nav_find: "Find & Compare Coaches",
-        nav_intake: "One-Time Client Intake",
-        nav_biz: "Plans & Revenue",
+        nav_intake: "Client Intake",
+        nav_pricing: "Pricing",
+        nav_cert: "Upload & Verify Certs",
         nav_login: "Sign In / Sign Up",
+        hero_badge: "Verified Badges • 7-Day Trial 299k • Set-by-Set Logs • Retention Alerts",
         hero_title: 'Match the Right Coach, <span class="text-[#d4ff00]">7-Day Trial</span> & Set-by-Set Logs',
-        hero_desc: "Compare coaches with verified credentials, response speed, and open slots. De-risk with a 7-day trial week before committing, then train inside a 1-1 OS with set-by-set tracking, weekly check-ins, and retention alerts.",
+        hero_desc: "Compare coaches with credentials, verification status, response speed, and open slots. Start with a 7-day trial before monthly billing, then log every set, weekly check-in, and meal inside one workspace.",
         hero_cta_client: "Find My Ideal Coach",
         hero_cta_coach: "Apply as a Coach",
-        intake_step: "Step 1 • Fill Once, Share With Any Coach",
+        intake_step: "Step 1 • Fill Once For Any Coach",
         intake_title: "Training Profile & Baseline Readiness",
-        intake_sub: "Automatically computes match scores and shares your profile with your chosen Coach",
+        intake_sub: "Computes match score and shares your profile with your chosen Coach",
         lbl_exp: "Experience Level",
         lbl_goal: "Primary Goal",
         lbl_budget: "Monthly Budget",
         lbl_sched: "Schedule & Equipment",
         lbl_inj: "Injuries / Health Notes",
-        match_step: "Step 2 • Verified Credentials & Side-by-Side Comparison",
-        match_title: "Recommended Coaches For You (6 Sample Coaches)",
+        match_step: "Step 2 • Verified Credential Badges & Side-by-Side Comparison",
+        match_title: "6 Recommended Coaches For You",
+        btn_cert_panel: "Manage & Verify Certs",
         btn_compare_label: "Compare Selected Coaches",
         compare_heading: "Side-by-Side Coach Comparison",
         btn_clear: "Clear",
-        biz_title: "Plans & Fee Structure Split by Audience",
-        biz_sub: "Separates client plans from coach software subscriptions so each side sees only relevant terms.",
-        for_clients_title: "Plans For Clients",
-        for_clients_badge: "Try before monthly commitment",
+        biz_title: "Pricing & Fee Structure Split by Audience",
+        biz_sub: "Separates plans for trainees from operating tools for coaches.",
+        badge_for_client: "FOR TRAINEES",
+        for_clients_title: "Plans For Trainees",
+        for_clients_badge: "7-day trial available",
         pkg_trial_name: "7-Day 1-1 Trial Week",
-        pkg_trial_desc: "Test sample programming, intro chat, and 1 form/meal check-in with your Coach before buying a monthly plan.",
+        pkg_trial_desc: "Test sample programming, 1-1 chat, and 1 form/meal check-in before committing to a monthly plan.",
+        link_refund_cond: "View 299k ($12) trial refund conditions →",
         pkg_1on1_name: "Monthly 1-1 Coaching Plan",
         pkg_1on1_price: "$88 – $180 / mo",
-        pkg_1on1_desc: "Clients pay monthly on-platform; platform takes a 15% first-month matching fee, dropping to 0% transaction commission from Month 2.",
+        pkg_1on1_desc: "Trainees pay monthly on-platform; 15% first-month matching fee, dropping to 0% transaction commission from Month 2.",
         pkg_self_name: "Self-Guided Plus (Set Logs + AI Meal Swaps)",
-        pkg_self_desc: "For self-directed lifters: set-by-set tracking, PR charts, weekly grocery lists, and up to 30 AI credits/mo.",
-        for_coaches_title: "Coach OS & Workflow Subscription",
-        for_coaches_badge: "0% transaction fee from Month 2",
-        pkg_saas_name: "Coach OS Pro Subscription",
-        pkg_saas_why: "<strong>Why do Coaches pay this monthly subscription?</strong> From Month 2 onward, the platform charges <strong>0% commission</strong> on coaching fees while providing set-by-set logs, weekly check-ins, drop-off risk alerts, and 150 AI credits/mo so coaches manage more clients without scattered spreadsheets.",
-        pkg_saas_bullets: "<li>Manage full client roster, lift history, and weekly check-ins in one view</li><li>Early alerts when clients show high fatigue (RPE) or weight plateaus</li><li>AI OCR for workout/meal photos — Coach always gives final approval</li>",
+        pkg_self_price: "$4 / mo (89,000 VND)",
+        pkg_self_desc: "For disciplined lifters: set-by-set tracking, PR charts, weekly grocery list, and 30 AI credits/mo.",
+        badge_for_coach: "FOR COACHES",
+        for_coaches_title: "Coach OS Subscription",
+        for_coaches_badge: "0% commission from Month 2",
+        pkg_saas_name: "Coach OS Pro Plan",
+        pkg_saas_price: "$16 / mo (399,000 VND)",
+        pkg_saas_why: "<strong>Why Coaches pay 399,000 VND/mo:</strong> From Month 2 onward, coaching fees carry <strong>0% platform commission</strong> while providing roster management, set logs, weekly check-ins, drop-off risk alerts, and 150 AI credits/mo.",
+        pkg_saas_bullets: "<li>Manage client roster, lift history, and weekly check-ins in one screen</li><li>Early alerts for high RPE fatigue or weight plateaus</li><li>AI OCR for workout/meal photos — Coach always reviews first</li>",
+        cert_badge: "CREDENTIAL VERIFICATION",
+        cert_modal_title: "Upload Certificate & Update Verification Status",
+        cert_lbl_coach: "Select Coach",
+        cert_lbl_status: "Verification Status",
+        cert_lbl_title: "Certificate / Credential / Achievement Title",
+        cert_lbl_file: "Upload Certificate Image / PDF",
+        cert_btn_save: "Save Certificate & Badge",
         ft_contact: "Support: support@procoachmatch.ai • Cau Giay, Hanoi",
         ft_terms: "Terms of Service",
         ft_privacy: "Data Privacy (Decree 13/2023 Ref.)",
-        ft_refund: "299k Trial Refund Policy",
-        ft_legal_note: "Project / Demo Notice: Sample coach profiles, placeholder metrics, and policy summaries are for product presentation; personal data protections (referencing Vietnam Decree 13/2023/ND-CP) and payment terms require legal review before commercial launch.",
+        ft_refund: "299k Trial Refund Terms",
+        ft_legal_note: "Project / Demo Notice: Sample coach data and policy summaries are for product demonstration; data privacy (referencing Vietnam Decree 13/2023/ND-CP) and refund/payment terms require formal legal review before commercial launch.",
         btn_back_hall: "← Back to Coach Directory",
         auth_sub: "Sign in or register to enter your 1-1 coaching workspace",
         tab_login: "Gmail Sign In",
         tab_signup: "Create Account",
         lbl_role: "Select your role",
+        role_client: "Trainee",
+        role_coach: "Coach",
         lbl_fullname: "Full Display Name",
         lbl_choose_coach: "Select Your Coach",
         lbl_your_mail: "Your Gmail Address",
         lbl_pw_8: "Password (min 8 characters)",
         btn_forgot: "Forgot password?",
         btn_submit_login: "Enter Private Workspace",
+        lbl_or: "OR",
         btn_google: "Continue with Google (Gmail OAuth)",
         reset_title: "Reset Password",
         reset_btn: "Save New Password",
@@ -894,10 +977,10 @@
         attn_title: '"Who Needs Attention Today" — AI Retention Alerts',
         ai_guard_badge: "AI Suggested • Coach Approved",
         lbl_retention: "Retention:",
-        lbl_mrr: "Projected MRR:",
+        lbl_mrr: "Projected Revenue:",
         lbl_roster: "Active Roster",
-        empty_roster_title: "No clients linked to your Gmail yet",
-        empty_roster_desc: "Once a client picks you from the Coach Directory or enters your Gmail, their profile appears here automatically.",
+        empty_roster_title: "No trainees linked to your Gmail yet",
+        empty_roster_desc: "Once a trainee picks you from the Coach Directory or enters your Gmail, their profile appears here automatically.",
         badge_1on1: "1-1 COACHING PLAN",
         btn_switch_coach: "Save / Switch Coach",
         tab_workout: "1. Set-by-Set Log",
@@ -914,7 +997,7 @@
         chart_bw_title: "Body Weight Trend (Weekly Check-ins)",
         chart_pr_title: "Personal Records (PRs) by Exercise",
         ci_title: "Weekly Check-in & 1-Tap Plan Adjustment",
-        ci_sub: "Clients submit weekly biofeedback; Coaches approve as-is or trigger a 15% deload in one tap.",
+        ci_sub: "Trainees submit weekly biofeedback; Coaches approve as-is or trigger a 15% deload in one tap.",
         ci_lbl_bw: "Morning Weight (kg)",
         ci_lbl_sleep: "Avg Sleep (hrs/night)",
         ci_lbl_fat: "Fatigue Score (1–10)",
@@ -936,145 +1019,182 @@
 
     const COACH_DIRECTORY = [
       {
-        id: "coach_liem",
-        name: "Coach Liêm (@liemluu2512)",
-        email: "coachliem.pro@gmail.com",
-        levelLabel: "Pro Prep",
-        certStatusVi: "Đã xác minh: IFBB Pro & Dinh dưỡng thể thao",
-        certStatusEn: "Verified: IFBB Pro & Sports Nutrition",
+        id: "coach_liem_luu",
+        name: "Liêm Lưu",
+        email: "liemluu.pro@gmail.com",
+        levelVi: "IFBB Pro Thể hình đầu tiên của VN",
+        levelEn: "First Vietnamese IFBB Pro Bodybuilder",
+        certTitle: "IFBB Pro Card • Bằng Dinh dưỡng Thể thao",
+        certStatus: "verified",
+        certFileName: "liem-luu-ifbb-pro.jpg",
+        avatarDataUrl: "",
         tier: "competitor",
         goals: ["physique", "hypertrophy"],
-        priceLabelVi: "4.500.000đ / tháng",
-        priceLabelEn: "$180 / month",
-        trialLabelVi: "Tập thử 7 ngày: 299.000đ",
-        trialLabelEn: "7-Day Trial: $12",
+        priceVi: "4.500.000đ / tháng",
+        priceEn: "$180 / month",
+        trialVi: "Tập thử 7 ngày: 299.000đ",
+        trialEn: "7-Day Trial: $12",
         budgetBand: "high",
         slotsLeft: 2,
-        responseTime: "< 45 min",
-        rating: "5.0 (42)",
-        proofVi: "3/3 học viên Classic Physique lên sàn đúng tiến độ & giảm 6kg mỡ sau 10 tuần.",
-        proofEn: "3/3 Classic Physique athletes hit stage conditioning & dropped 6kg fat in 10 weeks.",
-        descVi: "Chuyên sâu thi đấu Classic Physique và tăng cơ nâng cao, theo sát từng set tạ và check-in tuần.",
-        descEn: "Specializes in Classic Physique prep and advanced hypertrophy with set-by-set logs and weekly check-ins."
+        responseTime: "< 45 phút",
+        rating: "5.0 (48)",
+        proofVi: "Học viên lên sàn thi đấu & siết mỡ chuẩn xác theo từng giai đoạn chu kỳ.",
+        proofEn: "Athletes hit stage conditioning & structured prep milestones.",
+        descVi: "Kèm 1-1 chuyên sâu thể hình, phân kỳ khối lượng tập luyện và siết cơ giữ khối lượng nạc.",
+        descEn: "1-1 bodybuilding prep, structured training blocks, and lean-mass retention."
       },
       {
-        id: "coach_minh",
-        name: "Coach Trần Minh — NASM-CPT",
-        email: "tranminh.nasm@gmail.com",
-        levelLabel: "Certified PT",
-        certStatusVi: "Đã xác minh: NASM-CPT & Corrective Exercise",
-        certStatusEn: "Verified: NASM-CPT & Corrective Exercise",
-        tier: "beginner",
-        goals: ["recomp", "hypertrophy"],
-        priceLabelVi: "2.200.000đ / tháng",
-        priceLabelEn: "$88 / month",
-        trialLabelVi: "Tập thử 7 ngày: 299.000đ",
-        trialLabelEn: "7-Day Trial: $12",
-        budgetBand: "low",
-        slotsLeft: 5,
-        responseTime: "< 30 min",
-        rating: "4.9 (68)",
-        proofVi: "Học viên văn phòng 0–3 tháng sửa đau lưng dưới & tăng +4kg squat an toàn.",
-        proofEn: "Beginner desk workers resolved lower-back tightness & added +4kg squat safely in 8 weeks.",
-        descVi: "Đồng hành người mới bắt đầu xây kỹ thuật chuẩn, tối ưu giảm mỡ và phục hồi vận động.",
-        descEn: "Guides beginners in safe lifting form, sustainable fat loss, and movement recovery."
-      },
-      {
-        id: "coach_huy",
-        name: "Coach Hoàng Huy — ISSA",
-        email: "hoanghuy.issa@gmail.com",
-        levelLabel: "Certified PT",
-        certStatusVi: "Đã xác minh: ISSA Strength & Nutrition",
-        certStatusEn: "Verified: ISSA Strength & Nutrition",
-        tier: "intermediate",
-        goals: ["hypertrophy", "recomp"],
-        priceLabelVi: "3.200.000đ / tháng",
-        priceLabelEn: "$128 / month",
-        trialLabelVi: "Tập thử 7 ngày: 299.000đ",
-        trialLabelEn: "7-Day Trial: $12",
-        budgetBand: "mid",
-        slotsLeft: 3,
-        responseTime: "< 1 hr",
-        rating: "4.9 (51)",
-        proofVi: "Học viên sinh viên/đi làm duy trì 85% lịch tập và tăng +15kg bench sau 12 tuần.",
-        proofEn: "Busy students & professionals held 85% adherence and added +15kg bench in 12 weeks.",
-        descVi: "Tối ưu tăng cơ và siết mỡ cho người đã có nền tảng 3+ tháng, linh hoạt thực đơn món Việt.",
-        descEn: "Optimizes hypertrophy and recomposition for intermediate lifters with flexible local meals."
-      },
-      {
-        id: "coach_linh",
-        name: "Coach Đặng Linh — ACE CPT",
-        email: "danglinh.ace@gmail.com",
-        levelLabel: "Certified PT",
-        certStatusVi: "Đã xác minh: ACE CPT & Pre/Postnatal Fitness",
-        certStatusEn: "Verified: ACE CPT & Body Recomp",
-        tier: "beginner",
-        goals: ["recomp"],
-        priceLabelVi: "2.400.000đ / tháng",
-        priceLabelEn: "$96 / month",
-        trialLabelVi: "Tập thử 7 ngày: 299.000đ",
-        trialLabelEn: "7-Day Trial: $12",
-        budgetBand: "low",
-        slotsLeft: 4,
-        responseTime: "< 40 min",
-        rating: "4.9 (39)",
-        proofVi: "Giúp học viên mới giảm 5kg trong 8 tuần mà không nhịn ăn cực đoan.",
-        proofEn: "Helped beginners drop 5kg in 8 weeks without extreme crash dieting.",
-        descVi: "Tập trung giảm mỡ bền vững, kiểm soát khẩu phần và xây thói quen vận động đều đặn.",
-        descEn: "Focuses on sustainable fat loss, portion control, and consistent movement habits."
-      },
-      {
-        id: "coach_nam",
-        name: "Coach Phạm Nam — CSCS",
-        email: "phamnam.cscs@gmail.com",
-        levelLabel: "Pro Prep",
-        certStatusVi: "Đã xác minh: NSCA-CSCS & Strength Conditioning",
-        certStatusEn: "Verified: NSCA-CSCS & Strength Conditioning",
-        tier: "intermediate",
-        goals: ["hypertrophy", "physique"],
-        priceLabelVi: "3.800.000đ / tháng",
-        priceLabelEn: "$152 / month",
-        trialLabelVi: "Tập thử 7 ngày: 299.000đ",
-        trialLabelEn: "7-Day Trial: $12",
-        budgetBand: "mid",
-        slotsLeft: 2,
-        responseTime: "< 50 min",
-        rating: "5.0 (29)",
-        proofVi: "Tăng +22kg tổng tạ 3 bài compound sau 1 mùa tập có chu kỳ giảm tải.",
-        proofEn: "Added +22kg across core compound lifts over a structured periodized block.",
-        descVi: "Phân kỳ khối lượng tập luyện khoa học, kiểm soát RPE và phục hồi hệ thần kinh.",
-        descEn: "Structured volume periodization, RPE management, and recovery tracking."
-      },
-      {
-        id: "coach_an",
-        name: "Coach Vũ An — Physique & Recomp",
-        email: "vuan.physique@gmail.com",
-        levelLabel: "Pro Prep",
-        certStatusVi: "Đã xác minh: WNBF Pro & Nutrition Coach",
-        certStatusEn: "Verified: WNBF Pro & Sports Nutrition",
+        id: "coach_vu_minh_hieu",
+        name: "Vũ Minh Hiếu",
+        email: "vuminhhieu.ifbbpro@gmail.com",
+        levelVi: "IFBB Pro Men's Physique",
+        levelEn: "IFBB Pro Men's Physique",
+        certTitle: "IFBB Pro Card Men's Physique",
+        certStatus: "verified",
+        certFileName: "vu-minh-hieu-pro.jpg",
+        avatarDataUrl: "",
         tier: "competitor",
         goals: ["physique", "recomp"],
-        priceLabelVi: "4.200.000đ / tháng",
-        priceLabelEn: "$168 / month",
-        trialLabelVi: "Tập thử 7 ngày: 299.000đ",
-        trialLabelEn: "7-Day Trial: $12",
+        priceVi: "4.200.000đ / tháng",
+        priceEn: "$168 / month",
+        trialVi: "Tập thử 7 ngày: 299.000đ",
+        trialEn: "7-Day Trial: $12",
         budgetBand: "high",
         slotsLeft: 3,
-        responseTime: "< 35 min",
-        rating: "4.9 (46)",
-        proofVi: "Đồng hành 14 học viên siết mỡ & giữ cơ chuẩn bị giải nghiệp dư.",
-        proofEn: "Guided 14 lifters through lean cuts & amateur physique prep.",
-        descVi: "Chuyên siết mỡ giữ khối cơ, rà pose/hình thể định kỳ và điều chỉnh Macro linh hoạt.",
-        descEn: "Focused on lean cuts, muscle retention, regular physique check-ins, and macro tuning."
+        responseTime: "< 40 phút",
+        rating: "4.9 (37)",
+        proofVi: "Tối ưu tỷ lệ vai - eo - lưng và phong thái trình diễn cho nhóm Men's Physique.",
+        proofEn: "Refines V-taper proportions and stage presentation for Men's Physique.",
+        descVi: "Chuyên Men's Physique, xây dựng độ dày thân trên, siết nét và điều chỉnh thực đơn linh hoạt.",
+        descEn: "Specializes in Men's Physique upper-body development, conditioning, and meal adjustments."
+      },
+      {
+        id: "coach_hoang_hai_dang",
+        name: "Hoàng Hải Đăng",
+        email: "hoanghaidang.ifbbpro@gmail.com",
+        levelVi: "IFBB Pro Men's Physique",
+        levelEn: "IFBB Pro Men's Physique",
+        certTitle: "IFBB Pro Card Men's Physique",
+        certStatus: "verified",
+        certFileName: "hoang-hai-dang-pro.jpg",
+        avatarDataUrl: "",
+        tier: "intermediate",
+        goals: ["hypertrophy", "recomp"],
+        priceVi: "3.800.000đ / tháng",
+        priceEn: "$152 / month",
+        trialVi: "Tập thử 7 ngày: 299.000đ",
+        trialEn: "7-Day Trial: $12",
+        budgetBand: "mid",
+        slotsLeft: 3,
+        responseTime: "< 45 phút",
+        rating: "5.0 (33)",
+        proofVi: "Học viên tăng cơ đều đặn, giữ form đẹp quanh năm và bám sát lịch tập.",
+        proofEn: "Clients build steady lean muscle and maintain year-round conditioning.",
+        descVi: "Đồng hành tăng cơ, giảm mỡ và rèn kỹ thuật tạ chuẩn cho người tập phong trào đến nâng cao.",
+        descEn: "Guides hypertrophy, fat loss, and lifting mechanics for intermediate lifters."
+      },
+      {
+        id: "coach_le_trung_chinh",
+        name: "Lê Trung Chính",
+        email: "letrungchinh.pro@gmail.com",
+        levelVi: "7x IFBB Pro • 10 điểm Mr. Olympia Qualifier",
+        levelEn: "7x IFBB Pro • 10-Pt Olympia Qualifier",
+        certTitle: "7x IFBB Pro Card • 10 Points Olympia Qualifier",
+        certStatus: "verified",
+        certFileName: "le-trung-chinh-olympia.jpg",
+        avatarDataUrl: "",
+        tier: "competitor",
+        goals: ["physique", "hypertrophy"],
+        priceVi: "4.500.000đ / tháng",
+        priceEn: "$180 / month",
+        trialVi: "Tập thử 7 ngày: 299.000đ",
+        trialEn: "7-Day Trial: $12",
+        budgetBand: "high",
+        slotsLeft: 2,
+        responseTime: "< 50 phút",
+        rating: "5.0 (41)",
+        proofVi: "Kinh nghiệm thi đấu đỉnh cao quốc tế, kiểm soát peak week và phục hồi bài bản.",
+        proofEn: "High-level international contest experience across prep and peak week.",
+        descVi: "Tư vấn giáo án cường độ cao, quản lý RPE, kiểm soát nước/carb và chuẩn bị giải đấu.",
+        descEn: "High-intensity programming, RPE control, nutrition timing, and contest prep."
+      },
+      {
+        id: "coach_pham_van_mach",
+        name: "Phạm Văn Mách",
+        email: "phamvanmach.champ@gmail.com",
+        levelVi: "Kiện tướng Thể hình Quốc gia & Thế giới",
+        levelEn: "National & World Bodybuilding Champion",
+        certTitle: "Huy chương Vàng Quốc gia & Thế giới • HLV Thể hình",
+        certStatus: "verified",
+        certFileName: "pham-van-mach-champ.jpg",
+        avatarDataUrl: "",
+        tier: "intermediate",
+        goals: ["hypertrophy", "physique"],
+        priceVi: "4.000.000đ / tháng",
+        priceEn: "$160 / month",
+        trialVi: "Tập thử 7 ngày: 299.000đ",
+        trialEn: "7-Day Trial: $12",
+        budgetBand: "mid",
+        slotsLeft: 2,
+        responseTime: "< 60 phút",
+        rating: "5.0 (59)",
+        proofVi: "Kỷ luật tập luyện lâu năm, truyền cảm hứng và chỉnh form chi tiết từng động tác.",
+        proofEn: "Decades of competitive discipline with hands-on form correction.",
+        descVi: "Kèm cặp kỹ thuật động tác chuẩn xác, xây nền tảng thể lực, độ nét và kỷ luật tập luyện.",
+        descEn: "Focuses on strict form, muscular detail, conditioning, and long-term discipline."
+      },
+      {
+        id: "coach_tran_minh",
+        name: "Trần Minh",
+        email: "tranminh.nasm@gmail.com",
+        levelVi: "HLV Chứng chỉ NASM-CPT",
+        levelEn: "NASM-CPT Certified Coach",
+        certTitle: "NASM-CPT • Corrective Exercise Specialization",
+        certStatus: "verified",
+        certFileName: "tran-minh-nasm.pdf",
+        avatarDataUrl: "",
+        tier: "beginner",
+        goals: ["recomp", "hypertrophy"],
+        priceVi: "2.200.000đ / tháng",
+        priceEn: "$88 / month",
+        trialVi: "Tập thử 7 ngày: 299.000đ",
+        trialEn: "7-Day Trial: $12",
+        budgetBand: "low",
+        slotsLeft: 5,
+        responseTime: "< 30 phút",
+        rating: "4.9 (64)",
+        proofVi: "Phù hợp người mới 0–3 tháng làm quen tạ, giảm mỡ an toàn và cải thiện tư thế.",
+        proofEn: "Ideal for 0–3 month beginners building safe habits and posture.",
+        descVi: "Đồng hành người mới bắt đầu xây nền tảng vận động an toàn, dễ theo trên lịch bận rộn.",
+        descEn: "Structured beginner coaching for safe movement, fat loss, and busy schedules."
       }
     ];
+
+    let pendingCertUploadDataUrl = "";
+    let pendingCertUploadFileName = "";
 
     let supabaseClient = null;
     let currentUser = null;
     let currentProfile = null;
     let managedClients = [];
     let selectedClientId = null;
-    let activeWorkspace = { programs: {}, meals: [], supps: [], checkins: [] };
+
+    let activeWorkspace = {
+      programs: {},
+      meals: [
+        { slot: "Bữa 1 (07:30) [Mẫu demo]", food: "150g ức gà + 180g cơm trắng + 100g bông cải", p: 42, c: 55, f: 5, doneDates: [] },
+        { slot: "Bữa 2 (13:00) [Mẫu demo]", food: "150g thăn bò nạc + 200g khoai lang luộc", p: 38, c: 48, f: 8, doneDates: [] }
+      ],
+      supps: [
+        { name: "Creatine Monohydrate [Mẫu demo]", dayType: "Mỗi ngày", timing: "Sau tập / Sáng", dose: "5g", note: "Uống đủ 2.5–3L nước/ngày" },
+        { name: "Whey Isolate [Mẫu demo]", dayType: "Ngày tập", timing: "Sau buổi tập", dose: "1 muỗng (~25g protein)", note: "Dùng khi thiếu đạm từ thực phẩm tươi" }
+      ],
+      checkins: [
+        { id: "ci_demo_1", date: "2026-11-22", weight: 78.4, sleep: 7.5, fatigue: 5, hunger: "Năng lượng ổn định & bám thực đơn", status: "Đã duyệt • Giữ nguyên giáo án", coachActionNote: "Duy trì mức tạ và Macro hiện tại." },
+        { id: "ci_demo_2", date: "2026-11-29", weight: 77.9, sleep: 8.0, fatigue: 4, hunger: "Năng lượng ổn định & bám thực đơn", status: "Đã duyệt • Giữ nguyên giáo án", coachActionNote: "Tiến triển tốt, sẵn sàng tăng nhẹ tạ ở nhóm đẩy." }
+      ]
+    };
+
     let chatMessages = [];
     let chatImageBase64 = null;
     let chatChannel = null;
@@ -1095,17 +1215,107 @@
     function scrollToSection(id) { document.getElementById(id)?.scrollIntoView({ behavior: "smooth" }); }
 
     function populateCoachDropdowns() {
-      const optionsHtml = COACH_DIRECTORY.map(c => `<option value="${esc(c.email)}">${esc(c.name)} — ${esc(c.levelLabel)}</option>`).join("");
+      const optionsHtml = COACH_DIRECTORY.map(c => `<option value="${esc(c.email)}">${esc(c.name)} — ${esc(currentLang === "vi" ? c.levelVi : c.levelEn)}</option>`).join("");
       const aSel = document.getElementById("auth-coach-select");
       const oSel = document.getElementById("oauth-coach-select");
+      const cSel = document.getElementById("cert-coach-select");
       if (aSel) aSel.innerHTML = optionsHtml;
       if (oSel) oSel.innerHTML = optionsHtml;
+      if (cSel) cSel.innerHTML = COACH_DIRECTORY.map(c => `<option value="${c.id}">${esc(c.name)} (${esc(c.certTitle)})</option>`).join("");
     }
 
     function syncCoachSelection(prefix) {
       const sel = document.getElementById(prefix + "-coach-select");
       const inp = document.getElementById(prefix + "-coach-email");
       if (sel && inp) inp.value = sel.value;
+    }
+
+    function openCertVerifyModal(coachId = null) {
+      populateCoachDropdowns();
+      const sel = document.getElementById("cert-coach-select");
+      if (coachId && sel) sel.value = coachId;
+      loadCoachCertForm();
+      document.getElementById("cert-verify-modal").classList.remove("hidden");
+    }
+
+    function loadCoachCertForm() {
+      const id = document.getElementById("cert-coach-select")?.value;
+      const c = COACH_DIRECTORY.find(x => x.id === id);
+      if (!c) return;
+      document.getElementById("cert-status-select").value = c.certStatus || "verified";
+      document.getElementById("cert-title-input").value = c.certTitle || "";
+      pendingCertUploadDataUrl = c.avatarDataUrl || "";
+      pendingCertUploadFileName = c.certFileName || "";
+      document.getElementById("cert-file-preview-name").textContent = pendingCertUploadFileName ? `File hiện tại: ${pendingCertUploadFileName}` : "";
+      const imgEl = document.getElementById("cert-file-preview-img");
+      if (pendingCertUploadDataUrl && pendingCertUploadDataUrl.startsWith("data:image")) {
+        imgEl.src = pendingCertUploadDataUrl;
+        imgEl.classList.remove("hidden");
+      } else {
+        imgEl.classList.add("hidden");
+      }
+    }
+
+    function handleCertFilePicked(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      pendingCertUploadFileName = file.name;
+      document.getElementById("cert-file-preview-name").textContent = `Đã chọn file: ${file.name}`;
+      if (file.type.startsWith("image/")) {
+        compressImageFile(file, 900, 0.82).then(res => {
+          pendingCertUploadDataUrl = res.dataUrl;
+          const imgEl = document.getElementById("cert-file-preview-img");
+          imgEl.src = res.dataUrl;
+          imgEl.classList.remove("hidden");
+        });
+      }
+    }
+
+    function submitCertificateUpload(e) {
+      e.preventDefault();
+      const id = document.getElementById("cert-coach-select").value;
+      const c = COACH_DIRECTORY.find(x => x.id === id);
+      if (!c) return;
+      c.certStatus = document.getElementById("cert-status-select").value;
+      c.certTitle = document.getElementById("cert-title-input").value.trim();
+      if (pendingCertUploadFileName) c.certFileName = pendingCertUploadFileName;
+      if (pendingCertUploadDataUrl) c.avatarDataUrl = pendingCertUploadDataUrl;
+
+      document.getElementById("cert-verify-modal").classList.add("hidden");
+      renderCoachMarketplace();
+      renderCompareTable();
+      toast(currentLang === "vi" ? `Đã cập nhật chứng chỉ & huy hiệu cho ${c.name}` : `Updated certificate & badge for ${c.name}`);
+    }
+
+    function triggerCoachPhotoUpload(coachId, e) {
+      e.stopPropagation();
+      const input = document.createElement("input");
+      input.type = "file";
+      input.accept = "image/*";
+      input.onchange = async (ev) => {
+        const f = ev.target.files?.[0];
+        if (!f) return;
+        const compressed = await compressImageFile(f, 800, 0.82);
+        const c = COACH_DIRECTORY.find(x => x.id === coachId);
+        if (c) {
+          c.avatarDataUrl = compressed.dataUrl;
+          c.certFileName = f.name;
+          renderCoachMarketplace();
+          toast(currentLang === "vi" ? `Đã gắn ảnh cho ${c.name}` : `Attached photo for ${c.name}`);
+        }
+      };
+      input.click();
+    }
+
+    function getCertBadgeHtml(status) {
+      const isVi = currentLang === "vi";
+      if (status === "verified") {
+        return `<span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[10px] font-bold">✓ ${isVi ? "Đã xác minh chứng chỉ" : "Verified Credential"}</span>`;
+      }
+      if (status === "pending") {
+        return `<span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 text-[10px] font-bold">⏳ ${isVi ? "Chờ kiểm duyệt" : "Pending Verification"}</span>`;
+      }
+      return `<span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/40 text-[10px] font-bold">! ${isVi ? "Cần bổ sung" : "Needs Review"}</span>`;
     }
 
     function openLegalModal(type) {
@@ -1116,18 +1326,18 @@
       if (type === "terms") {
         titleEl.textContent = isVi ? "Điều khoản sử dụng" : "Terms of Service";
         bodyEl.innerHTML = isVi
-          ? "<p>1. Nền tảng kết nối học viên với HLV đã xác minh chứng chỉ và cung cấp công cụ theo dõi buổi tập, thực đơn.</p><p>2. Giáo án và thực đơn do Coach và học viên phối hợp thực hiện; mọi gợi ý từ AI đều cần Coach rà soát trước khi áp dụng.</p>"
-          : "<p>1. The platform connects trainees with credential-verified coaches and provides workout and nutrition tracking tools.</p><p>2. AI-assisted drafts require coach review before adoption.</p>";
+          ? "<p>1. Nền tảng kết nối học viên với HLV, hiển thị chứng chỉ và cung cấp công cụ ghi nhật ký buổi tập, check-in và thực đơn.</p><p>2. Các gợi ý tự động từ hệ thống chỉ đóng vai trò hỗ trợ nháp; HLV và học viên chịu trách nhiệm rà soát trước khi áp dụng.</p>"
+          : "<p>1. The platform connects trainees with coaches, displays credentials, and provides workout, check-in, and meal tracking tools.</p><p>2. System-generated suggestions are drafts that require review before use.</p>";
       } else if (type === "privacy") {
         titleEl.textContent = isVi ? "Chính sách bảo mật dữ liệu (Tham chiếu Nghị định 13/2023)" : "Data Privacy Notice (Decree 13/2023 Reference)";
         bodyEl.innerHTML = isVi
-          ? "<p>1. Dữ liệu cân nặng, chấn thương, ảnh bữa ăn và ảnh giáo án chỉ phục vụ huấn luyện 1-1 giữa học viên và Coach được chọn.</p><p>2. Đang tham chiếu khung bảo vệ dữ liệu cá nhân theo Nghị định 13/2023/NĐ-CP và sẽ được rà soát pháp lý cập nhật khi vận hành chính thức.</p>"
-          : "<p>1. Weight, injury notes, meal photos, and plan images are used strictly for 1-1 coaching between the trainee and selected coach.</p><p>2. Structured around Vietnam Decree 13/2023/ND-CP principles, subject to formal legal update review prior to commercial rollout.</p>";
+          ? "<p>1. Dữ liệu cân nặng, chấn thương, ảnh bữa ăn và ảnh giáo án chỉ phục vụ huấn luyện 1-1 giữa học viên và HLV được chọn.</p><p>2. Cấu trúc bảo vệ dữ liệu cá nhân hiện tham chiếu Nghị định 13/2023/NĐ-CP và sẽ được tư vấn pháp lý cập nhật đối chiếu quy định hiện hành trước khi vận hành chính thức.</p>"
+          : "<p>1. Weight, injury notes, meal photos, and plan images are used solely for 1-1 coaching between the trainee and chosen coach.</p><p>2. Structured around Vietnam Decree 13/2023/ND-CP, subject to formal legal update review before commercial launch.</p>";
       } else {
-        titleEl.textContent = isVi ? "Chính sách hoàn tiền tuần thử 299.000đ" : "299k / $12 Trial Refund Policy";
+        titleEl.textContent = isVi ? "Điều kiện hoàn tiền tuần thử 299.000đ" : "299k ($12) Trial Refund Conditions";
         bodyEl.innerHTML = isVi
-          ? "<p>1. Học viên mua gói 7 ngày tập thử (299.000đ) được đổi sang Coach khác miễn phí hoặc hoàn tiền nếu Coach không phản hồi trong khung giờ cam kết trong 72 giờ đầu.</p><p>2. Các trường hợp hoàn tiền khác áp dụng theo chính sách minh bạch công bố trước khi thanh toán.</p>"
-          : "<p>1. Clients on the 7-day trial can switch coaches free of charge or receive a refund if the coach fails to respond within SLA during the first 72 hours.</p><p>2. Additional refund terms are shown clearly prior to checkout.</p>";
+          ? "<p><strong>1. Khi nào được hoàn tiền:</strong> Học viên được hoàn tiền 100% gói tập thử 7 ngày (299.000đ) nếu HLV không phản hồi tin nhắn/check-in sau 24 giờ trong ngày làm việc hoặc gói tập thử không đúng cam kết mô tả, hoặc học viên yêu cầu đổi HLV/hoàn tiền trước khi kết thúc 72 giờ đầu.</p><p><strong>2. Thời hạn yêu cầu & xử lý:</strong> Gửi yêu cầu hoàn tiền trong vòng <strong>72 giờ</strong> kể từ lúc kích hoạt tuần thử; thời gian xử lý hoàn tiền là <strong>3–5 ngày làm việc</strong>.</p><p><strong>3. Ai là người quyết định:</strong> Bộ phận Vận hành & Hỗ trợ ProCoachMatch AI xem xét log tương tác và đối soát điều kiện áp dụng để ra quyết định hoàn tiền minh bạch.</p>"
+          : "<p><strong>1. When refunds apply:</strong> Full refund of the 7-day trial (299,000 VND / $12) if the coach does not respond within 24 hours on an active day, trial scope deviates from listing, or refund is requested within the first 72 hours.</p><p><strong>2. Timeframe:</strong> Submit within <strong>72 hours</strong> of trial activation; refunds process within <strong>3–5 business days</strong>.</p><p><strong>3. Decision authority:</strong> Platform Operations & Support reviews interaction logs and eligibility criteria to issue the final decision.</p>";
       }
       document.getElementById("legal-modal").classList.remove("hidden");
     }
@@ -1149,6 +1359,7 @@
         if (dict[key]) el.innerHTML = dict[key];
       });
 
+      populateCoachDropdowns();
       renderCoachMarketplace();
       renderCompareTable();
       if (currentProfile) renderWorkspace();
@@ -1183,12 +1394,12 @@
       const goal = document.getElementById("intake-goal")?.value || "hypertrophy";
       const budget = document.getElementById("intake-budget")?.value || "mid";
 
-      let score = 72;
+      let score = 74;
       const reasons = [];
-      if (coach.tier === exp) { score += 14; reasons.push(currentLang === "vi" ? "Khớp trình độ" : "Matches level"); }
-      if (coach.goals.includes(goal)) { score += 9; reasons.push(currentLang === "vi" ? "Đúng mục tiêu" : "Matches goal"); }
+      if (coach.tier === exp) { score += 13; reasons.push(currentLang === "vi" ? "Khớp trình độ" : "Matches level"); }
+      if (coach.goals.includes(goal)) { score += 8; reasons.push(currentLang === "vi" ? "Đúng mục tiêu" : "Matches goal"); }
       if (coach.budgetBand === budget) { score += 4; reasons.push(currentLang === "vi" ? "Vừa ngân sách" : "In budget"); }
-      if (!reasons.length) reasons.push(currentLang === "vi" ? "Nền tảng phù hợp" : "Solid fit");
+      if (!reasons.length) reasons.push(currentLang === "vi" ? "Chuyên môn phù hợp" : "Relevant specialty");
       return { score: Math.min(99, score), reasonText: reasons.join(" • ") };
     }
 
@@ -1229,9 +1440,9 @@
             </tr>
           </thead>
           <tbody>
-            <tr><td class="excel-cell text-zinc-400">${isVi ? "Chứng chỉ xác minh" : "Verified Certs"}</td>${selected.map(c => `<td class="excel-cell font-bold text-emerald-300">${esc(isVi ? c.certStatusVi : c.certStatusEn)}</td>`).join("")}</tr>
-            <tr><td class="excel-cell text-zinc-400">${isVi ? "Học phí tháng" : "Monthly Rate"}</td>${selected.map(c => `<td class="excel-cell text-[#d4ff00] font-bold">${esc(isVi ? c.priceLabelVi : c.priceLabelEn)}</td>`).join("")}</tr>
-            <tr><td class="excel-cell text-zinc-400">${isVi ? "Tuần tập thử" : "7-Day Trial"}</td>${selected.map(c => `<td class="excel-cell text-white font-semibold">${esc(isVi ? c.trialLabelVi : c.trialLabelEn)}</td>`).join("")}</tr>
+            <tr><td class="excel-cell text-zinc-400">${isVi ? "Chứng chỉ & Trạng thái" : "Credential & Status"}</td>${selected.map(c => `<td class="excel-cell text-emerald-300 font-semibold">${esc(c.certTitle)} (${c.certStatus})</td>`).join("")}</tr>
+            <tr><td class="excel-cell text-zinc-400">${isVi ? "Học phí tháng" : "Monthly Plan"}</td>${selected.map(c => `<td class="excel-cell text-[#d4ff00] font-bold">${esc(isVi ? c.priceVi : c.priceEn)}</td>`).join("")}</tr>
+            <tr><td class="excel-cell text-zinc-400">${isVi ? "Tuần tập thử" : "7-Day Trial"}</td>${selected.map(c => `<td class="excel-cell text-white font-semibold">${esc(isVi ? c.trialVi : c.trialEn)}</td>`).join("")}</tr>
             <tr><td class="excel-cell text-zinc-400">${isVi ? "Slot trống / Phản hồi" : "Slots / Response"}</td>${selected.map(c => `<td class="excel-cell">${c.slotsLeft} slots • ${esc(c.responseTime)}</td>`).join("")}</tr>
             <tr><td class="excel-cell text-zinc-400">${isVi ? "Kết quả tiêu biểu" : "Outcome Proof"}</td>${selected.map(c => `<td class="excel-cell text-zinc-300">${esc(isVi ? c.proofVi : c.proofEn)}</td>`).join("")}</tr>
           </tbody>
@@ -1245,34 +1456,55 @@
 
       document.getElementById("coach-marketplace-grid").innerHTML = ranked.map(c => {
         const isCompared = compareCoachIds.includes(c.id);
+        const levelText = isVi ? c.levelVi : c.levelEn;
+        const priceText = isVi ? c.priceVi : c.priceEn;
+        const trialText = isVi ? c.trialVi : c.trialEn;
+        const descText = isVi ? c.descVi : c.descEn;
+        const proofText = isVi ? c.proofVi : c.proofEn;
+
+        const avatarBlock = c.avatarDataUrl
+          ? `<img src="${c.avatarDataUrl}" alt="${esc(c.name)}" class="w-full h-44 object-cover rounded-xl border border-zinc-800" />`
+          : `<div class="w-full h-44 rounded-xl bg-[#0a0a0c] border border-dashed border-zinc-700 flex flex-col items-center justify-center p-3 text-center gap-1.5">
+               <span class="px-2.5 py-0.5 rounded bg-[#d4ff00]/15 text-[#d4ff00] text-[10px] font-bold uppercase">${esc(levelText)}</span>
+               <span class="text-xs font-bold text-white">${esc(c.name)}</span>
+               <span class="text-[11px] text-zinc-400">${isVi ? "Chưa gắn ảnh — bấm nút Gắn ảnh để chọn ảnh HLV" : "No photo attached — click Attach Photo to pick image"}</span>
+             </div>`;
+
         return `
-          <div class="panel rounded-xl p-5 flex flex-col justify-between gap-4 border ${isCompared ? 'border-[#d4ff00]' : 'border-zinc-800 hover:border-[#d4ff00]/60'} transition">
+          <div class="panel rounded-xl p-4 flex flex-col justify-between gap-4 border ${isCompared ? 'border-[#d4ff00]' : 'border-zinc-800 hover:border-[#d4ff00]/60'} transition">
             <div class="space-y-2.5">
-              <div class="flex items-center justify-between gap-2">
-                <span class="px-2 py-0.5 rounded bg-[#d4ff00]/15 text-[#d4ff00] text-[10px] font-bold uppercase">${esc(c.levelLabel)}</span>
-                <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 text-[11px] font-extrabold">${isVi ? "Khớp" : "Match"} ${c.match.score}%</span>
+              <div class="relative">
+                ${avatarBlock}
+                <button type="button" onclick="triggerCoachPhotoUpload('${c.id}', event)" class="mt-2 w-full py-1.5 rounded-lg bg-[#18181d] hover:bg-zinc-800 border border-zinc-700 text-[11px] text-zinc-200 font-semibold cursor-pointer">
+                  ${isVi ? (c.avatarDataUrl ? "Đổi ảnh HLV" : "+ Gắn ảnh HLV từ máy") : (c.avatarDataUrl ? "Change Coach Photo" : "+ Attach Coach Photo")}
+                </button>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-1.5 pt-1">
+                ${getCertBadgeHtml(c.certStatus)}
+                <span class="px-2 py-0.5 rounded bg-[#d4ff00]/15 text-[#d4ff00] text-[11px] font-extrabold">${isVi ? "Khớp" : "Match"} ${c.match.score}%</span>
               </div>
 
               <div>
                 <h3 class="text-base font-bold text-white">${esc(c.name)}</h3>
-                <p class="text-[11px] text-emerald-400 font-semibold mt-0.5">✓ ${esc(isVi ? c.certStatusVi : c.certStatusEn)}</p>
-                <p class="text-[11px] text-zinc-400 mt-0.5">${isVi ? "Lý do:" : "Why:"} ${esc(c.match.reasonText)}</p>
+                <p class="text-[11px] text-[#d4ff00] font-semibold mt-0.5">${esc(levelText)}</p>
+                <p class="text-[11px] text-zinc-400 mt-0.5">${isVi ? "Chứng chỉ:" : "Credential:"} <span class="text-zinc-200">${esc(c.certTitle)}</span></p>
               </div>
 
               <div class="grid grid-cols-3 gap-1.5 p-2 rounded-lg bg-[#0a0a0c] border border-zinc-800 text-[11px] text-center">
-                <div><span class="text-zinc-500 block">${isVi ? "Còn trống" : "Open Slots"}</span><strong class="text-white">${c.slotsLeft} slots</strong></div>
-                <div><span class="text-zinc-500 block">${isVi ? "Phản hồi" : "Response"}</span><strong class="text-white">${esc(c.responseTime)}</strong></div>
+                <div><span class="text-zinc-500 block">${isVi ? "Slot trống" : "Open Slots"}</span><strong class="text-white">${c.slotsLeft}</strong></div>
+                <div><span class="text-zinc-500 block">${isVi ? "Phản hồi" : "Reply"}</span><strong class="text-white">${esc(c.responseTime)}</strong></div>
                 <div><span class="text-zinc-500 block">${isVi ? "Đánh giá" : "Rating"}</span><strong class="text-[#d4ff00]">${esc(c.rating)} ★</strong></div>
               </div>
 
-              <p class="text-xs text-zinc-300 leading-relaxed">${esc(isVi ? c.descVi : c.descEn)}</p>
+              <p class="text-xs text-zinc-300 leading-relaxed">${esc(descText)}</p>
               <p class="text-[11px] text-zinc-400 bg-[#0a0a0c] border border-zinc-800/80 rounded-lg p-2">
-                <strong class="text-white">${isVi ? "Minh chứng:" : "Proof:"}</strong> ${esc(isVi ? c.proofVi : c.proofEn)}
+                <strong class="text-white">${isVi ? "Học viên & Kết quả:" : "Client Proof:"}</strong> ${esc(proofText)}
               </p>
 
               <div class="pt-1 flex items-center justify-between text-xs">
-                <span class="font-bold text-white">${esc(isVi ? c.priceLabelVi : c.priceLabelEn)}</span>
-                <span class="text-[11px] text-[#d4ff00] font-semibold">${esc(isVi ? c.trialLabelVi : c.trialLabelEn)}</span>
+                <span class="font-bold text-white">${esc(priceText)}</span>
+                <span class="text-[11px] text-[#d4ff00] font-semibold">${esc(trialText)}</span>
               </div>
             </div>
 
@@ -1298,7 +1530,7 @@
       preselectedCoachEmail = coachEmail;
       openAuthModal("signup", "client");
       const pill = document.getElementById("selected-coach-pill");
-      pill.textContent = (isTrial ? "7-Day Trial: " : "1-1 Plan: ") + coachName;
+      pill.textContent = (isTrial ? (currentLang === "vi" ? "Tập thử 7 ngày: " : "7-Day Trial: ") : (currentLang === "vi" ? "Gói tháng: " : "Monthly: ")) + coachName;
       pill.classList.remove("hidden");
       const aSel = document.getElementById("auth-coach-select");
       const aInp = document.getElementById("auth-coach-email");
@@ -1359,10 +1591,10 @@
     }
 
     function getIntakeSummary() {
-      const sched = document.getElementById("intake-schedule")?.value || "Full gym";
-      const inj = document.getElementById("intake-injury")?.value || "None";
+      const sched = document.getElementById("intake-schedule")?.value || "";
+      const inj = document.getElementById("intake-injury")?.value || "Không có";
       const exp = document.getElementById("intake-exp")?.selectedOptions?.[0]?.text || "";
-      return `${exp} • ${sched} • Notes: ${inj}`;
+      return `${exp} • ${sched} • Lưu ý: ${inj}`;
     }
 
     async function handleAuthSubmit(e) {
@@ -1445,7 +1677,7 @@
         document.getElementById("marketplace-landing").classList.add("hidden");
         document.getElementById("auth-screen").classList.add("hidden");
         document.getElementById("oauth-onboarding-screen").classList.remove("hidden");
-        document.getElementById("oauth-welcome-email").textContent = `Google Account: ${user.email}`;
+        document.getElementById("oauth-welcome-email").textContent = `Google: ${user.email}`;
         document.getElementById("oauth-fullname").value = meta.full_name || meta.name || user.email.split("@")[0];
         if (preselectedCoachEmail) {
           document.getElementById("oauth-coach-select").value = preselectedCoachEmail;
@@ -1479,7 +1711,7 @@
 
       const badge = document.getElementById("role-badge");
       if (prof.role === "coach") {
-        badge.textContent = "COACH OS";
+        badge.textContent = currentLang === "vi" ? "HỆ ĐIỀU HÀNH HLV" : "COACH OS";
         badge.className = "px-2.5 py-0.5 rounded text-[10px] font-bold uppercase bg-[#d4ff00]/15 text-[#d4ff00] border border-[#d4ff00]/30";
         document.getElementById("ai-quota-pill").textContent = "AI Quota: 150/150 (Demo)";
         document.getElementById("coach-sidebar").classList.remove("hidden");
@@ -1488,7 +1720,7 @@
         document.getElementById("coach-own-email-copy").textContent = prof.email;
         await loadCoachRoster();
       } else {
-        badge.textContent = "CLIENT 1-1";
+        badge.textContent = currentLang === "vi" ? "HỌC VIÊN 1-1" : "TRAINEE 1-1";
         badge.className = "px-2.5 py-0.5 rounded text-[10px] font-bold uppercase bg-emerald-500/20 text-emerald-300 border border-emerald-500/30";
         document.getElementById("ai-quota-pill").textContent = "AI Quota: 30/30";
         document.getElementById("coach-sidebar").classList.add("hidden");
@@ -1549,7 +1781,7 @@
       const container = document.getElementById("attention-cards-list");
       const isVi = currentLang === "vi";
       if (!managedClients.length) {
-        container.innerHTML = `<div class="col-span-3 text-zinc-400">${isVi ? "Chưa có học viên thực tế — khi có học viên liên kết, cảnh báo RPE/chững cân/check-in sẽ hiển thị tại đây." : "No active clients yet — once clients link to your Gmail, fatigue/plateau/check-in alerts appear here."}</div>`;
+        container.innerHTML = `<div class="col-span-3 text-zinc-400">${isVi ? "Chưa có học viên liên kết — khi có học viên chọn bạn, cảnh báo RPE/chững cân/check-in sẽ hiển thị tại đây." : "No linked trainees yet — alerts appear here once trainees link to your Gmail."}</div>`;
         return;
       }
 
@@ -1587,7 +1819,7 @@
       const inp = document.getElementById("chat-input");
       inp.value = draftText;
       inp.focus();
-      toast(currentLang === "vi" ? "AI đã điền nháp tin nhắn — Coach kiểm tra và bấm Gửi." : "AI draft populated — review and hit Send.");
+      toast(currentLang === "vi" ? "AI đã điền nháp tin nhắn — kiểm tra và bấm Gửi." : "AI draft populated — review and hit Send.");
     }
 
     async function selectManagedClient(id) { selectedClientId = id; await loadCoachRoster(); }
@@ -1597,7 +1829,7 @@
       if (!ws) {
         const blankPrograms = {};
         MUSCLE_GROUPS.forEach(g => blankPrograms[g] = []);
-        const initWs = { client_id: clientProf.id, coach_email: clientProf.coach_email || "", programs: blankPrograms, meals: [], supps: [] };
+        const initWs = { client_id: clientProf.id, coach_email: clientProf.coach_email || "", programs: blankPrograms, meals: activeWorkspace.meals, supps: activeWorkspace.supps };
         const { data: created } = await supabaseClient.from("client_workspaces").insert(initWs).select().single();
         ws = created || initWs;
       }
@@ -1619,13 +1851,15 @@
         }));
       });
 
-      const savedCheckins = Array.isArray(ws.programs?.__checkins) ? ws.programs.__checkins : [];
+      const savedCheckins = Array.isArray(ws.programs?.__checkins) && ws.programs.__checkins.length
+        ? ws.programs.__checkins
+        : activeWorkspace.checkins;
 
       activeWorkspace = {
         clientProfile: clientProf,
         programs: normalizedPrograms,
-        meals: Array.isArray(ws.meals) ? ws.meals : [],
-        supps: Array.isArray(ws.supps) ? ws.supps : [],
+        meals: Array.isArray(ws.meals) && ws.meals.length ? ws.meals : activeWorkspace.meals,
+        supps: Array.isArray(ws.supps) && ws.supps.length ? ws.supps : activeWorkspace.supps,
         checkins: savedCheckins
       };
 
@@ -1677,19 +1911,19 @@
       box.classList.remove("hidden");
       box.innerHTML = `
         <div class="flex items-center justify-between">
-          <strong class="text-[#d4ff00] uppercase">${currentLang === "vi" ? "Danh sách đi chợ 7 ngày (× 7 định lượng ngày):" : "7-Day Grocery List (7× daily portions):"}</strong>
+          <strong class="text-[#d4ff00] uppercase">${currentLang === "vi" ? "Danh sách đi chợ 7 ngày (× 7 ngày):" : "7-Day Grocery List (× 7 days):"}</strong>
           <button type="button" onclick="document.getElementById('grocery-list-box').classList.add('hidden')" class="text-zinc-400 hover:text-white cursor-pointer">×</button>
         </div>
         <ul class="list-disc pl-5 text-zinc-200 space-y-1 pt-1">
-          ${activeWorkspace.meals.map(m => `<li><strong>${esc(m.slot)}:</strong> ${esc(m.food)} <span class="text-zinc-400">(× 7 days)</span></li>`).join("")}
+          ${activeWorkspace.meals.map(m => `<li><strong>${esc(m.slot)}:</strong> ${esc(m.food)} <span class="text-zinc-400">(× 7)</span></li>`).join("")}
         </ul>
       `;
     }
 
     function addWorkoutRow() {
       activeWorkspace.programs[selectedMuscle].push({
-        name: "New Exercise",
-        session: "Session 1",
+        name: "Bài tập mới",
+        session: "Buổi 1",
         set: "3",
         rep: "10-12",
         rpe: "RPE8",
@@ -1720,29 +1954,28 @@
     function removeWorkout(i) { activeWorkspace.programs[selectedMuscle].splice(i, 1); renderWorkspace(); }
     function editWorkoutMeta(i, f, v) { activeWorkspace.programs[selectedMuscle][i][f] = v; }
 
-    function addMealRow() { activeWorkspace.meals.push({ slot: "Meal " + (activeWorkspace.meals.length + 1), food: "", p: 0, c: 0, f: 0, doneDates: [] }); renderWorkspace(); }
+    function addMealRow() { activeWorkspace.meals.push({ slot: "Bữa " + (activeWorkspace.meals.length + 1), food: "", p: 0, c: 0, f: 0, doneDates: [] }); renderWorkspace(); }
     function editMeal(i, f, v) { activeWorkspace.meals[i][f] = (f === "p" || f === "c" || f === "f") ? (parseFloat(v) || 0) : v; renderWorkspace(); }
     function removeMeal(i) { activeWorkspace.meals.splice(i, 1); renderWorkspace(); }
     function toggleMealDone(idx) { const m = activeWorkspace.meals[idx]; m.doneDates = m.doneDates || []; const t = todayKey(); const p = m.doneDates.indexOf(t); if (p >= 0) m.doneDates.splice(p, 1); else m.doneDates.push(t); renderWorkspace(); saveCurrentWorkspaceToCloud(); }
 
-    function addSuppRow() { activeWorkspace.supps.push({ name: "", dayType: "Training Day", timing: "06:30 AM", dose: "", note: "" }); renderWorkspace(); }
+    function addSuppRow() { activeWorkspace.supps.push({ name: "", dayType: "Ngày tập", timing: "06:30", dose: "", note: "" }); renderWorkspace(); }
     function editSupp(i, f, v) { activeWorkspace.supps[i][f] = v; }
     function removeSupp(i) { activeWorkspace.supps.splice(i, 1); renderWorkspace(); }
 
     function renderWorkspace() {
-      const cProf = activeWorkspace.clientProfile;
-      if (!cProf) return;
+      const cProf = activeWorkspace.clientProfile || { full_name: "Học viên xem thử", email: "demo@procoachmatch.ai", goal: "Tăng cơ", target_kcal: 2400 };
       const isCoach = currentProfile?.role === "coach";
       const isVi = currentLang === "vi";
       const roAttr = isCoach ? "" : "readonly";
 
       document.getElementById("ws-title-name").textContent = cProf.full_name;
-      document.getElementById("ws-meta-line").textContent = `Gmail: ${cProf.email} • ${cProf.goal || "Hypertrophy"} • Target: ${cProf.target_kcal} kcal`;
+      document.getElementById("ws-meta-line").textContent = `Gmail: ${cProf.email} • ${cProf.goal || "Tăng cơ"} • Mục tiêu: ${cProf.target_kcal} kcal`;
 
       const switcherEl = document.getElementById("client-coach-switcher");
       if (switcherEl) {
-        switcherEl.classList.toggle("hidden", isCoach);
-        if (!isCoach) document.getElementById("client-edit-coach-email").value = cProf.coach_email || "";
+        switcherEl.classList.toggle("hidden", isCoach || !currentProfile);
+        if (!isCoach && currentProfile) document.getElementById("client-edit-coach-email").value = cProf.coach_email || "";
       }
 
       document.getElementById("coach-workout-actions").classList.toggle("hidden", !isCoach);
@@ -1751,7 +1984,10 @@
       document.querySelectorAll(".coach-only-col").forEach(el => el.classList.toggle("hidden", !isCoach));
 
       let completedSets = 0;
-      const prMap = {};
+      const prMap = {
+        "Incline Dumbbell Press [Mẫu demo]": { weight: 36, reps: "10" },
+        "Lat Pulldown [Mẫu demo]": { weight: 65, reps: "12" }
+      };
       Object.values(activeWorkspace.programs).forEach(arr => {
         if (!Array.isArray(arr)) return;
         arr.forEach(ex => {
@@ -1782,7 +2018,6 @@
         `).join("");
       } else {
         document.getElementById("stat-top-pr").textContent = "--";
-        document.getElementById("pr-table-list").innerHTML = `<p class="text-zinc-500">${isVi ? "Nhập mức tạ (kg) ở từng set để tự động lưu kỷ lục PR." : "Log weights (kg) in your sets to auto-track PRs."}</p>`;
       }
 
       document.getElementById("muscle-pills").innerHTML = MUSCLE_GROUPS.map(g => {
@@ -1795,9 +2030,9 @@
         <div class="p-4 rounded-xl bg-[#0a0a0c] border border-zinc-800 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-800 pb-2.5">
             <div class="flex flex-wrap items-center gap-2 flex-1">
-              <span class="px-2 py-0.5 rounded bg-[#d4ff00]/15 text-[#d4ff00] text-[10px] font-bold">${esc(ex.session || "Session 1")}</span>
+              <span class="px-2 py-0.5 rounded bg-[#d4ff00]/15 text-[#d4ff00] text-[10px] font-bold">${esc(ex.session || "Buổi 1")}</span>
               <input ${roAttr} value="${esc(ex.name)}" onchange="editWorkoutMeta(${exIdx},'name',this.value)" class="bg-transparent font-bold text-sm text-white focus:outline-none min-w-[200px]" />
-              <span class="text-[11px] text-zinc-400">Target: ${esc(ex.rep)} reps • ${esc(ex.rpe)} • Tempo ${esc(ex.tempo)}</span>
+              <span class="text-[11px] text-zinc-400">Mục tiêu: ${esc(ex.rep)} reps • ${esc(ex.rpe)} • Nhịp ${esc(ex.tempo)}</span>
             </div>
             <div class="flex items-center gap-2">
               <button type="button" onclick="addSetToExercise(${exIdx})" class="px-2.5 py-1 rounded bg-[#18181d] border border-zinc-700 text-[11px] text-[#d4ff00] font-semibold cursor-pointer">+ Set</button>
@@ -1853,9 +2088,6 @@
             </div>
           `;
         }).join("");
-      } else {
-        document.getElementById("stat-latest-weight").textContent = "--";
-        document.getElementById("weight-chart-bars").innerHTML = `<div class="w-full text-center text-xs text-zinc-500 self-center">${isVi ? "Chưa có dữ liệu check-in cân nặng." : "No check-in weight logs yet."}</div>`;
       }
 
       document.getElementById("checkin-history-list").innerHTML = cis.map((ci, idx) => `
@@ -1866,7 +2098,7 @@
               <span class="px-2 py-0.5 rounded bg-[#d4ff00]/15 text-[#d4ff00] font-bold">${ci.weight} kg</span>
               <span class="px-2 py-0.5 rounded bg-zinc-800 text-zinc-300">${esc(ci.status)}</span>
             </div>
-            <p class="text-zinc-400">Sleep: ${ci.sleep}h • Fatigue: ${ci.fatigue}/10 • ${esc(ci.hunger)}</p>
+            <p class="text-zinc-400">Ngủ: ${ci.sleep}h • Mệt mỏi: ${ci.fatigue}/10 • ${esc(ci.hunger)}</p>
             ${ci.coachActionNote ? `<p class="text-emerald-400 font-medium">Coach: ${esc(ci.coachActionNote)}</p>` : ""}
           </div>
           ${isCoach ? `
@@ -1876,7 +2108,7 @@
             </div>
           ` : ""}
         </div>
-      `).join("") || `<p class="text-xs text-zinc-500">${isVi ? "Chưa có lần check-in tuần nào." : "No weekly check-ins submitted yet."}</p>`;
+      `).join("");
 
       let totP = 0, totC = 0, totF = 0, totKcal = 0, eatenKcal = 0;
       const today = todayKey();
@@ -1897,9 +2129,9 @@
             ${isCoach ? `<td class="excel-cell text-center"><button onclick="removeMeal(${i})" class="text-rose-400 font-bold cursor-pointer">×</button></td>` : ""}
           </tr>
         `;
-      }).join("") || `<tr><td colspan="8" class="excel-cell text-center text-zinc-500 py-5">${isVi ? "Chưa có bữa ăn nào." : "No meals added yet."}</td></tr>`;
+      }).join("");
 
-      document.getElementById("macro-summary-line").innerHTML = `Total: <strong class="text-white">${totP}g P / ${totC}g C / ${totF}g F = ${totKcal} kcal</strong> • Completed today: <span class="text-emerald-400 font-bold">${eatenKcal} kcal</span>`;
+      document.getElementById("macro-summary-line").innerHTML = `Tổng: <strong class="text-white">${totP}g P / ${totC}g C / ${totF}g F = ${totKcal} kcal</strong> • Đã ăn hôm nay: <span class="text-emerald-400 font-bold">${eatenKcal} kcal</span>`;
 
       document.getElementById("supps-tbody").innerHTML = activeWorkspace.supps.map((s, i) => `
         <tr>
@@ -1910,7 +2142,7 @@
           <td class="excel-cell"><input ${roAttr} value="${esc(s.note)}" onchange="editSupp(${i},'note',this.value)" class="w-full bg-transparent text-zinc-300 italic focus:outline-none" /></td>
           ${isCoach ? `<td class="excel-cell text-center"><button onclick="removeSupp(${i})" class="text-rose-400 font-bold cursor-pointer">×</button></td>` : ""}
         </tr>
-      `).join("") || `<tr><td colspan="6" class="excel-cell text-center text-zinc-500 py-5">${isVi ? "Chưa có mục bổ sung nào." : "No supplements added yet."}</td></tr>`;
+      `).join("");
     }
 
     async function saveCurrentWorkspaceToCloud() {
@@ -2005,7 +2237,7 @@
       statusEl.className = "text-xs text-[#d4ff00] font-semibold";
       statusEl.textContent = currentLang === "vi" ? "Đang xử lý yêu cầu AI..." : "Running AI request...";
 
-      const systemPrompt = `Return ONLY valid JSON (no markdown): {"workouts":[{"muscleGroup":"CHEST (v1)","name":"","session":"Session 1","set":"4","rep":"10-12","rpe":"RPE8","tempo":"2020","note":""}],"meals":[{"slot":"Meal 1","food":"","p":0,"c":0,"f":0}],"supps":[{"name":"","dayType":"Training Day","timing":"","dose":"","note":""}]}. muscleGroup must be in ${JSON.stringify(MUSCLE_GROUPS)}.`;
+      const systemPrompt = `Return ONLY valid JSON (no markdown): {"workouts":[{"muscleGroup":"CHEST (v1)","name":"","session":"Buổi 1","set":"4","rep":"10-12","rpe":"RPE8","tempo":"2020","note":""}],"meals":[{"slot":"Bữa 1","food":"","p":0,"c":0,"f":0}],"supps":[{"name":"","dayType":"Ngày tập","timing":"","dose":"","note":""}]}. muscleGroup must be in ${JSON.stringify(MUSCLE_GROUPS)}.`;
       const parts = [{ text: systemPrompt + (noteText ? `\nRequest: ${noteText}` : "") }];
       composerImages.forEach(img => parts.push({ inlineData: { mimeType: img.mimeType, data: img.base64 } }));
 
@@ -2027,12 +2259,12 @@
           const grp = MUSCLE_GROUPS.includes(w.muscleGroup) ? w.muscleGroup : selectedMuscle;
           const numSets = Math.max(1, parseInt(w.set) || 3);
           activeWorkspace.programs[grp].push({
-            name: w.name || "", session: w.session || "Session 1", set: String(numSets), rep: w.rep || "12", rpe: w.rpe || "RPE8", tempo: w.tempo || "2020", note: w.note || "",
+            name: w.name || "", session: w.session || "Buổi 1", set: String(numSets), rep: w.rep || "12", rpe: w.rpe || "RPE8", tempo: w.tempo || "2020", note: w.note || "",
             setsLog: Array.from({ length: numSets }, (_, i) => ({ setNo: i + 1, weight: "", reps: w.rep || "12", prevWeight: "AI", done: false }))
           });
         });
-        (parsed.meals || []).forEach(m => activeWorkspace.meals.push({ slot: m.slot || "Snack", food: m.food || "", p: parseFloat(m.p) || 0, c: parseFloat(m.c) || 0, f: parseFloat(m.f) || 0, doneDates: [] }));
-        (parsed.supps || []).forEach(s => activeWorkspace.supps.push({ name: s.name || "", dayType: s.dayType || "Training Day", timing: s.timing || "", dose: s.dose || "", note: s.note || "" }));
+        (parsed.meals || []).forEach(m => activeWorkspace.meals.push({ slot: m.slot || "Bữa phụ", food: m.food || "", p: parseFloat(m.p) || 0, c: parseFloat(m.c) || 0, f: parseFloat(m.f) || 0, doneDates: [] }));
+        (parsed.supps || []).forEach(s => activeWorkspace.supps.push({ name: s.name || "", dayType: s.dayType || "Ngày tập", timing: s.timing || "", dose: s.dose || "", note: s.note || "" }));
 
         composerImages = [];
         document.getElementById("composer-prompt").value = "";
@@ -2121,6 +2353,7 @@
     (async function boot() {
       populateCoachDropdowns();
       renderCoachMarketplace();
+      renderWorkspace();
       if (initSupabase()) {
         supabaseClient.auth.onAuthStateChange((event) => {
           if (event === "PASSWORD_RECOVERY") {
