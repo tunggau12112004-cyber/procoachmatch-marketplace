@@ -44,7 +44,7 @@
       #workout-cards-list input[type=checkbox], #meals-tbody input[type=checkbox] { width: 24px; height: 24px; }
       #pane-meals table { min-width: 560px; }
       #app-shell main { padding-bottom: 96px; }
-      #sub-tabs-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 45; display: grid !important; grid-template-columns: repeat(3, 1fr); gap: 6px; border-radius: 0 !important; border-width: 1px 0 0 0 !important; background: #0e0e12 !important; padding: 8px 8px calc(8px + env(safe-area-inset-bottom)) !important; }
+      #sub-tabs-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 45; display: grid !important; grid-template-columns: repeat(5, 1fr); gap: 4px; border-radius: 0 !important; border-width: 1px 0 0 0 !important; background: #0e0e12 !important; padding: 8px 6px calc(8px + env(safe-area-inset-bottom)) !important; }
       #sub-tabs-bar button { padding: 12px 4px !important; font-size: 13px !important; text-align: center; border-radius: 10px !important; }
       #toast-banner { left: 12px; right: 12px; bottom: 100px; max-width: none; }
     }
@@ -76,7 +76,8 @@
           <button type="button" id="nav-find" onclick="scrollToSection('coach-directory-section')" class="px-3 py-1.5 rounded-lg bg-[#18181d] hover:bg-zinc-800 border border-zinc-700 text-zinc-200 font-semibold cursor-pointer">Tìm & So sánh Coach</button>
           <button type="button" id="nav-intake" onclick="scrollToSection('intake-section')" class="px-3 py-1.5 rounded-lg bg-[#18181d] hover:bg-zinc-800 border border-zinc-700 text-zinc-200 font-semibold cursor-pointer">Hồ sơ Học viên</button>
           <button type="button" id="nav-pricing" onclick="scrollToSection('pricing-section')" class="px-3 py-1.5 rounded-lg bg-[#18181d] hover:bg-zinc-800 border border-zinc-700 text-zinc-200 font-semibold cursor-pointer">Bảng giá</button>
-          <button type="button" id="nav-cert" onclick="openCertVerifyModal()" class="px-3 py-1.5 rounded-lg bg-[#18181d] hover:bg-zinc-800 border border-[#d4ff00]/40 text-[#d4ff00] font-semibold cursor-pointer">Nộp & Duyệt chứng chỉ</button></div>
+          <button type="button" id="nav-cert" onclick="openCertVerifyModal()" class="px-3 py-1.5 rounded-lg bg-[#18181d] hover:bg-zinc-800 border border-[#d4ff00]/40 text-[#d4ff00] font-semibold cursor-pointer">Nộp & Duyệt chứng chỉ</button>
+          <button type="button" id="nav-updates" onclick="openAppUpdateModal(true)" class="px-3 py-1.5 rounded-lg bg-[#18181d] hover:bg-zinc-800 border border-zinc-700 text-zinc-200 font-semibold cursor-pointer flex items-center gap-1.5"><span>Cập nhật</span><span id="update-dot" class="w-2 h-2 rounded-full bg-[#d4ff00]"></span></button></div>
           <button type="button" id="nav-auth" onclick="openAuthModal('login')" class="px-3.5 py-1.5 rounded-lg btn-volt cursor-pointer">Đăng nhập / Đăng ký</button>
           <button type="button" id="nav-menu-btn" onclick="toggleNavMenu()" aria-label="Menu" class="md:hidden px-3 py-1.5 rounded-lg bg-[#18181d] border border-zinc-700 text-zinc-200 font-bold cursor-pointer">☰</button>
         </div>
@@ -103,7 +104,8 @@
         <div class="flex flex-wrap gap-3 pt-1 text-xs">
           <button type="button" id="hero-cta-find" onclick="scrollToSection('coach-directory-section')" class="px-5 py-2.5 rounded-xl btn-volt cursor-pointer">Tìm Coach phù hợp ngay</button>
           <button type="button" id="hero-cta-coach" onclick="openAuthModal('signup', 'coach')" class="px-5 py-2.5 rounded-xl bg-[#18181d] hover:bg-zinc-800 border border-zinc-700 text-white font-bold cursor-pointer">Đăng ký làm Coach</button>
-          <button type="button" onclick="openDemoWorkspace()" class="px-5 py-2.5 rounded-xl bg-[#18181d] hover:bg-zinc-800 border border-[#d4ff00]/50 text-[#d4ff00] font-bold cursor-pointer">Try the demo</button>
+          <button type="button" onclick="openDemoWorkspace()" class="px-5 py-2.5 rounded-xl bg-[#18181d] hover:bg-zinc-800 border border-[#d4ff00]/50 text-[#d4ff00] font-bold cursor-pointer">Try Client Demo</button>
+          <button type="button" onclick="openDemoCoachWorkspace()" class="px-5 py-2.5 rounded-xl bg-[#d4ff00] hover:opacity-90 text-black font-bold cursor-pointer">Try Coach Demo</button>
         </div>
       </section>
 
@@ -124,6 +126,10 @@
               <option value="intermediate" selected>3–18 tháng (Trung cấp)</option>
               <option value="competitor">18+ tháng / Thi đấu</option>
             </select>
+          </div>
+          <div>
+            <label class="block text-zinc-400 mb-1 font-semibold">Số tháng tập thực tế</label>
+            <input id="intake-months" type="number" min="0" max="600" value="8" oninput="renderCoachMarketplace();renderCompareTable();" class="w-full input-box rounded-lg px-3 py-2 text-white" />
           </div>
           <div>
             <label id="lbl-goal" class="block text-zinc-400 mb-1 font-semibold">Mục tiêu chính</label>
@@ -384,6 +390,7 @@
             </label>
           </div>
           <input id="auth-name" type="text" placeholder="Full Name" class="w-full input-box rounded-lg px-3 py-2 text-white" />
+          <div id="reg-training-months-wrap"><label class="block text-[11px] text-zinc-400 mb-1">Số tháng tập luyện (Client)</label><input id="auth-training-months" type="number" min="0" max="600" value="0" class="w-full input-box rounded-lg px-3 py-2 text-white" /></div>
           <label class="flex items-start gap-2 text-[11px] text-zinc-400 leading-snug cursor-pointer"><input id="auth-consent" type="checkbox" class="accent-[#d4ff00] mt-0.5" /><span id="auth-consent-text"></span></label>
           <div id="reg-coach-select-wrap" class="space-y-2">
             <select id="auth-coach-select" onchange="syncCoachSelection('auth')" class="w-full input-box rounded-lg px-3 py-2 text-white"></select>
@@ -435,6 +442,7 @@
           </label>
         </div>
         <input id="oauth-fullname" type="text" required placeholder="Full name" class="w-full input-box rounded-lg px-3 py-2 text-white" />
+        <div id="oauth-training-months-wrap"><label class="block text-[11px] text-zinc-400 mb-1">Số tháng tập luyện (Client)</label><input id="oauth-training-months" type="number" min="0" max="600" value="0" class="w-full input-box rounded-lg px-3 py-2 text-white" /></div>
         <label class="flex items-start gap-2 text-[11px] text-zinc-400 leading-snug cursor-pointer"><input id="oauth-consent" type="checkbox" class="accent-[#d4ff00] mt-0.5" /><span id="oauth-consent-text"></span></label>
         <div id="oauth-coach-email-wrap" class="space-y-2">
           <select id="oauth-coach-select" onchange="syncCoachSelection('oauth')" class="w-full input-box rounded-lg px-3 py-2 text-white"></select>
@@ -442,6 +450,87 @@
         </div>
         <button type="submit" class="w-full py-2.5 rounded-xl btn-volt text-sm cursor-pointer">Enter Workspace</button>
       </form>
+    </div>
+  </div>
+
+  <!-- COACH PROFILE & PRICING EDIT MODAL -->
+  <div id="coach-profile-edit-modal" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
+    <div class="max-w-xl w-full panel rounded-2xl p-6 space-y-4 text-xs max-h-[90vh] overflow-y-auto border-[#d4ff00]/40">
+      <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
+        <div>
+          <span id="cpe-badge" class="text-[10px] font-bold uppercase text-[#d4ff00]">CẬP NHẬT HỒ SƠ & BẢNG GIÁ COACH</span>
+          <h3 id="cpe-title" class="text-base font-bold text-white mt-0.5">Chỉnh sửa thông tin hiển thị trên Sảnh</h3>
+        </div>
+        <button type="button" onclick="document.getElementById('coach-profile-edit-modal').classList.add('hidden')" class="text-zinc-400 hover:text-white text-lg px-1 cursor-pointer">×</button>
+      </div>
+      <form onsubmit="submitCoachProfileUpdate(event)" class="space-y-3 bg-[#0a0a0c] p-4 rounded-xl border border-zinc-800">
+        <input type="hidden" id="cpe-coach-id" />
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div>
+            <label id="cpe-lbl-name" class="block text-zinc-400 mb-1 font-semibold">Tên Coach</label>
+            <input id="cpe-name" type="text" readonly class="w-full input-box rounded-lg px-3 py-2 text-zinc-400" />
+          </div>
+          <div>
+            <label id="cpe-lbl-tier" class="block text-zinc-400 mb-1 font-semibold">Phân tầng chuyên môn</label>
+            <select id="cpe-tier" class="w-full input-box rounded-lg px-3 py-2 text-white">
+              <option value="beginner">0–3 tháng (Người mới bắt đầu)</option>
+              <option value="intermediate">3–18 tháng (Nền tảng & Tăng cơ)</option>
+              <option value="competitor">18+ tháng (Chuyên sâu & Thi đấu)</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div>
+            <label id="cpe-lbl-price" class="block text-zinc-400 mb-1 font-semibold">Học phí / tháng (VNĐ)</label>
+            <input id="cpe-price-num" type="number" min="500000" step="100000" required class="w-full input-box rounded-lg px-3 py-2 text-[#d4ff00] font-bold" />
+          </div>
+          <div>
+            <label id="cpe-lbl-slots" class="block text-zinc-400 mb-1 font-semibold">Slot trống hiện tại</label>
+            <input id="cpe-slots" type="number" min="0" max="50" required class="w-full input-box rounded-lg px-3 py-2 text-white" />
+          </div>
+          <div>
+            <label id="cpe-lbl-reply" class="block text-zinc-400 mb-1 font-semibold">Thời gian phản hồi</label>
+            <input id="cpe-reply" type="text" required placeholder="< 45m" class="w-full input-box rounded-lg px-3 py-2 text-white" />
+          </div>
+        </div>
+        <div>
+          <label id="cpe-lbl-achv" class="block text-zinc-400 mb-1 font-semibold">Thành tích & Chứng nhận nổi bật</label>
+          <input id="cpe-achievements" type="text" required class="w-full input-box rounded-lg px-3 py-2 text-white" />
+        </div>
+        <div>
+          <label id="cpe-lbl-desc" class="block text-zinc-400 mb-1 font-semibold">Mô tả phong cách huấn luyện</label>
+          <textarea id="cpe-desc" rows="2" required class="w-full input-box rounded-lg px-3 py-2 text-white"></textarea>
+        </div>
+        <div>
+          <label id="cpe-lbl-proof" class="block text-zinc-400 mb-1 font-semibold">Điểm mạnh / Cam kết đồng hành</label>
+          <input id="cpe-proof" type="text" required class="w-full input-box rounded-lg px-3 py-2 text-white" />
+        </div>
+        <div class="flex justify-end gap-2 pt-1">
+          <button type="button" onclick="document.getElementById('coach-profile-edit-modal').classList.add('hidden')" class="px-4 py-2 rounded-lg bg-[#18181d] border border-zinc-700 text-zinc-300 cursor-pointer">Hủy</button>
+          <button type="submit" id="cpe-btn-save" class="px-4 py-2 rounded-lg btn-volt cursor-pointer">Lưu & Đồng bộ Cloud</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- PWA & SYSTEM CHANGELOG UPDATE MODAL -->
+  <div id="app-update-modal" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
+    <div class="max-w-lg w-full panel rounded-2xl p-6 space-y-4 text-xs max-h-[88vh] overflow-y-auto border-[#d4ff00]/40">
+      <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
+        <div>
+          <span id="upd-badge" class="px-2 py-0.5 rounded bg-[#d4ff00]/15 text-[#d4ff00] text-[10px] font-bold uppercase">PHIÊN BẢN v2.3 • MỚI CẬP NHẬT</span>
+          <h3 id="upd-title" class="text-base font-bold text-white mt-1">Tính năng mới trên ProCoachMatch AI</h3>
+        </div>
+        <button type="button" onclick="dismissAppUpdateModal()" class="text-zinc-400 hover:text-white text-lg px-1 cursor-pointer">×</button>
+      </div>
+      <div id="upd-body" class="space-y-2.5 text-zinc-300 leading-relaxed"></div>
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-zinc-800">
+        <span id="upd-sw-status" class="text-[11px] text-zinc-400"></span>
+        <div class="flex gap-2">
+          <button type="button" id="upd-btn-reload" onclick="forceReloadLatestApp()" class="px-3.5 py-2 rounded-lg bg-[#18181d] hover:bg-zinc-800 border border-zinc-700 text-white font-semibold cursor-pointer">Tải lại bản mới nhất</button>
+          <button type="button" id="upd-btn-ok" onclick="dismissAppUpdateModal()" class="px-4 py-2 rounded-lg btn-volt cursor-pointer">Đã hiểu</button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -479,13 +568,21 @@
           <div id="active-workspace-body" class="space-y-5">
             <div class="panel rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h2 id="ws-title-name" class="text-lg font-bold text-white"></h2>
+                <div class="flex flex-wrap items-center gap-2">
+                  <h2 id="ws-title-name" class="text-lg font-bold text-white"></h2>
+                  <span id="ws-autosave-badge" class="px-2 py-0.5 rounded bg-zinc-800 text-zinc-300 text-[10px] font-semibold">Auto-save: Ready</span>
+                </div>
                 <p id="ws-meta-line" class="text-xs text-zinc-400 mt-1"></p>
               </div>
-              <div id="sub-tabs-bar" class="flex flex-wrap gap-1.5 bg-[#0a0a0c] p-1 rounded-lg border border-zinc-800 text-xs font-bold">
-                <button onclick="switchSubTab('workout')" id="sub-workout" class="px-3 py-1.5 rounded bg-[#d4ff00] text-black cursor-pointer">1. Workout</button>
-                <button onclick="switchSubTab('meals')" id="sub-meals" class="px-3 py-1.5 rounded text-zinc-400 hover:text-white cursor-pointer">2. Meals</button>
-                <button onclick="switchSubTab('chat')" id="sub-chat" class="px-3 py-1.5 rounded text-zinc-400 hover:text-white cursor-pointer">3. Chat (<span id="chat-count-pill">0</span>)</button>
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" id="ws-edit-coach-card-btn" onclick="openOwnCoachProfileEditor()" class="hidden px-3 py-1.5 rounded-lg bg-[#18181d] hover:bg-zinc-800 border border-[#d4ff00]/50 text-[#d4ff00] text-xs font-bold cursor-pointer">Sửa hồ sơ & giá sảnh</button>
+                <div id="sub-tabs-bar" class="flex flex-wrap gap-1.5 bg-[#0a0a0c] p-1 rounded-lg border border-zinc-800 text-xs font-bold">
+                  <button onclick="switchSubTab('workout')" id="sub-workout" class="px-3 py-1.5 rounded bg-[#d4ff00] text-black cursor-pointer">1. Workout</button>
+                  <button onclick="switchSubTab('meals')" id="sub-meals" class="px-3 py-1.5 rounded text-zinc-400 hover:text-white cursor-pointer">2. Meals</button>
+                  <button onclick="switchSubTab('checkin')" id="sub-checkin" class="px-3 py-1.5 rounded text-zinc-400 hover:text-white cursor-pointer">3. Check-in (<span id="checkin-count-pill">0</span>)</button>
+                  <button onclick="switchSubTab('supps')" id="sub-supps" class="px-3 py-1.5 rounded text-zinc-400 hover:text-white cursor-pointer">4. Supps</button>
+                  <button onclick="switchSubTab('chat')" id="sub-chat" class="px-3 py-1.5 rounded text-zinc-400 hover:text-white cursor-pointer">5. Chat (<span id="chat-count-pill">0</span>)</button>
+                </div>
               </div>
             </div>
             <div id="pane-workout" class="panel rounded-xl p-4 space-y-4">
@@ -517,7 +614,71 @@
                 </table>
               </div>
             </div>
+            <div id="pane-checkin" class="hidden panel rounded-xl p-4 space-y-4 text-xs">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-800 pb-3">
+                <div>
+                  <h3 id="ci-heading" class="text-sm font-bold text-white">Check-in thể trạng hằng tuần</h3>
+                  <p id="ci-sub" class="text-[11px] text-zinc-400">Ghi nhận cân nặng, vòng eo, mức năng lượng/giấc ngủ và ảnh tiến độ để Coach điều chỉnh kịp thời.</p>
+                </div>
+              </div>
+              <form onsubmit="submitWeeklyCheckin(event)" class="grid grid-cols-1 md:grid-cols-6 gap-2.5 bg-[#0a0a0c] p-3.5 rounded-xl border border-zinc-800">
+                <div>
+                  <label id="ci-lbl-weight" class="block text-zinc-400 mb-1 font-semibold">Cân nặng (kg)</label>
+                  <input id="ci-weight" type="number" step="0.1" required placeholder="72.5" class="w-full input-box rounded-lg px-2.5 py-2 text-[#d4ff00] font-bold" />
+                </div>
+                <div>
+                  <label id="ci-lbl-waist" class="block text-zinc-400 mb-1 font-semibold">Vòng eo (cm)</label>
+                  <input id="ci-waist" type="number" step="0.5" placeholder="78.0" class="w-full input-box rounded-lg px-2.5 py-2 text-white" />
+                </div>
+                <div>
+                  <label id="ci-lbl-energy" class="block text-zinc-400 mb-1 font-semibold">Năng lượng (1–10)</label>
+                  <input id="ci-energy" type="number" min="1" max="10" value="8" class="w-full input-box rounded-lg px-2.5 py-2 text-white" />
+                </div>
+                <div class="md:col-span-2">
+                  <label id="ci-lbl-note" class="block text-zinc-400 mb-1 font-semibold">Ghi chú cảm nhận / giấc ngủ</label>
+                  <input id="ci-note" type="text" placeholder="Ngủ 7.5h, sức mạnh tăng đều..." class="w-full input-box rounded-lg px-2.5 py-2 text-white" />
+                </div>
+                <div>
+                  <label id="ci-lbl-photo" class="block text-zinc-400 mb-1 font-semibold">Ảnh tiến độ</label>
+                  <input id="ci-photo" type="file" accept="image/*" class="w-full input-box rounded-lg px-2 py-1.5 text-[11px] text-zinc-300" />
+                </div>
+                <div class="md:col-span-6 flex justify-end">
+                  <button type="submit" id="ci-btn-submit" class="px-4 py-2 rounded-lg btn-volt cursor-pointer">+ Lưu Check-in tuần</button>
+                </div>
+              </form>
+              <div id="checkin-history-list" class="space-y-2.5"></div>
+            </div>
+
+            <div id="pane-supps" class="hidden panel rounded-xl p-4 space-y-4 text-xs">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h3 id="supp-heading" class="text-sm font-bold text-white">Lịch thực phẩm bổ sung (Supplements)</h3>
+                  <p id="supp-sub" class="text-[11px] text-zinc-400">Quản lý liều dùng, thời điểm uống và đánh dấu hoàn thành hằng ngày.</p>
+                </div>
+                <button type="button" onclick="addSuppRow()" id="supp-btn-add" class="px-3 py-1.5 rounded-lg btn-volt text-xs cursor-pointer">+ Thêm Supplement</button>
+              </div>
+              <div class="overflow-x-auto rounded-lg border border-zinc-800">
+                <table class="w-full border-collapse text-left">
+                  <thead>
+                    <tr class="excel-header">
+                      <th class="excel-cell w-12 text-center">Done</th>
+                      <th id="supp-th-name" class="excel-cell">Tên sản phẩm</th>
+                      <th id="supp-th-dose" class="excel-cell w-28">Liều lượng</th>
+                      <th id="supp-th-time" class="excel-cell w-36">Thời điểm dùng</th>
+                      <th id="supp-th-note" class="excel-cell">Ghi chú</th>
+                      <th class="excel-cell w-12 text-center">×</th>
+                    </tr>
+                  </thead>
+                  <tbody id="supps-tbody" class="divide-y divide-zinc-800"></tbody>
+                </table>
+              </div>
+            </div>
+
             <div id="pane-chat" class="hidden panel rounded-2xl overflow-hidden flex flex-col border border-zinc-800">
+              <div class="px-4 py-2.5 bg-[#14151a] border-b border-zinc-800 flex items-center justify-between text-[11px]">
+                <span id="chat-room-label" class="font-bold text-zinc-200">Kênh trao đổi 1-1</span>
+                <span id="chat-realtime-badge" class="px-2 py-0.5 rounded bg-zinc-800 text-zinc-400 font-semibold">Realtime: Offline</span>
+              </div>
               <div id="chat-feed" class="p-4 h-[340px] overflow-y-auto space-y-3 bg-[#0a0a0c]"></div>
               <form onsubmit="sendChatMessage(event)" class="p-3 bg-[#14151a] border-t border-zinc-800 flex items-center gap-2">
                 <input id="chat-input" type="text" placeholder="Message..." class="flex-1 rounded-full bg-[#0a0a0c] border border-zinc-700 px-4 py-2 text-xs text-white" />
@@ -982,13 +1143,25 @@
       if (item.issue_date || item.issueDate) c.issueDate = item.issue_date || item.issueDate;
       if (item.expiry_date || item.expiryDate) c.expiryDate = item.expiry_date || item.expiryDate;
       if (item.cert_status || item.certStatus) c.certStatus = item.cert_status || item.certStatus;
+      if (item.tier) c.tier = item.tier;
+      if (item.tier_label || item.tierLabel) c.tierLabel = item.tier_label || item.tierLabel;
+      if (item.price_num || item.priceNum) {
+        c.priceNum = Number(item.price_num || item.priceNum);
+        c.budgetBand = deriveBudgetBand(c.priceNum);
+        c.priceText = { vi: c.priceNum.toLocaleString("vi-VN") + "đ / tháng", en: c.priceNum.toLocaleString("en-US") + "đ / mo" };
+      }
+      if (typeof item.slots_left === "number" || typeof item.slotsLeft === "number") c.slotsLeft = item.slots_left ?? item.slotsLeft;
+      if (item.response_time || item.responseTime) c.responseTime = item.response_time || item.responseTime;
+      if (item.achievements) c.achievements = item.achievements;
+      if (item.description || item.desc) c.desc = item.description || item.desc;
+      if (item.proof) c.proof = item.proof;
     }
 
     function saveCoachesToLocalStorage() {
       try {
         const map = {};
         COACH_DIRECTORY.forEach(c => {
-          map[c.id] = { avatarUrl: c.avatarUrl || "", certFileName: c.certFileName || "", certIssuer: c.certIssuer || "", certNumber: c.certNumber || "", issueDate: c.issueDate || "", expiryDate: c.expiryDate || "", certStatus: c.certStatus || "pending" };
+          map[c.id] = { avatarUrl: c.avatarUrl || "", certFileName: c.certFileName || "", certIssuer: c.certIssuer || "", certNumber: c.certNumber || "", issueDate: c.issueDate || "", expiryDate: c.expiryDate || "", certStatus: c.certStatus || "pending", tier: c.tier, tierLabel: c.tierLabel, priceNum: parsePriceNumFromCoach(c), slotsLeft: c.slotsLeft, responseTime: c.responseTime, achievements: c.achievements, desc: c.desc, proof: c.proof };
         });
         localStorage.setItem(COACH_STORAGE_KEY, JSON.stringify(map));
       } catch (_) {}
@@ -1285,6 +1458,270 @@
       `;
     }
 
+
+    const APP_VERSION = "2.4.0";
+    const APP_SEEN_VERSION_KEY = "procoachmatch_seen_version";
+    let autoSaveTimer = null;
+    let swRegistration = null;
+
+    function formatVndPrice(num) {
+      const val = Math.max(0, Number(num) || 0);
+      return currentLang === "en"
+        ? val.toLocaleString("en-US") + "đ / mo"
+        : val.toLocaleString("vi-VN") + "đ / tháng";
+    }
+
+    function deriveBudgetBand(priceNum) {
+      if (priceNum <= 2500000) return "low";
+      if (priceNum <= 4000000) return "mid";
+      return "high";
+    }
+
+    function parsePriceNumFromCoach(coach) {
+      if (typeof coach.priceNum === "number" && coach.priceNum > 0) return coach.priceNum;
+      const raw = typeof coach.priceText === "string" ? coach.priceText : (coach.priceText?.vi || coach.priceText?.en || "");
+      const digits = String(raw).replace(/[^0-9]/g, "");
+      const parsed = parseInt(digits, 10);
+      return parsed >= 100000 ? parsed : 3500000;
+    }
+
+    function openCoachProfileEditModal(coachId, e) {
+      if (e) e.stopPropagation();
+      const c = COACH_DIRECTORY.find(x => x.id === coachId);
+      if (!c) return;
+      if (!canEditCoach(c)) {
+        return toast(tr("Chỉ chính Coach này hoặc Admin (đã đăng nhập) mới chỉnh được hồ sơ.", "Only this Coach or an Admin can edit this profile."));
+      }
+      document.getElementById("cpe-coach-id").value = c.id;
+      document.getElementById("cpe-name").value = c.name;
+      document.getElementById("cpe-tier").value = c.tier || "intermediate";
+      document.getElementById("cpe-price-num").value = parsePriceNumFromCoach(c);
+      document.getElementById("cpe-slots").value = typeof c.slotsLeft === "number" ? c.slotsLeft : 2;
+      document.getElementById("cpe-reply").value = c.responseTime || "< 45m";
+      document.getElementById("cpe-achievements").value = loc(c.achievements);
+      document.getElementById("cpe-desc").value = loc(c.desc);
+      document.getElementById("cpe-proof").value = loc(c.proof);
+      document.getElementById("coach-profile-edit-modal").classList.remove("hidden");
+    }
+
+    function openOwnCoachProfileEditor() {
+      if (!currentProfile) return;
+      const own = COACH_DIRECTORY.find(c => (c.email || "").toLowerCase() === (currentProfile.email || "").toLowerCase()) || (isAdminUser() ? COACH_DIRECTORY[0] : null);
+      if (!own) return toast(tr("Không tìm thấy hồ sơ Coach tương ứng trên Sảnh.", "No matching Coach listing found."));
+      openCoachProfileEditModal(own.id);
+    }
+
+    async function submitCoachProfileUpdate(e) {
+      e.preventDefault();
+      const id = document.getElementById("cpe-coach-id").value;
+      const c = COACH_DIRECTORY.find(x => x.id === id);
+      if (!c || !canEditCoach(c)) return;
+
+      const tierMap = {
+        beginner: { vi: "Người mới bắt đầu", en: "Beginner Friendly" },
+        intermediate: { vi: "Nền tảng & Tăng cơ", en: "Hypertrophy & Intermediate" },
+        competitor: { vi: "Chuyên sâu & Thi đấu", en: "Contest Prep & Advanced" }
+      };
+      const newTier = document.getElementById("cpe-tier").value;
+      const priceNum = parseInt(document.getElementById("cpe-price-num").value, 10) || 3500000;
+      const slots = Math.max(0, parseInt(document.getElementById("cpe-slots").value, 10) || 0);
+      const reply = document.getElementById("cpe-reply").value.trim() || "< 45m";
+      const achv = document.getElementById("cpe-achievements").value.trim();
+      const desc = document.getElementById("cpe-desc").value.trim();
+      const proof = document.getElementById("cpe-proof").value.trim();
+
+      c.tier = newTier;
+      c.tierLabel = tierMap[newTier] || c.tierLabel;
+      c.priceNum = priceNum;
+      c.budgetBand = deriveBudgetBand(priceNum);
+      c.priceText = { vi: priceNum.toLocaleString("vi-VN") + "đ / tháng", en: priceNum.toLocaleString("en-US") + "đ / mo" };
+      c.slotsLeft = slots;
+      c.responseTime = reply;
+      if (typeof c.achievements === "object") c.achievements[currentLang] = achv; else c.achievements = achv;
+      if (typeof c.desc === "object") c.desc[currentLang] = desc; else c.desc = desc;
+      if (typeof c.proof === "object") c.proof[currentLang] = proof; else c.proof = proof;
+
+      saveCoachesToLocalStorage();
+      const res = await persistCoachToCloud(c);
+      document.getElementById("coach-profile-edit-modal").classList.add("hidden");
+      renderCoachMarketplace();
+      renderCompareTable();
+      toast(res.ok
+        ? tr(`Đã cập nhật hồ sơ & giá của ${c.name} lên Cloud!`, `Updated ${c.name}'s profile & pricing to Cloud!`)
+        : tr(`Đã lưu trên máy này (Cloud: ${res.err})`, `Saved locally (Cloud: ${res.err})`));
+    }
+
+    function openAppUpdateModal(manual = false) {
+      const vi = currentLang !== "en";
+      document.getElementById("upd-badge").textContent = vi ? `PHIÊN BẢN v${APP_VERSION} • MỚI CẬP NHẬT` : `VERSION v${APP_VERSION} • WHAT'S NEW`;
+      document.getElementById("upd-title").textContent = vi ? "Tính năng mới trên ProCoachMatch AI" : "New Updates on ProCoachMatch AI";
+      document.getElementById("upd-btn-reload").textContent = vi ? "Tải lại bản mới nhất" : "Reload Latest App";
+      document.getElementById("upd-btn-ok").textContent = vi ? "Đã hiểu" : "Got it";
+      const items = vi ? [
+        "1. Cập nhật hồ sơ & bảng giá Coach trực tiếp: Coach đăng nhập có thể tự chỉnh học phí/tháng, slot trống, thời gian phản hồi, thành tích và mô tả ngay trên thẻ Coach và đồng bộ Cloud.",
+        "2. Check-in thể trạng hằng tuần & Lịch Supplements: Theo dõi cân nặng, vòng eo, mức năng lượng, ảnh tiến độ và checklist thực phẩm bổ sung ngay trong không gian 1-1.",
+        "3. Coach OS: Coach Demo riêng, danh sách học viên, phân tầng theo kinh nghiệm và cảnh báo retention.",
+        "4. AI Draft Studio: tạo nháp Workout, Meals, Supplement theo style imprint; Coach chỉnh sửa và duyệt trước khi áp dụng.",
+        "5. Workspace SQL: bổ sung RPE, Tempo, Form-check, cập nhật giáo án và Group Team Chat; đồng bộ các bảng kế hoạch riêng."
+      ] : [
+        "1. Live Coach Profile & Pricing Editor: Logged-in coaches can edit monthly tuition, open slots, response time, achievements, and bio directly from their card and sync to Cloud.",
+        "2. Weekly Check-ins & Supplement Tracker: Track weight, waist, energy score, progress photos, and daily supplement checklists inside the 1-1 workspace.",
+        "3. Coach OS: dedicated Coach Demo, client roster, experience-based matching priority, and retention alerts.",
+        "4. AI Draft Studio: create Workout, Meals, and Supplement drafts using a saved style imprint; Coach edits and approves before applying.",
+        "5. SQL Workspace: RPE, Tempo, Form-check, program updates, and Group Team Chat with separate plan tables."
+      ];
+      document.getElementById("upd-body").innerHTML = items.map(x => `<p class="p-2.5 rounded-lg bg-[#0a0a0c] border border-zinc-800">${esc(x)}</p>`).join("");
+      const swStat = document.getElementById("upd-sw-status");
+      if (swStat) {
+        swStat.textContent = swRegistration?.waiting
+          ? (vi ? "Có gói cập nhật PWA mới sẵn sàng cài đặt." : "New PWA update ready to install.")
+          : (vi ? `Đang chạy bản v${APP_VERSION}` : `Running v${APP_VERSION}`);
+      }
+      document.getElementById("app-update-modal").classList.remove("hidden");
+    }
+
+    function dismissAppUpdateModal() {
+      localStorage.setItem(APP_SEEN_VERSION_KEY, APP_VERSION);
+      const dot = document.getElementById("update-dot");
+      if (dot) dot.classList.add("hidden");
+      document.getElementById("app-update-modal").classList.add("hidden");
+    }
+
+    async function forceReloadLatestApp() {
+      localStorage.setItem(APP_SEEN_VERSION_KEY, APP_VERSION);
+      try {
+        if (swRegistration) {
+          await swRegistration.update();
+          if (swRegistration.waiting) swRegistration.waiting.postMessage({ type: "SKIP_WAITING" });
+        }
+        if ("caches" in window) {
+          const keys = await caches.keys();
+          await Promise.all(keys.map(k => caches.delete(k)));
+        }
+      } catch (_) {}
+      window.location.reload();
+    }
+
+    function scheduleWorkspaceAutoSave() {
+      const badge = document.getElementById("ws-autosave-badge");
+      if (!selectedClientId) {
+        if (badge) badge.textContent = tr("Demo (không lưu Cloud)", "Demo (local only)");
+        return;
+      }
+      if (badge) {
+        badge.className = "px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[10px] font-semibold";
+        badge.textContent = tr("Đang chờ lưu tự động...", "Auto-saving...");
+      }
+      clearTimeout(autoSaveTimer);
+      autoSaveTimer = setTimeout(() => {
+        saveCurrentWorkspaceToCloud(true);
+      }, 1500);
+    }
+
+    async function submitWeeklyCheckin(e) {
+      e.preventDefault();
+      const weight = parseFloat(document.getElementById("ci-weight").value);
+      if (!weight) return;
+      const waist = parseFloat(document.getElementById("ci-waist").value) || null;
+      const energy = parseInt(document.getElementById("ci-energy").value, 10) || 8;
+      const note = document.getElementById("ci-note").value.trim();
+      const file = document.getElementById("ci-photo").files?.[0];
+      let photoUrl = "";
+      if (file && file.type.startsWith("image/")) {
+        if (file.size > MAX_CERT_BYTES) return toast(tr("Ảnh tối đa 5MB.", "Max photo size is 5MB."));
+        const compressed = await compressImageToBlob(file, 720, 0.78);
+        const ownerKey = selectedClientId || "demo_checkin";
+        const up = await uploadImageAndGetUrl("checkin_" + ownerKey, compressed);
+        photoUrl = up.url;
+      }
+      activeWorkspace.checkins = activeWorkspace.checkins || [];
+      activeWorkspace.checkins.unshift({
+        id: "ci_" + Date.now(),
+        date: todayKey(),
+        weight,
+        waist,
+        energy,
+        note,
+        photoUrl
+      });
+      e.target.reset();
+      document.getElementById("ci-energy").value = "8";
+      renderWorkspace();
+      scheduleWorkspaceAutoSave();
+      toast(tr("Đã thêm Check-in tuần!", "Weekly check-in added!"));
+    }
+
+    function deleteCheckinItem(idx) {
+      activeWorkspace.checkins.splice(idx, 1);
+      renderWorkspace();
+      scheduleWorkspaceAutoSave();
+    }
+
+    function addSuppRow() {
+      activeWorkspace.supps = activeWorkspace.supps || [];
+      activeWorkspace.supps.push({ name: tr("Whey Isolate / Creatine", "Whey Isolate / Creatine"), dose: "1 scoop / 5g", timing: tr("Sau tập", "Post-workout"), note: "", doneDates: [] });
+      renderWorkspace();
+      scheduleWorkspaceAutoSave();
+    }
+
+    function editSupp(i, field, val) {
+      activeWorkspace.supps[i][field] = val;
+      scheduleWorkspaceAutoSave();
+    }
+
+    function toggleSuppDone(i) {
+      const s = activeWorkspace.supps[i];
+      s.doneDates = s.doneDates || [];
+      const t = todayKey();
+      const p = s.doneDates.indexOf(t);
+      if (p >= 0) s.doneDates.splice(p, 1); else s.doneDates.push(t);
+      renderWorkspace();
+      scheduleWorkspaceAutoSave();
+    }
+
+    function deleteSuppRow(i) {
+      activeWorkspace.supps.splice(i, 1);
+      renderWorkspace();
+      scheduleWorkspaceAutoSave();
+    }
+
+    function subscribeRealtimeChat() {
+      const rtBadge = document.getElementById("chat-realtime-badge");
+      if (chatChannel && supabaseClient) {
+        supabaseClient.removeChannel(chatChannel);
+        chatChannel = null;
+      }
+      if (!supabaseClient || !selectedClientId) {
+        if (rtBadge) {
+          rtBadge.className = "px-2 py-0.5 rounded bg-zinc-800 text-zinc-400 font-semibold";
+          rtBadge.textContent = "Realtime: Demo";
+        }
+        return;
+      }
+      chatChannel = supabaseClient
+        .channel("room_client_" + selectedClientId)
+        .on("postgres_changes", { event: "INSERT", schema: "public", table: "coaching_messages", filter: `client_id=eq.${selectedClientId}` }, (payload) => {
+          const msg = payload.new;
+          if (!msg) return;
+          if (!chatMessages.some(m => m.id && m.id === msg.id)) {
+            chatMessages.push(msg);
+            renderChatFeed();
+            const feed = document.getElementById("chat-feed");
+            if (feed) feed.scrollTop = feed.scrollHeight;
+          }
+        })
+        .subscribe((status) => {
+          if (!rtBadge) return;
+          if (status === "SUBSCRIBED") {
+            rtBadge.className = "px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-bold";
+            rtBadge.textContent = "Realtime: Live";
+          } else {
+            rtBadge.className = "px-2 py-0.5 rounded bg-zinc-800 text-zinc-400 font-semibold";
+            rtBadge.textContent = "Realtime: " + status;
+          }
+        });
+    }
+
     function renderCoachMarketplace() {
       const ranked = COACH_DIRECTORY.map(c => ({ ...c, match: computeMatchScore(c) })).sort((a, b) => b.match.score - a.match.score);
       document.getElementById("coach-marketplace-grid").innerHTML = ranked.map(c => {
@@ -1314,9 +1751,14 @@
                     <p class="text-[11px] text-zinc-300 mt-1">${t("cardCert")} <span>${esc(loc(c.certTitle))}</span></p>
                     <p class="text-[10px] text-zinc-400 mt-0.5">${t("cardIssuer")} ${esc(c.certIssuer || "—")} • ${t("cardCode")} <span class="font-mono">${esc(maskCertNumber(c.certNumber))}</span></p>
                   </div>
-                  <button type="button" onclick="triggerCoachPhotoUpload('${c.id}', event)" style="${canEditCoach(c) ? '' : 'display:none'}" class="w-full py-1 rounded-lg bg-[#18181d] hover:bg-zinc-800 border border-zinc-700 text-[10px] text-zinc-200 font-semibold cursor-pointer">
-                    ${c.avatarUrl ? t("cardChangePhoto") : t("cardAddPhoto")}
-                  </button>
+                  <div style="${canEditCoach(c) ? '' : 'display:none'}" class="grid grid-cols-2 gap-1.5">
+                    <button type="button" onclick="triggerCoachPhotoUpload('${c.id}', event)" class="py-1 rounded-lg bg-[#18181d] hover:bg-zinc-800 border border-zinc-700 text-[10px] text-zinc-200 font-semibold cursor-pointer">
+                      ${c.avatarUrl ? t("cardChangePhoto") : t("cardAddPhoto")}
+                    </button>
+                    <button type="button" onclick="openCoachProfileEditModal('${c.id}', event)" class="py-1 rounded-lg bg-[#18181d] hover:bg-zinc-800 border border-[#d4ff00]/50 text-[10px] text-[#d4ff00] font-semibold cursor-pointer">
+                      ${currentLang === "en" ? "Edit Profile & Fee" : "Sửa hồ sơ & giá"}
+                    </button>
+                  </div>
                 </div>
               </div>
               <div class="grid grid-cols-3 gap-1.5 p-2 rounded-lg bg-[#0a0a0c] border border-zinc-800 text-[11px] text-center">
@@ -1379,8 +1821,8 @@
       document.getElementById("tab-auth-signup").className = mode === "signup" ? "py-2 rounded-lg bg-[#d4ff00] text-black cursor-pointer" : "py-2 rounded-lg text-zinc-400 cursor-pointer";
       document.getElementById("tab-auth-forgot").className = mode === "forgot" ? "py-2 rounded-lg bg-[#d4ff00] text-black cursor-pointer" : "py-2 rounded-lg text-zinc-400 cursor-pointer";
     }
-    function toggleCoachSelectField() { const r = document.querySelector('input[name="reg-role"]:checked')?.value; document.getElementById("reg-coach-select-wrap").classList.toggle("hidden", r === "coach"); }
-    function toggleOAuthCoachField() { const r = document.querySelector('input[name="oauth-role"]:checked')?.value; document.getElementById("oauth-coach-email-wrap").classList.toggle("hidden", r === "coach"); }
+    function toggleCoachSelectField() { const r = document.querySelector('input[name="reg-role"]:checked')?.value; document.getElementById("reg-coach-select-wrap").classList.toggle("hidden", r === "coach"); document.getElementById("reg-training-months-wrap")?.classList.toggle("hidden", r === "coach"); }
+    function toggleOAuthCoachField() { const r = document.querySelector('input[name="oauth-role"]:checked')?.value; document.getElementById("oauth-coach-email-wrap").classList.toggle("hidden", r === "coach"); document.getElementById("oauth-training-months-wrap")?.classList.toggle("hidden", r === "coach"); }
 
     async function handleForgotPasswordSubmit(e) {
       e.preventDefault();
@@ -1412,7 +1854,7 @@
           const fullName = document.getElementById("auth-name").value.trim() || email.split("@")[0];
           const role = document.querySelector('input[name="reg-role"]:checked')?.value || "client";
           const pickedCoach = (document.getElementById("auth-coach-email").value.trim() || document.getElementById("auth-coach-select").value || preselectedCoachEmail || "").toLowerCase();
-          const { data, error } = await supabaseClient.auth.signUp({ email, password, options: { emailRedirectTo: window.location.origin + window.location.pathname, data: { full_name: fullName, role, coach_email: role === "client" ? pickedCoach : "" } } });
+          const { data, error } = await supabaseClient.auth.signUp({ email, password, options: { emailRedirectTo: window.location.origin + window.location.pathname, data: { full_name: fullName, role, coach_email: role === "client" ? pickedCoach : "", training_months: role === "client" ? Math.max(0, parseInt(document.getElementById("auth-training-months")?.value, 10) || 0) : 0 } } });
           if (error) throw error;
           if (data.session) await bootstrapSession(data.session.user);
           else msgEl.textContent = tr("Đã gửi email xác minh, vui lòng kiểm tra hộp thư.", "Verification email sent!");
@@ -1437,7 +1879,7 @@
       const role = document.querySelector('input[name="oauth-role"]:checked')?.value || "client";
       const fullName = document.getElementById("oauth-fullname").value.trim() || currentUser.email.split("@")[0];
       const pickedCoach = (document.getElementById("oauth-coach-email").value.trim() || document.getElementById("oauth-coach-select").value || "").toLowerCase();
-      const { data: inserted, error } = await supabaseClient.from("profiles").insert({ id: currentUser.id, email: currentUser.email.toLowerCase(), full_name: fullName, role, coach_email: role === "client" ? pickedCoach : "", target_kcal: 2400 }).select().single();
+      const { data: inserted, error } = await supabaseClient.from("profiles").insert({ id: currentUser.id, email: currentUser.email.toLowerCase(), full_name: fullName, role, coach_email: role === "client" ? pickedCoach : "", training_months: role === "client" ? Math.max(0, parseInt(document.getElementById("oauth-training-months")?.value, 10) || 0) : 0, target_kcal: 2400 }).select().single();
       if (error) return toast(error.message);
       await enterWorkspaceWithProfile(inserted);
     }
@@ -1465,7 +1907,7 @@
         return;
       }
       if (!prof) {
-        const { data: inserted, error } = await supabaseClient.from("profiles").insert({ id: user.id, email: user.email.toLowerCase(), full_name: meta.full_name || user.email.split("@")[0], role: meta.role || "client", coach_email: (meta.coach_email || "").toLowerCase(), target_kcal: 2400 }).select().single();
+        const { data: inserted, error } = await supabaseClient.from("profiles").insert({ id: user.id, email: user.email.toLowerCase(), full_name: meta.full_name || user.email.split("@")[0], role: meta.role || "client", coach_email: (meta.coach_email || "").toLowerCase(), training_months: Math.max(0, parseInt(meta.training_months, 10) || 0), target_kcal: 2400 }).select().single();
         if (error) throw error;
         prof = inserted;
       }
@@ -1486,11 +1928,13 @@
         document.getElementById("coach-sidebar").classList.remove("hidden");
         document.getElementById("main-workspace-col").className = "lg:col-span-8 space-y-5";
         document.getElementById("coach-own-email-copy").textContent = prof.email;
+        document.getElementById("ws-edit-coach-card-btn")?.classList.remove("hidden");
         await loadCoachRoster();
       } else {
         badge.textContent = "CLIENT 1-1";
         badge.className = "px-2.5 py-0.5 rounded text-[10px] font-bold uppercase bg-emerald-500/20 text-emerald-300";
         document.getElementById("coach-sidebar").classList.add("hidden");
+        document.getElementById("ws-edit-coach-card-btn")?.classList.toggle("hidden", !isAdminUser());
         document.getElementById("main-workspace-col").className = "lg:col-span-12 space-y-5";
         selectedClientId = prof.id;
         await loadWorkspaceForClient(prof);
@@ -1524,18 +1968,25 @@
         const rawArr = Array.isArray(ws.programs?.[g]) ? ws.programs[g] : [];
         normalizedPrograms[g] = rawArr.map(ex => ({ ...ex, setsLog: Array.isArray(ex.setsLog) ? ex.setsLog : [{ setNo: 1, weight: "", reps: "10", done: false }] }));
       });
-      activeWorkspace = { clientProfile: clientProf, programs: normalizedPrograms, meals: Array.isArray(ws.meals) && ws.meals.length ? ws.meals : activeWorkspace.meals };
+      activeWorkspace = {
+        clientProfile: clientProf,
+        programs: normalizedPrograms,
+        meals: Array.isArray(ws.meals) && ws.meals.length ? ws.meals : activeWorkspace.meals,
+        supps: Array.isArray(ws.supps) ? ws.supps : [],
+        checkins: Array.isArray(ws.checkins) ? ws.checkins : []
+      };
       renderWorkspace();
       await loadMessagesForActiveClient();
+      subscribeRealtimeChat();
     }
 
-    function addWorkoutRow() { activeWorkspace.programs[selectedMuscle].push({ name: tr("Bài tập mới", "Exercise"), setsLog: [{ setNo: 1, weight: "", reps: "10", done: false }] }); renderWorkspace(); }
-    function addSetToExercise(exIdx) { const ex = activeWorkspace.programs[selectedMuscle][exIdx]; ex.setsLog.push({ setNo: ex.setsLog.length + 1, weight: "", reps: "10", done: false }); renderWorkspace(); }
-    function updateSetLog(exIdx, setIdx, field, val) { activeWorkspace.programs[selectedMuscle][exIdx].setsLog[setIdx][field] = val; renderWorkspace(); }
-    function editWorkoutMeta(i, f, v) { activeWorkspace.programs[selectedMuscle][i][f] = v; }
-    function addMealRow() { activeWorkspace.meals.push({ slot: tr("Bữa mới", "Meal"), food: "", p: 0, c: 0, f: 0, doneDates: [] }); renderWorkspace(); }
-    function editMeal(i, f, v) { activeWorkspace.meals[i][f] = (f === "p" || f === "c" || f === "f") ? (parseFloat(v) || 0) : v; renderWorkspace(); }
-    function toggleMealDone(idx) { const m = activeWorkspace.meals[idx]; m.doneDates = m.doneDates || []; const t = todayKey(); const p = m.doneDates.indexOf(t); if (p >= 0) m.doneDates.splice(p, 1); else m.doneDates.push(t); renderWorkspace(); }
+    function addWorkoutRow() { activeWorkspace.programs[selectedMuscle].push({ name: tr("Bài tập mới", "Exercise"), setsLog: [{ setNo: 1, weight: "", reps: "10", done: false }] }); renderWorkspace(); scheduleWorkspaceAutoSave(); }
+    function addSetToExercise(exIdx) { const ex = activeWorkspace.programs[selectedMuscle][exIdx]; ex.setsLog.push({ setNo: ex.setsLog.length + 1, weight: "", reps: "10", done: false }); renderWorkspace(); scheduleWorkspaceAutoSave(); }
+    function updateSetLog(exIdx, setIdx, field, val) { activeWorkspace.programs[selectedMuscle][exIdx].setsLog[setIdx][field] = val; renderWorkspace(); scheduleWorkspaceAutoSave(); }
+    function editWorkoutMeta(i, f, v) { activeWorkspace.programs[selectedMuscle][i][f] = v; scheduleWorkspaceAutoSave(); }
+    function addMealRow() { activeWorkspace.meals.push({ slot: tr("Bữa mới", "Meal"), food: "", p: 0, c: 0, f: 0, doneDates: [] }); renderWorkspace(); scheduleWorkspaceAutoSave(); }
+    function editMeal(i, f, v) { activeWorkspace.meals[i][f] = (f === "p" || f === "c" || f === "f") ? (parseFloat(v) || 0) : v; renderWorkspace(); scheduleWorkspaceAutoSave(); }
+    function toggleMealDone(idx) { const m = activeWorkspace.meals[idx]; m.doneDates = m.doneDates || []; const t = todayKey(); const p = m.doneDates.indexOf(t); if (p >= 0) m.doneDates.splice(p, 1); else m.doneDates.push(t); renderWorkspace(); scheduleWorkspaceAutoSave(); }
 
     function renderWorkspace() {
       const cProf = activeWorkspace.clientProfile || { full_name: tr("Học viên", "Client"), email: "" };
@@ -1563,20 +2014,87 @@
         return `<tr><td class="excel-cell text-center"><input type="checkbox" ${m.doneDates?.includes(today) ? "checked" : ""} onchange="toggleMealDone(${i})" /></td><td class="excel-cell"><input value="${esc(m.slot)}" onchange="editMeal(${i},'slot',this.value)" class="w-full bg-transparent text-white" /></td><td class="excel-cell"><input value="${esc(m.food)}" onchange="editMeal(${i},'food',this.value)" class="w-full bg-transparent text-zinc-200" /></td><td class="excel-cell"><input type="number" value="${m.p}" onchange="editMeal(${i},'p',this.value)" class="w-full bg-transparent text-center text-white" /></td><td class="excel-cell"><input type="number" value="${m.c}" onchange="editMeal(${i},'c',this.value)" class="w-full bg-transparent text-center text-zinc-300" /></td><td class="excel-cell"><input type="number" value="${m.f}" onchange="editMeal(${i},'f',this.value)" class="w-full bg-transparent text-center text-zinc-400" /></td><td class="excel-cell text-center text-[#d4ff00] font-bold">${kcal}</td></tr>`;
       }).join("");
       document.getElementById("macro-summary-line").textContent = (currentLang === "en" ? "Total: " : "Tổng: ") + totKcal + " kcal";
+
+      const checkins = activeWorkspace.checkins || [];
+      const ciPill = document.getElementById("checkin-count-pill");
+      if (ciPill) ciPill.textContent = String(checkins.length);
+      const ciWrap = document.getElementById("checkin-history-list");
+      if (ciWrap) {
+        ciWrap.innerHTML = checkins.length
+          ? checkins.map((ci, idx) => `
+            <div class="p-3.5 rounded-xl bg-[#0a0a0c] border border-zinc-800 flex flex-wrap items-start justify-between gap-3">
+              <div class="space-y-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-2 py-0.5 rounded bg-[#d4ff00]/15 text-[#d4ff00] font-bold text-[11px]">${esc(ci.date)}</span>
+                  <strong class="text-white text-sm">${esc(ci.weight)} kg</strong>
+                  ${ci.waist ? `<span class="text-zinc-400">• ${tr("Eo:", "Waist:")} <strong class="text-zinc-200">${esc(ci.waist)} cm</strong></span>` : ""}
+                  <span class="text-zinc-400">• ${tr("Năng lượng:", "Energy:")} <strong class="text-emerald-300">${esc(ci.energy)}/10</strong></span>
+                </div>
+                ${ci.note ? `<p class="text-zinc-300">${esc(ci.note)}</p>` : ""}
+              </div>
+              <div class="flex items-center gap-2">
+                ${ci.photoUrl ? `<a href="${esc(ci.photoUrl)}" target="_blank" rel="noopener"><img src="${esc(ci.photoUrl)}" alt="Check-in" class="w-16 h-16 object-cover rounded-lg border border-zinc-700" /></a>` : ""}
+                <button type="button" onclick="deleteCheckinItem(${idx})" class="px-2 py-1 rounded bg-[#18181d] border border-zinc-700 text-zinc-400 hover:text-rose-300 cursor-pointer">×</button>
+              </div>
+            </div>`).join("")
+          : `<p class="text-zinc-500 text-center py-4">${tr("Chưa có dữ liệu check-in nào. Hãy nhập cân nặng tuần này ở form trên.", "No check-ins logged yet. Record this week's stats above.")}</p>`;
+      }
+
+      const supps = activeWorkspace.supps || [];
+      const suppsBody = document.getElementById("supps-tbody");
+      if (suppsBody) {
+        suppsBody.innerHTML = supps.length
+          ? supps.map((s, i) => `
+            <tr>
+              <td class="excel-cell text-center"><input type="checkbox" ${s.doneDates?.includes(today) ? "checked" : ""} onchange="toggleSuppDone(${i})" class="accent-[#d4ff00]" /></td>
+              <td class="excel-cell"><input value="${esc(s.name)}" onchange="editSupp(${i},'name',this.value)" class="w-full bg-transparent text-white font-semibold" /></td>
+              <td class="excel-cell"><input value="${esc(s.dose)}" onchange="editSupp(${i},'dose',this.value)" class="w-full bg-transparent text-[#d4ff00]" /></td>
+              <td class="excel-cell"><input value="${esc(s.timing)}" onchange="editSupp(${i},'timing',this.value)" class="w-full bg-transparent text-zinc-300" /></td>
+              <td class="excel-cell"><input value="${esc(s.note || "")}" onchange="editSupp(${i},'note',this.value)" class="w-full bg-transparent text-zinc-400" /></td>
+              <td class="excel-cell text-center"><button type="button" onclick="deleteSuppRow(${i})" class="text-zinc-500 hover:text-rose-400 cursor-pointer">×</button></td>
+            </tr>`).join("")
+          : `<tr><td colspan="6" class="excel-cell text-center text-zinc-500 py-4">${tr("Chưa có thực phẩm bổ sung nào. Bấm + Thêm Supplement để tạo.", "No supplements added yet. Click + Add Supplement.")}</td></tr>`;
+      }
       applyStaticTranslations();
     }
 
-    async function saveCurrentWorkspaceToCloud() {
-      if (!selectedClientId) return toast(currentLang === "en" ? "Demo mode: data is not saved." : "Chế độ demo: dữ liệu không được lưu.");
+    async function saveCurrentWorkspaceToCloud(silent = false) {
+      if (!selectedClientId) {
+        if (!silent) toast(currentLang === "en" ? "Demo mode: data is not saved." : "Chế độ demo: dữ liệu không được lưu.");
+        return;
+      }
       if (!supabaseClient) return;
-      await supabaseClient.from("client_workspaces").upsert({ client_id: selectedClientId, coach_email: activeWorkspace.clientProfile.coach_email || "", programs: activeWorkspace.programs, meals: activeWorkspace.meals, updated_at: new Date().toISOString() });
-      toast(tr("Đã lưu!", "Saved!"));
+      const badge = document.getElementById("ws-autosave-badge");
+      const { error } = await supabaseClient.from("client_workspaces").upsert({
+        client_id: selectedClientId,
+        coach_email: activeWorkspace.clientProfile.coach_email || "",
+        programs: activeWorkspace.programs,
+        meals: activeWorkspace.meals,
+        supps: activeWorkspace.supps || [],
+        checkins: activeWorkspace.checkins || [],
+        updated_at: new Date().toISOString()
+      });
+      if (error) {
+        if (badge) {
+          badge.className = "px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 text-[10px] font-semibold";
+          badge.textContent = tr("Lỗi lưu Cloud", "Save error");
+        }
+        if (!silent) toast(tr("Lỗi lưu Cloud: ", "Cloud save error: ") + error.message);
+        return;
+      }
+      if (badge) {
+        const hhmm = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+        badge.className = "px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-semibold";
+        badge.textContent = tr("Đã đồng bộ ", "Synced ") + hhmm;
+      }
+      if (!silent) toast(tr("Đã lưu!", "Saved!"));
     }
 
     function switchSubTab(tab) {
-      ["workout", "meals", "chat"].forEach(k => {
-        document.getElementById("pane-" + k).classList.toggle("hidden", k !== tab);
-        document.getElementById("sub-" + k).className = k === tab ? "px-3 py-1.5 rounded bg-[#d4ff00] text-black cursor-pointer" : "px-3 py-1.5 rounded text-zinc-400 cursor-pointer";
+      ["workout", "meals", "checkin", "supps", "chat"].forEach(k => {
+        document.getElementById("pane-" + k)?.classList.toggle("hidden", k !== tab);
+        const btn = document.getElementById("sub-" + k);
+        if (btn) btn.className = k === tab ? "px-3 py-1.5 rounded bg-[#d4ff00] text-black cursor-pointer" : "px-3 py-1.5 rounded text-zinc-400 hover:text-white cursor-pointer";
       });
     }
 
@@ -1600,9 +2118,21 @@
       programs["LƯNG"] = [mk("Lat Pulldown", [s("50", "12", true), s("55", "10", false)])];
       currentProfile = { id: null, role: "client", full_name: "Học viên mẫu (Demo)", email: "demo@procoachmatch.ai", coach_email: "" };
       selectedClientId = null; selectedMuscle = "NGỰC (v1)";
-      activeWorkspace = { clientProfile: currentProfile, programs, supps: [], checkins: [], meals: [
-        { slot: "Bữa 1 (07:30)", food: "150g ức gà + 180g cơm trắng + 100g bông cải xanh", p: 42, c: 55, f: 5, doneDates: [] },
-        { slot: "Bữa 2 (13:00)", food: "150g thịt bò nạc + 200g khoai lang luộc", p: 38, c: 48, f: 8, doneDates: [] }] };
+      activeWorkspace = {
+        clientProfile: currentProfile,
+        programs,
+        supps: [
+          { name: "Whey Protein Isolate", dose: "1 scoop (30g)", timing: "Ngay sau tập", note: "Pha với 250ml nước lọc", doneDates: [] },
+          { name: "Creatine Monohydrate", dose: "5g", timing: "Bất kỳ lúc nào trong ngày", note: "Uống đủ 2.5–3L nước/ngày", doneDates: [] }
+        ],
+        checkins: [
+          { id: "ci_demo_1", date: todayKey(), weight: 74.2, waist: 78.5, energy: 8, note: "Ngủ đủ 7.5h, sức mạnh Bench Press tăng đều.", photoUrl: "" }
+        ],
+        meals: [
+          { slot: "Bữa 1 (07:30)", food: "150g ức gà + 180g cơm trắng + 100g bông cải xanh", p: 42, c: 55, f: 5, doneDates: [] },
+          { slot: "Bữa 2 (13:00)", food: "150g thịt bò nạc + 200g khoai lang luộc", p: 38, c: 48, f: 8, doneDates: [] }
+        ]
+      };
       chatMessages = [{ sender_name: "Coach Liêm", content: "Chào bạn! Tuần này mình tăng nhẹ mức tạ ở bài Bench Press nhé." }, { sender_name: "Học viên mẫu", content: "Dạ em nhận rồi, em sẽ ghi lại từng set ạ." }];
       document.getElementById("marketplace-landing").classList.add("hidden");
       document.getElementById("auth-screen").classList.add("hidden");
@@ -1625,12 +2155,33 @@
     }
 
     function toggleNavMenu() { document.getElementById("nav-links").classList.toggle("open"); }
-    if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", async () => {
+        try {
+          swRegistration = await navigator.serviceWorker.register("sw.js");
+          swRegistration.addEventListener("updatefound", () => {
+            const newWorker = swRegistration.installing;
+            if (!newWorker) return;
+            newWorker.addEventListener("statechange", () => {
+              if (newWorker.state === "installed" && navigator.serviceWorker.controller) {
+                document.getElementById("update-dot")?.classList.remove("hidden");
+                toast(tr("Có bản cập nhật mới! Bấm nút Cập nhật trên thanh menu để tải.", "New update available! Click Updates in the header."));
+              }
+            });
+          });
+        } catch (_) {}
+      });
+    }
 
     (async function boot() {
       loadCoachesFromLocalStorage();
       setLanguage(currentLang);
       renderWorkspace();
+      if (localStorage.getItem(APP_SEEN_VERSION_KEY) === APP_VERSION) {
+        document.getElementById("update-dot")?.classList.add("hidden");
+      } else {
+        openAppUpdateModal(false);
+      }
       if (initSupabase()) {
         await syncCoachesFromCloud(false);
         const { data: { session } } = await supabaseClient.auth.getSession();
@@ -1638,5 +2189,512 @@
       }
     })();
   </script>
+
+<script>
+/* ProCoachMatch AI v2.4 — Coach OS, normalized SQL workspace, team chat and editable plan drafts */
+(() => {
+  const PC_VERSION = "2.4.0";
+  const PC_SQL_TABLES = ["workout_plans","workout_logs","meal_plans","supplement_plans","chat_messages","coach_team_messages"];
+  let pcChatMode = "direct";
+  let pcTeamMessages = [];
+  let pcDemoRole = "client";
+  let pcDemoClients = [];
+  let pcDraftKind = "workout";
+
+  const pcEsc = (v) => typeof esc === "function" ? esc(v ?? "") : String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const pcEmptyWorkspace = (profile) => {
+    const programs = {};
+    (MUSCLE_GROUPS || []).forEach(g => programs[g] = []);
+    return { clientProfile: profile, programs, meals: [], supps: [], checkins: [], styleImprint: "" };
+  };
+  const pcDate = (value) => value ? new Date(value) : null;
+  const pcDaysSince = (value) => {
+    const d = pcDate(value);
+    return d && !Number.isNaN(d.getTime()) ? Math.floor((Date.now() - d.getTime()) / 86400000) : null;
+  };
+  const pcIsIfbb = (coach) => /ifbb|pro/i.test([coach?.tierLabel?.vi, coach?.tierLabel?.en, coach?.achievements?.vi, coach?.achievements?.en, coach?.desc?.vi, coach?.desc?.en, coach?.certTitle, coach?.certIssuer, coach?.name].join(" "));
+  const pcCoachRecommendation = (client) => {
+    const months = Number(client?.training_months ?? client?.experience_months ?? client?.trainingMonths);
+    if (Number.isFinite(months)) return months >= 3 ? "IFBB Pro / Advanced Coach" : "PT phù hợp người mới";
+    const exp = String(client?.experience_level || client?.experience || "").toLowerCase();
+    return /advanced|competitor|pro|2-3|3\+/.test(exp) ? "IFBB Pro / Advanced Coach" : "PT phù hợp người mới";
+  };
+
+  function pcEnsureExtensionUI() {
+    const shell = document.getElementById("app-shell");
+    if (!shell || document.getElementById("pc-coach-tools")) return;
+    const sidebar = document.getElementById("coach-sidebar");
+    if (sidebar) sidebar.insertAdjacentHTML("beforeend", `
+      <div class="border-t border-zinc-800 pt-3 space-y-2">
+        <p class="text-[10px] uppercase tracking-wider font-bold text-zinc-500">Coach operations</p>
+        <div id="pc-roster-summary" class="text-[11px] text-zinc-400">Retention monitoring is active.</div>
+        <button type="button" onclick="openDemoCoachWorkspace()" class="w-full px-3 py-2 rounded-lg bg-[#18181d] border border-[#d4ff00]/40 text-[#d4ff00] text-xs font-bold">Mở Coach Demo</button>
+      </div>`);
+    const body = document.getElementById("active-workspace-body");
+    if (body) body.insertAdjacentHTML("afterbegin", `
+      <section id="pc-coach-tools" class="panel rounded-xl p-4 space-y-3 border border-[#d4ff00]/20">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div><p class="text-[10px] uppercase tracking-wider text-[#d4ff00] font-bold">Coach AI Studio</p><h3 class="text-sm font-bold text-white">Soạn nháp kế hoạch theo phong cách Coach</h3></div>
+          <button type="button" onclick="switchDemoRole()" class="px-3 py-1.5 rounded-lg bg-[#18181d] border border-zinc-700 text-xs text-white">Chuyển vai trò Demo</button>
+        </div>
+        <p class="text-[11px] text-zinc-400">Nhập mẫu văn phong / nguyên tắc huấn luyện của Coach. Bản nháp có thể chỉnh sửa trước khi áp dụng. Bản hiện tại dùng template cục bộ, chưa gọi mô hình AI bên ngoài.</p>
+        <textarea id="pc-style-imprint" rows="2" placeholder="Ví dụ: ưu tiên progressive overload, RPE 7–9, kỹ thuật chuẩn, không tăng volume quá nhanh..." class="w-full input-box rounded-lg px-3 py-2 text-xs text-white"></textarea>
+        <div class="flex flex-wrap gap-2">
+          <select id="pc-draft-kind" onchange="pcDraftKind=this.value" class="input-box rounded-lg px-3 py-2 text-xs text-white">
+            <option value="workout">Workout / Giáo án</option><option value="meals">Meals / Thực đơn</option><option value="supplements">Supplement / Bổ sung</option>
+          </select>
+          <button type="button" onclick="generateCoachDraft()" class="px-3 py-2 rounded-lg btn-volt text-xs font-bold">Tạo bản nháp</button>
+          <button type="button" onclick="saveCoachStyleImprint()" class="px-3 py-2 rounded-lg bg-[#18181d] border border-zinc-700 text-xs text-zinc-200">Lưu style</button>
+        </div>
+        <textarea id="pc-draft-output" rows="7" placeholder="Bản nháp sẽ xuất hiện tại đây. Coach có thể sửa nội dung trước khi áp dụng." class="w-full input-box rounded-lg px-3 py-2 text-xs font-mono text-zinc-200"></textarea>
+        <div class="flex justify-end"><button type="button" onclick="applyCoachDraft()" class="px-3 py-2 rounded-lg bg-[#d4ff00] text-black text-xs font-bold">Áp dụng bản nháp vào Workspace</button></div>
+      </section>`);
+    const chatPane = document.getElementById("pane-chat");
+    if (chatPane && !document.getElementById("pc-chat-modes")) {
+      const header = chatPane.querySelector("div");
+      header?.insertAdjacentHTML("beforeend", `<div id="pc-chat-modes" class="flex gap-1">
+        <button id="pc-direct-tab" onclick="setPcChatMode('direct')" class="px-2 py-1 rounded bg-[#d4ff00] text-black text-[10px] font-bold">1–1</button>
+        <button id="pc-team-tab" onclick="setPcChatMode('team')" class="px-2 py-1 rounded bg-zinc-800 text-zinc-300 text-[10px] font-bold">Team</button>
+      </div>`);
+      const form = chatPane.querySelector("form");
+      form?.insertAdjacentHTML("afterbegin", `<select id="pc-message-type" class="input-box rounded-lg px-2 py-2 text-[10px] text-white"><option value="general">Trao đổi</option><option value="form_check">Form check</option><option value="program_update">Cập nhật giáo án</option></select>`);
+      const feed = document.getElementById("chat-feed");
+      if (feed) feed.insertAdjacentHTML("afterend", `<p id="pc-team-note" class="hidden px-3 py-2 text-[10px] text-zinc-500 bg-[#0a0a0c]">Kênh chung dành cho toàn bộ học viên thuộc Coach đang đăng nhập.</p>`);
+    }
+    const badge = document.getElementById("ws-autosave-badge");
+    if (badge && !badge.dataset.pcReady) badge.dataset.pcReady = "1";
+    const style = document.getElementById("pc-style-imprint");
+    if (style && currentProfile?.email) style.value = localStorage.getItem("pc_style_" + currentProfile.email.toLowerCase()) || "";
+  }
+
+  window.openDemoCoachWorkspace = function() {
+    pcDemoRole = "coach";
+    const coach = { id: "demo-coach", role: "coach", full_name: "Coach Demo", email: "coach.demo@procoachmatch.ai", coach_email: "" };
+    const names = [
+      { id:"demo-client-1", full_name:"Học viên mới", email:"new.client@demo.local", training_months:1, goal:"Tăng cơ nền tảng" },
+      { id:"demo-client-2", full_name:"Học viên trung cấp", email:"intermediate.client@demo.local", training_months:8, goal:"Hypertrophy" },
+      { id:"demo-client-3", full_name:"Học viên nâng cao", email:"advanced.client@demo.local", training_months:36, goal:"Contest preparation" }
+    ];
+    currentProfile = coach; currentUser = null; selectedClientId = names[0].id;
+    pcDemoClients = names;
+    activeWorkspace = pcEmptyWorkspace(names[0]);
+    chatMessages = [];
+    document.getElementById("marketplace-landing")?.classList.add("hidden");
+    document.getElementById("auth-screen")?.classList.add("hidden");
+    document.getElementById("app-shell")?.classList.remove("hidden");
+    document.getElementById("user-email-label").textContent = "Coach Demo • Local preview";
+    const badge = document.getElementById("role-badge"); badge.textContent = "COACH DEMO"; badge.className = "px-2.5 py-0.5 rounded text-[10px] font-bold uppercase bg-[#d4ff00]/15 text-[#d4ff00]";
+    document.getElementById("coach-sidebar").classList.remove("hidden");
+    document.getElementById("main-workspace-col").className = "lg:col-span-8 space-y-5";
+    document.getElementById("coach-own-email-copy").textContent = coach.email;
+    document.getElementById("coach-client-count").textContent = String(names.length);
+    document.getElementById("coach-no-client-empty").classList.add("hidden");
+    document.getElementById("active-workspace-body").classList.remove("hidden");
+    pcRenderDemoRoster();
+    renderWorkspace(); renderChatFeed(); switchSubTab("workout"); pcEnsureExtensionUI();
+    toast("Đang ở Coach Demo. Dữ liệu chỉ dùng để mô phỏng, không lưu Cloud.");
+  };
+
+  function pcRenderDemoRoster() {
+    const el = document.getElementById("coach-roster-list");
+    if (!el) return;
+    el.innerHTML = pcDemoClients.map(c => {
+      const selected = c.id === selectedClientId;
+      return `<button type="button" onclick="pcSelectDemoClient('${c.id}')" class="w-full text-left p-3 rounded-lg border ${selected ? "bg-[#18181d] border-[#d4ff00]/60" : "bg-[#0a0a0c] border-zinc-800"}">
+        <span class="block text-xs font-bold text-white">${pcEsc(c.full_name)}</span>
+        <span class="block text-[10px] text-zinc-400">${c.training_months} tháng • ${pcEsc(c.goal)}</span>
+        <span class="block mt-1 text-[10px] text-[#d4ff00]">${pcEsc(pcCoachRecommendation(c))}</span>
+        <span class="block mt-1 text-[10px] text-amber-300">Retention: theo dõi định kỳ</span>
+      </button>`;
+    }).join("");
+    const summary = document.getElementById("pc-roster-summary");
+    if (summary) summary.textContent = `${pcDemoClients.length} học viên demo • Ưu tiên ghép theo số tháng kinh nghiệm`;
+  }
+  window.pcSelectDemoClient = function(id) {
+    const client = pcDemoClients.find(c => c.id === id); if (!client) return;
+    selectedClientId = id; activeWorkspace = pcEmptyWorkspace(client); chatMessages = [];
+    pcRenderDemoRoster(); renderWorkspace(); renderChatFeed();
+  };
+  window.switchDemoRole = function() {
+    if (currentProfile?.role === "coach" || pcDemoRole === "coach") {
+      pcDemoRole = "client";
+      currentProfile = { id:null, role:"client", full_name:"Học viên Demo", email:"client.demo@procoachmatch.ai", coach_email:"coach.demo@procoachmatch.ai" };
+      selectedClientId = null; activeWorkspace = pcEmptyWorkspace(currentProfile); chatMessages = [];
+      document.getElementById("coach-sidebar")?.classList.add("hidden");
+      document.getElementById("main-workspace-col").className = "lg:col-span-12 space-y-5";
+      document.getElementById("user-email-label").textContent = "Client Demo • Local preview";
+      const badge = document.getElementById("role-badge"); badge.textContent = "CLIENT DEMO"; badge.className = "px-2.5 py-0.5 rounded text-[10px] font-bold uppercase bg-emerald-500/20 text-emerald-300";
+    } else {
+      window.openDemoCoachWorkspace(); return;
+    }
+    renderWorkspace(); renderChatFeed(); switchSubTab("workout"); pcEnsureExtensionUI();
+  };
+
+  window.pcSelectClient = async function(id) {
+    if (pcDemoRole === "coach") return window.pcSelectDemoClient(id);
+    selectedClientId = id;
+    const profile = managedClients.find(c => c.id === id);
+    if (profile) await window.loadWorkspaceForClient(profile);
+  };
+
+  window.loadCoachRoster = async function() {
+    if (pcDemoRole === "coach") { pcRenderDemoRoster(); return; }
+    const { data: clients, error } = await supabaseClient.from("profiles").select("*").eq("role","client").ilike("coach_email",currentProfile.email);
+    if (error) { console.warn("Coach roster:", error.message); return; }
+    managedClients = clients || [];
+    const ids = managedClients.map(c => c.id);
+    let checkinByClient = {};
+    if (ids.length) {
+      const { data: wsRows } = await supabaseClient.from("client_workspaces").select("client_id,checkins").in("client_id", ids);
+      (wsRows || []).forEach(row => {
+        const latest = (row.checkins || []).map(x => x.date).filter(Boolean).sort().slice(-1)[0];
+        if (latest) checkinByClient[row.client_id] = latest;
+      });
+    }
+    document.getElementById("coach-client-count").textContent = String(managedClients.length);
+    document.getElementById("coach-no-client-empty").classList.toggle("hidden", managedClients.length > 0);
+    document.getElementById("active-workspace-body").classList.toggle("hidden", managedClients.length === 0);
+    document.getElementById("coach-roster-list").innerHTML = managedClients.map(c => {
+      const months = Number(c.training_months ?? c.experience_months ?? 0);
+      const recommendation = pcCoachRecommendation(c);
+      const staleDays = pcDaysSince(checkinByClient[c.id] || c.last_checkin_at || c.updated_at || c.created_at);
+      const retention = staleDays !== null && staleDays >= 10;
+      return `<button type="button" onclick="pcSelectClient('${pcEsc(c.id)}')" class="w-full text-left p-3 rounded-lg border ${c.id === selectedClientId ? "bg-[#18181d] border-[#d4ff00]/60" : "bg-[#0a0a0c] border-zinc-800"}">
+        <span class="block text-xs font-bold text-white">${pcEsc(c.full_name)}</span>
+        <span class="block text-[10px] text-zinc-400">${pcEsc(c.email)}</span>
+        <span class="block text-[10px] text-[#d4ff00] mt-1">Match priority: ${pcEsc(recommendation)}</span>
+        ${retention ? `<span class="block text-[10px] text-amber-300 mt-1">⚠ Retention alert • ${staleDays} ngày chưa cập nhật</span>` : `<span class="block text-[10px] text-emerald-300 mt-1">Retention: ổn định / chưa đủ dữ liệu</span>`}
+      </button>`;
+    }).join("");
+    const summary = document.getElementById("pc-roster-summary");
+    if (summary) summary.textContent = `${managedClients.length} học viên • Cảnh báo dựa trên mốc cập nhật hồ sơ/check-in gần nhất`;
+    if (managedClients.length) {
+      const target = managedClients.find(c => c.id === selectedClientId) || managedClients[0];
+      selectedClientId = target.id; await window.loadWorkspaceForClient(target);
+    }
+    pcEnsureExtensionUI();
+  };
+
+  window.loadWorkspaceForClient = async function(clientProf) {
+    if (pcDemoRole === "coach") { window.pcSelectDemoClient(clientProf.id); return; }
+    const id = clientProf.id;
+    const empty = pcEmptyWorkspace(clientProf);
+    let programs = empty.programs, meals = [], supps = [], checkins = [], styleImprint = "";
+    const pull = async (table) => {
+      const { data, error } = await supabaseClient.from(table).select("*").eq("client_id", id).maybeSingle();
+      if (error && !/does not exist|schema cache/i.test(error.message)) console.warn(table, error.message);
+      return data || null;
+    };
+    const [wp, wl, mp, sp] = await Promise.all(["workout_plans","workout_logs","meal_plans","supplement_plans"].map(pull));
+    if (wp?.plan_data) programs = wp.plan_data;
+    if (wl?.logs) {
+      const byExercise = new Map();
+      wl.logs.forEach(row => {
+        const key = row.muscleGroup + "::" + row.exerciseName;
+        if (!byExercise.has(key)) byExercise.set(key, []);
+        byExercise.get(key).push(row);
+      });
+      Object.keys(programs).forEach(group => (programs[group] || []).forEach(ex => {
+        const rows = byExercise.get(group + "::" + ex.name);
+        if (rows?.length) ex.setsLog = rows.map(r => ({setNo:r.setNo,weight:r.weight,reps:r.reps,done:r.done,rpe:r.rpe,tempo:r.tempo}));
+      }));
+    }
+    meals = Array.isArray(mp?.plan_data) ? mp.plan_data : [];
+    supps = Array.isArray(sp?.plan_data) ? sp.plan_data : [];
+    const { data: checkinLegacy } = await supabaseClient.from("client_workspaces").select("checkins").eq("client_id",id).maybeSingle();
+    checkins = Array.isArray(checkinLegacy?.checkins) ? checkinLegacy.checkins : [];
+    // Backward compatibility: import old combined workspace only when normalized tables are empty.
+    if (!wp && !mp && !sp) {
+      const { data: legacy } = await supabaseClient.from("client_workspaces").select("*").eq("client_id",id).maybeSingle();
+      if (legacy) {
+        programs = legacy.programs || programs;
+        meals = Array.isArray(legacy.meals) ? legacy.meals : [];
+        supps = Array.isArray(legacy.supps) ? legacy.supps : [];
+        checkins = Array.isArray(legacy.checkins) ? legacy.checkins : [];
+      }
+    }
+    Object.keys(programs).forEach(g => {
+      if (!Array.isArray(programs[g])) programs[g] = [];
+      programs[g] = programs[g].map(ex => ({...ex, setsLog:(Array.isArray(ex.setsLog)?ex.setsLog:[]).map((row,i)=>({setNo:row.setNo||i+1,weight:row.weight??"",reps:row.reps??"",done:!!row.done,rpe:row.rpe??"",tempo:row.tempo??""}))}));
+    });
+    activeWorkspace = { clientProfile:clientProf, programs, meals, supps, checkins, styleImprint };
+    renderWorkspace();
+    await loadMessagesForActiveClient();
+    await pcLoadTeamMessages();
+    subscribeRealtimeChat();
+    pcEnsureExtensionUI();
+  };
+
+  window.saveCurrentWorkspaceToCloud = async function(silent=false) {
+    if (!selectedClientId || pcDemoRole === "coach") {
+      if (!silent) toast("Demo mode: dữ liệu chưa được lưu Cloud.");
+      return;
+    }
+    if (!supabaseClient) return;
+    const badge = document.getElementById("ws-autosave-badge");
+    const clientId = selectedClientId;
+    const programs = activeWorkspace.programs || {};
+    const logs = [];
+    Object.entries(programs).forEach(([muscleGroup, exercises]) => (exercises || []).forEach(ex => (ex.setsLog || []).forEach((row,i) => logs.push({
+      muscleGroup, exerciseName:ex.name, setNo:row.setNo || i+1, weight:row.weight ?? "", reps:row.reps ?? "",
+      rpe:row.rpe ?? "", tempo:row.tempo ?? "", done:!!row.done
+    }))));
+    const payloads = [
+      ["workout_plans",{client_id:clientId,coach_id:currentProfile?.role==="coach"?currentProfile.id:null,plan_data:programs,updated_at:new Date().toISOString()}],
+      ["workout_logs",{client_id:clientId,logs,updated_at:new Date().toISOString()}],
+      ["meal_plans",{client_id:clientId,coach_id:currentProfile?.role==="coach"?currentProfile.id:null,plan_data:activeWorkspace.meals||[],updated_at:new Date().toISOString()}],
+      ["supplement_plans",{client_id:clientId,coach_id:currentProfile?.role==="coach"?currentProfile.id:null,plan_data:activeWorkspace.supps||[],updated_at:new Date().toISOString()}]
+    ];
+    for (const [table,payload] of payloads) {
+      const {error} = await supabaseClient.from(table).upsert(payload,{onConflict:"client_id"});
+      if (error) {
+        if (badge) { badge.className="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 text-[10px] font-semibold"; badge.textContent="SQL schema required"; }
+        if (!silent) toast(`Không lưu được ${table}: ${error.message}. Hãy chạy file SQL đi kèm.`);
+        return;
+      }
+    }
+    // Keep existing check-ins in the legacy table until a dedicated checkin table is introduced.
+    await supabaseClient.from("client_workspaces").upsert({
+      client_id:clientId, coach_email:activeWorkspace.clientProfile?.coach_email||"",
+      programs, meals:activeWorkspace.meals||[], supps:activeWorkspace.supps||[],
+      checkins:activeWorkspace.checkins||[], updated_at:new Date().toISOString()
+    });
+    if (badge) { badge.className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-semibold"; badge.textContent="SQL synced • "+new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"}); }
+    if (!silent) toast("Đã đồng bộ Workout, Logs, Meals và Supplements lên SQL.");
+  };
+
+  window.addWorkoutRow = function() {
+    const arr = activeWorkspace.programs[selectedMuscle] || (activeWorkspace.programs[selectedMuscle]=[]);
+    arr.push({name:tr("Bài tập mới","New exercise"),setsLog:[{setNo:1,weight:"",reps:"10",done:false,rpe:"",tempo:""}]});
+    renderWorkspace(); scheduleWorkspaceAutoSave();
+  };
+  window.addSetToExercise = function(i) {
+    const ex=activeWorkspace.programs[selectedMuscle][i]; ex.setsLog.push({setNo:ex.setsLog.length+1,weight:"",reps:"10",done:false,rpe:"",tempo:""});
+    renderWorkspace(); scheduleWorkspaceAutoSave();
+  };
+  window.updateSetLog = function(exIdx,setIdx,field,val) {
+    activeWorkspace.programs[selectedMuscle][exIdx].setsLog[setIdx][field]=val;
+    scheduleWorkspaceAutoSave();
+  };
+
+  const oldRenderWorkspace = window.renderWorkspace;
+  window.renderWorkspace = function() {
+    oldRenderWorkspace();
+    document.querySelectorAll("#workout-cards-list table thead tr").forEach(trEl => {
+      if (!trEl.querySelector('[data-pc-rpe]')) trEl.insertAdjacentHTML("beforeend",'<th class="excel-cell" data-pc-rpe>RPE</th><th class="excel-cell" data-pc-tempo>Tempo</th>');
+    });
+    document.querySelectorAll("#workout-cards-list table tbody tr").forEach((trEl, idx) => {
+      const exerciseCard = trEl.closest(".p-4");
+      const exIndex = Array.from(document.querySelectorAll("#workout-cards-list .p-4")).indexOf(exerciseCard);
+      const setIndex = Array.from(trEl.parentElement.children).indexOf(trEl);
+      const set = activeWorkspace.programs[selectedMuscle]?.[exIndex]?.setsLog?.[setIndex] || {};
+      if (!trEl.querySelector("[data-pc-rpe]")) trEl.insertAdjacentHTML("beforeend",`
+        <td class="excel-cell text-center"><input data-pc-rpe type="number" min="1" max="10" step="0.5" value="${pcEsc(set.rpe)}" onchange="updateSetLog(${exIndex},${setIndex},'rpe',this.value)" class="w-14 input-box rounded px-1 py-1 text-center text-white" placeholder="—"></td>
+        <td class="excel-cell text-center"><input data-pc-tempo value="${pcEsc(set.tempo)}" onchange="updateSetLog(${exIndex},${setIndex},'tempo',this.value)" class="w-16 input-box rounded px-1 py-1 text-center text-white" placeholder="3-1-1"></td>`);
+    });
+    pcEnsureExtensionUI();
+  };
+
+  window.setPcChatMode = async function(mode) {
+    pcChatMode = mode === "team" ? "team" : "direct";
+    const direct = pcChatMode === "direct";
+    document.getElementById("pc-direct-tab")?.classList.toggle("bg-[#d4ff00]",direct);
+    document.getElementById("pc-direct-tab")?.classList.toggle("text-black",direct);
+    document.getElementById("pc-team-tab")?.classList.toggle("bg-[#d4ff00]",!direct);
+    document.getElementById("pc-team-tab")?.classList.toggle("text-black",!direct);
+    document.getElementById("chat-room-label").textContent = direct ? "Kênh trao đổi 1–1" : "Group Team's Chat";
+    document.getElementById("pc-team-note")?.classList.toggle("hidden",direct);
+    if (direct) renderChatFeed(); else {
+      await pcLoadTeamMessages(); pcRenderTeamMessages();
+      if (supabaseClient && pcDemoRole !== "coach") {
+        if (chatChannel) supabaseClient.removeChannel(chatChannel);
+        const coachEmail = activeWorkspace.clientProfile?.coach_email || currentProfile?.email;
+        chatChannel = supabaseClient.channel("pc_team_" + coachEmail)
+          .on("postgres_changes",{event:"INSERT",schema:"public",table:"coach_team_messages",filter:`coach_email=eq.${coachEmail}`},payload=>{
+            if(payload.new && !pcTeamMessages.some(m=>m.id===payload.new.id)){pcTeamMessages.push(payload.new);pcRenderTeamMessages();}
+          }).subscribe();
+      }
+    }
+  };
+  async function pcLoadTeamMessages() {
+    if (!supabaseClient || !currentProfile || pcDemoRole==="coach") return;
+    const coachEmail = activeWorkspace.clientProfile?.coach_email || currentProfile.email;
+    const {data,error}=await supabaseClient.from("coach_team_messages").select("*").eq("coach_email",coachEmail).order("created_at",{ascending:true}).limit(150);
+    if (!error) pcTeamMessages=data||[];
+  }
+  function pcRenderTeamMessages() {
+    const feed=document.getElementById("chat-feed"); if(!feed)return;
+    feed.innerHTML=pcTeamMessages.map(m=>`<div class="text-xs p-2.5 rounded bg-[#18181d]"><div class="flex justify-between gap-2"><strong class="text-[#d4ff00]">${pcEsc(m.sender_name)}</strong><span class="text-[10px] text-zinc-500">TEAM</span></div><p class="text-zinc-200 mt-1">${pcEsc(m.content)}</p></div>`).join("") || '<p class="text-center text-xs text-zinc-500 py-8">Chưa có thông báo trong nhóm.</p>';
+  }
+  window.sendChatMessage = async function(e) {
+    e.preventDefault();
+    const input=document.getElementById("chat-input"), content=input.value.trim(); if(!content)return;
+    const type=document.getElementById("pc-message-type")?.value||"general";
+    if (pcDemoRole==="coach" || !selectedClientId) {
+      const msg={sender_name:currentProfile?.full_name||"Demo",content,type,created_at:new Date().toISOString()};
+      if(pcChatMode==="team") pcTeamMessages.push(msg); else chatMessages.push(msg);
+      input.value=""; pcChatMode==="team"?pcRenderTeamMessages():renderChatFeed(); return;
+    }
+    if (!supabaseClient) return;
+    const table=pcChatMode==="team"?"coach_team_messages":"chat_messages";
+    const payload=pcChatMode==="team"
+      ? {coach_email:activeWorkspace.clientProfile?.coach_email||currentProfile.email,sender_id:currentProfile.id,sender_role:currentProfile.role,sender_name:currentProfile.full_name,content}
+      : {client_id:selectedClientId,coach_email:activeWorkspace.clientProfile?.coach_email||"",sender_id:currentProfile.id,sender_role:currentProfile.role,sender_name:currentProfile.full_name,content,message_type:type};
+    const {error}=await supabaseClient.from(table).insert(payload);
+    if(error){toast("Không gửi được tin nhắn: "+error.message);return;}
+    input.value="";
+    if(pcChatMode==="team"){await pcLoadTeamMessages();pcRenderTeamMessages();}else await loadMessagesForActiveClient();
+  };
+  window.loadMessagesForActiveClient = async function() {
+    if(!supabaseClient||!selectedClientId)return;
+    let {data,error}=await supabaseClient.from("chat_messages").select("*").eq("client_id",selectedClientId).order("created_at",{ascending:true}).limit(100);
+    if(error && /does not exist|schema cache/i.test(error.message)) {
+      const legacy=await supabaseClient.from("coaching_messages").select("*").eq("client_id",selectedClientId).order("created_at",{ascending:true}).limit(100);
+      data=legacy.data||[];
+    }
+    chatMessages=data||[]; renderChatFeed();
+  };
+  window.renderChatFeed = function() {
+    const pill=document.getElementById("chat-count-pill"); if(pill)pill.textContent=String(chatMessages.length);
+    const feed=document.getElementById("chat-feed"); if(!feed)return;
+    feed.innerHTML=chatMessages.map(m=>{
+      const type=m.message_type||m.type||"general";
+      const label=type==="form_check"?"FORM CHECK":type==="program_update"?"CẬP NHẬT GIÁO ÁN":"TRAO ĐỔI";
+      return `<div class="text-xs p-2.5 rounded bg-[#18181d]"><div class="flex items-center justify-between gap-2"><strong class="text-[#d4ff00]">${pcEsc(m.sender_name)}</strong><span class="text-[9px] px-1.5 py-0.5 rounded bg-zinc-800 text-zinc-400">${label}</span></div><p class="text-zinc-200 mt-1 whitespace-pre-wrap">${pcEsc(m.content)}</p></div>`;
+    }).join("") || '<p class="text-center text-xs text-zinc-500 py-8">Chưa có tin nhắn. Bắt đầu trao đổi tại đây.</p>';
+  };
+
+  window.subscribeRealtimeChat = function() {
+    if (!supabaseClient || !selectedClientId || pcDemoRole==="coach") return;
+    if (chatChannel) supabaseClient.removeChannel(chatChannel);
+    chatChannel=supabaseClient.channel("pc_chat_"+selectedClientId)
+      .on("postgres_changes",{event:"INSERT",schema:"public",table:"chat_messages",filter:`client_id=eq.${selectedClientId}`},payload=>{
+        if(payload.new&&!chatMessages.some(m=>m.id===payload.new.id)){chatMessages.push(payload.new);if(pcChatMode==="direct")renderChatFeed();}
+      })
+      .subscribe();
+  };
+
+  window.generateCoachDraft = function() {
+    const kind=document.getElementById("pc-draft-kind")?.value||pcDraftKind;
+    pcDraftKind=kind;
+    const imprint=document.getElementById("pc-style-imprint")?.value||"";
+    const client=activeWorkspace.clientProfile||{};
+    let draft;
+    if(kind==="workout") {
+      const group=selectedMuscle||"NGỰC (v1)";
+      draft={muscleGroup:group,coachStyle:imprint,client:client.full_name||"Client",exercises:[
+        {name:"Main compound lift",setsLog:[{setNo:1,weight:"",reps:"6-8",rpe:7,tempo:"3-1-1",done:false},{setNo:2,weight:"",reps:"6-8",rpe:8,tempo:"3-1-1",done:false},{setNo:3,weight:"",reps:"8-10",rpe:8,tempo:"2-1-1",done:false}]},
+        {name:"Secondary movement",setsLog:[{setNo:1,weight:"",reps:"8-12",rpe:8,tempo:"2-1-2",done:false},{setNo:2,weight:"",reps:"8-12",rpe:8,tempo:"2-1-2",done:false}]},
+        {name:"Isolation movement",setsLog:[{setNo:1,weight:"",reps:"12-15",rpe:8,tempo:"2-1-2",done:false},{setNo:2,weight:"",reps:"12-15",rpe:9,tempo:"2-1-2",done:false}]}
+      ]};
+      const style = imprint.toLowerCase();
+      const rpeMatch = style.match(/rpe\s*([6-9](?:\.5)?)/i);
+      const tempoMatch = style.match(/tempo\s*([0-9]-[0-9]-[0-9])/i);
+      const targetRpe = rpeMatch ? Number(rpeMatch[1]) : null;
+      const targetTempo = tempoMatch ? tempoMatch[1] : null;
+      draft.exercises.forEach(ex => {
+        if (/low.?volume|ít volume|volume thấp/i.test(style)) ex.setsLog = ex.setsLog.slice(0, 2);
+        if (/high.?volume|nhiều volume|volume cao/i.test(style)) {
+          const last = ex.setsLog[ex.setsLog.length - 1];
+          ex.setsLog.push({...last, setNo:ex.setsLog.length + 1});
+        }
+        ex.setsLog.forEach(row => {
+          if (targetRpe) row.rpe = targetRpe;
+          if (targetTempo) row.tempo = targetTempo;
+          if (/strength|sức mạnh|powerlifting/i.test(style)) row.reps = "3-6";
+          else if (/hypertrophy|tăng cơ/i.test(style)) row.reps = "8-12";
+        });
+      });
+    } else if(kind==="meals") {
+      draft=[
+        {slot:"Bữa 1",food:"Nguồn protein nạc + carb dễ tiêu + trái cây",p:35,c:55,f:12,doneDates:[]},
+        {slot:"Bữa 2",food:"Thịt/cá + cơm hoặc khoai + rau",p:40,c:65,f:15,doneDates:[]},
+        {slot:"Bữa 3",food:"Sữa chua/ whey + yến mạch + trái cây",p:30,c:45,f:10,doneDates:[]},
+        {slot:"Bữa 4",food:"Protein nạc + carb + chất béo tốt",p:40,c:55,f:18,doneDates:[]}
+      ];
+    } else {
+      draft=[
+        {name:"Creatine monohydrate",dose:"3–5 g/ngày",timing:"Thời điểm thuận tiện, duy trì đều",note:"Coach xác nhận mức phù hợp và tình trạng sức khỏe",doneDates:[]},
+        {name:"Whey protein",dose:"Theo lượng protein còn thiếu từ khẩu phần",timing:"Khi thuận tiện trong ngày",note:"Thực phẩm bổ sung, không thay thế bữa ăn",doneDates:[]},
+        {name:"Citrulline",dose:"Theo nhãn sản phẩm / đánh giá của Coach",timing:"Trước tập nếu phù hợp",note:"Cần rà soát dung nạp và chống chỉ định trước khi duyệt",doneDates:[]}
+      ];
+    }
+    document.getElementById("pc-draft-output").value=JSON.stringify(draft,null,2);
+  };
+  window.saveCoachStyleImprint = function() {
+    const email=currentProfile?.email||"demo";
+    const value=document.getElementById("pc-style-imprint")?.value||"";
+    localStorage.setItem("pc_style_"+email.toLowerCase(),value);
+    toast("Đã lưu style imprint trên trình duyệt này.");
+  };
+  window.applyCoachDraft = function() {
+    let data;
+    try{data=JSON.parse(document.getElementById("pc-draft-output").value);}catch(e){return toast("JSON chưa hợp lệ. Hãy kiểm tra bản nháp trước khi áp dụng.");}
+    const kind=document.getElementById("pc-draft-kind").value;
+    if(kind==="workout") {
+      if(!data?.muscleGroup||!Array.isArray(data.exercises))return toast("Bản nháp Workout thiếu muscleGroup hoặc exercises.");
+      if(!activeWorkspace.programs[data.muscleGroup])activeWorkspace.programs[data.muscleGroup]=[];
+      activeWorkspace.programs[data.muscleGroup]=data.exercises.map(ex=>({...ex,setsLog:(ex.setsLog||[]).map((r,i)=>({setNo:r.setNo||i+1,weight:r.weight??"",reps:r.reps??"",rpe:r.rpe??"",tempo:r.tempo??"",done:!!r.done}))}));
+      selectedMuscle=data.muscleGroup;
+    } else if(kind==="meals") {
+      if(!Array.isArray(data))return toast("Bản nháp Meals phải là một danh sách.");
+      activeWorkspace.meals=data;
+    } else {
+      if(!Array.isArray(data))return toast("Bản nháp Supplement phải là một danh sách.");
+      activeWorkspace.supps=data;
+    }
+    renderWorkspace();scheduleWorkspaceAutoSave();toast("Đã áp dụng bản nháp. Coach cần rà soát trước khi gửi học viên.");
+  };
+
+  // Keep client demo intentionally empty so the workspace is ready for real data entry.
+  window.openDemoWorkspace = function() {
+    pcDemoRole="client";
+    currentProfile={id:null,role:"client",full_name:"Học viên Demo",email:"client.demo@procoachmatch.ai",coach_email:""};
+    currentUser=null;selectedClientId=null;selectedMuscle=MUSCLE_GROUPS[0];
+    activeWorkspace=pcEmptyWorkspace(currentProfile);chatMessages=[];pcTeamMessages=[];
+    document.getElementById("marketplace-landing")?.classList.add("hidden");
+    document.getElementById("auth-screen")?.classList.add("hidden");
+    document.getElementById("app-shell")?.classList.remove("hidden");
+    document.getElementById("user-email-label").textContent="Client Demo • Local preview";
+    const badge=document.getElementById("role-badge");badge.textContent="CLIENT DEMO";badge.className="px-2.5 py-0.5 rounded text-[10px] font-bold uppercase bg-emerald-500/20 text-emerald-300";
+    document.getElementById("coach-sidebar")?.classList.add("hidden");
+    document.getElementById("main-workspace-col").className="lg:col-span-12 space-y-5";
+    renderWorkspace();renderChatFeed();switchSubTab("workout");pcEnsureExtensionUI();
+  };
+
+
+  // Experience-aware ranking: beginners are routed toward suitable PTs; experienced lifters toward IFBB/advanced coaches.
+  const pcBaseMatchScore = window.computeMatchScore;
+  if (typeof pcBaseMatchScore === "function") {
+    window.computeMatchScore = function(coach) {
+      const base = pcBaseMatchScore(coach);
+      const level = document.getElementById("intake-exp")?.value || "intermediate";
+      const monthsInput = Number(document.getElementById("intake-months")?.value);
+      const months = Number.isFinite(monthsInput) ? monthsInput : (level === "beginner" ? 1 : level === "competitor" ? 24 : 8);
+      const advanced = months >= 3 || ["advanced","competitor","pro"].includes(String(level).toLowerCase());
+      const ifbb = pcIsIfbb(coach) || /competitor|advanced/i.test(String(coach?.tier || ""));
+      const bonus = advanced ? (ifbb ? 12 : -4) : (ifbb ? -2 : 8);
+      const reason = advanced
+        ? (ifbb ? "Ưu tiên IFBB Pro cho nền tảng từ 3+ tháng" : "Ưu tiên Coach chuyên sâu")
+        : (ifbb ? "PT phù hợp hơn ở giai đoạn mới tập" : "Ưu tiên PT cho nền tảng 0–2 tháng");
+      return { score: Math.max(0, Math.min(99, base.score + bonus)), reasonText: base.reasonText + " • " + reason };
+    };
+  }
+
+  // Ensure controls exist after the initial workspace has rendered.
+  pcEnsureExtensionUI();
+  const _oldEnter = window.enterWorkspaceWithProfile;
+  window.enterWorkspaceWithProfile = async function(profile) {
+    pcDemoRole="client";
+    await _oldEnter(profile);
+    pcEnsureExtensionUI();
+    const style=document.getElementById("pc-style-imprint");
+    if(style)style.value=localStorage.getItem("pc_style_"+(profile.email||"").toLowerCase())||"";
+  };
+  window.addEventListener("load",pcEnsureExtensionUI);
+  window.addEventListener("beforeunload",()=>{ if(pcDemoRole==="coach") return; });
+})();
+</script>
+
 </body>
 </html>
