@@ -1,0 +1,1374 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ProCoachMatch AI — Smart Coach Matching & Private 1-1 Workspace</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg-base: #0a0a0c; --bg-surface: #121216; --border-subtle: #26262e; --accent-volt: #d4ff00; }
+    body { font-family: 'Inter', sans-serif; background-color: var(--bg-base); color: #f4f4f6; }
+    .font-display { font-family: 'Barlow Condensed', sans-serif; letter-spacing: 0.02em; }
+    .panel { background-color: var(--bg-surface); border: 1px solid var(--border-subtle); }
+    .input-box { background-color: var(--bg-base); border: 1px solid #2e2e38; }
+    .input-box:focus { outline: none; border-color: var(--accent-volt); }
+    .excel-header { background-color: #18181d; color: #a1a1aa; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
+    .excel-cell { border: 1px solid #23232b; padding: 7px 9px; font-size: 12.5px; }
+    .btn-volt { background-color: var(--accent-volt); color: #09090b; font-weight: 700; transition: all 0.16s ease; }
+    .btn-volt:hover { background-color: #e3ff4d; }
+    .gemini-popover { background-color: #1c1d22; border: 1px solid #30323a; box-shadow: 0 18px 40px rgba(0,0,0,0.75); }
+    .toast-banner {
+      position: fixed; bottom: 20px; left: 20px; z-index: 95; max-width: 420px;
+      background-color: #18181d; color: #f4f4f6; border: 1px solid #d4ff00;
+      border-radius: 10px; padding: 12px 16px; font-size: 12.5px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.6); opacity: 0; transform: translateY(8px);
+      pointer-events: none; transition: all 0.2s ease;
+    }
+    .toast-banner.show { opacity: 1; transform: translateY(0); }
+    .chat-scroll::-webkit-scrollbar { width: 5px; }
+    .chat-scroll::-webkit-scrollbar-thumb { background: #2e2e38; border-radius: 99px; }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-[#d4ff00] selection:text-black">
+  <div id="toast-banner" class="toast-banner"></div>
+
+  <!-- PUBLIC MARKETPLACE & SMART MATCHING VIEW (BEFORE LOGIN OR WHEN BROWSING COACHES) -->
+  <div id="marketplace-landing" class="min-h-screen flex flex-col">
+    <header class="bg-[#0e0e12] border-b border-zinc-800 sticky top-0 z-40">
+      <div class="max-w-7xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <span class="w-2 h-6 bg-[#d4ff00] inline-block"></span>
+          <span class="font-display text-2xl font-extrabold uppercase text-white">PROCOACHMATCH <span class="text-[#d4ff00]">AI</span></span>
+          <span class="px-2 py-0.5 rounded bg-zinc-800 text-zinc-300 text-[10px] font-bold uppercase">MARKETPLACE & 1-1</span>
+        </div>
+
+        <div class="flex items-center gap-2 text-xs">
+          <button type="button" onclick="scrollToSection('matching-section')" class="px-3 py-1.5 rounded-lg bg-[#18181d] hover:bg-zinc-800 border border-zinc-700 text-zinc-200 font-semibold cursor-pointer">
+            Tìm & Ghép đôi Coach
+          </button>
+          <button type="button" onclick="scrollToSection('business-model-section')" class="px-3 py-1.5 rounded-lg bg-[#18181d] hover:bg-zinc-800 border border-zinc-700 text-zinc-200 font-semibold cursor-pointer">
+            Gói & Lợi nhuận
+          </button>
+          <button type="button" onclick="openAuthModal()" class="px-3.5 py-1.5 rounded-lg btn-volt cursor-pointer">
+            Đăng nhập / Đăng ký
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-7xl w-full mx-auto px-4 py-8 space-y-10 flex-1">
+      <!-- HERO -->
+      <section class="panel rounded-2xl p-6 md:p-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+        <div class="space-y-3 max-w-2xl">
+          <span class="inline-block px-3 py-1 rounded-full bg-[#d4ff00]/15 text-[#d4ff00] border border-[#d4ff00]/30 text-[11px] font-bold uppercase">
+            Smart Coach Matching + Private Coaching Workspace
+          </span>
+          <h1 class="font-display text-4xl md:text-5xl font-extrabold uppercase text-white leading-none">
+            Ghép đôi đúng Coach, <span class="text-[#d4ff00]">quản lý tập & ăn 1-1</span> trên một nền tảng
+          </h1>
+          <p class="text-sm text-zinc-400 leading-relaxed">
+            Định tuyến người mới tập vào PT chứng chỉ nền tảng (NASM/ISSA) và kết nối người tập có nền tảng / thi đấu Classic Physique với HLV chuyên sâu (IFBB Pro). Sau khi chọn Coach, bạn vào thẳng không gian theo dõi lịch tập, Macro, supplements, chat Form Check và AI quét ảnh.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2.5 text-xs">
+          <button type="button" onclick="scrollToSection('matching-section')" class="px-5 py-3 rounded-xl btn-volt text-sm cursor-pointer">
+            Bắt đầu ghép đôi Coach
+          </button>
+          <button type="button" onclick="openAuthModal('signup', 'coach')" class="px-4 py-3 rounded-xl bg-[#18181d] hover:bg-zinc-800 border border-zinc-700 text-white font-bold cursor-pointer">
+            Đăng ký làm HLV (Coach)
+          </button>
+        </div>
+      </section>
+
+      <!-- SMART MATCHING & COACH DIRECTORY -->
+      <section id="matching-section" class="space-y-4">
+        <div class="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <h2 class="font-display text-3xl font-bold uppercase text-white">Bộ lọc ghép đôi Coach thông minh</h2>
+            <p class="text-xs text-zinc-400">Chọn hồ sơ hiện tại của bạn để hệ thống ưu tiên Coach phù hợp nhất.</p>
+          </div>
+          <span id="match-count-label" class="text-xs font-bold text-[#d4ff00]"></span>
+        </div>
+
+        <div class="panel rounded-xl p-4 grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <div>
+            <label class="block text-zinc-400 mb-1 font-semibold">Kinh nghiệm tập luyện</label>
+            <select id="filter-exp" onchange="renderCoachMarketplace()" class="w-full input-box rounded-lg px-3 py-2 text-white">
+              <option value="all">Tất cả trình độ</option>
+              <option value="beginner">Mới tập (0–3 tháng — cần sửa kỹ thuật nền tảng)</option>
+              <option value="intermediate">Đã có nền tảng (3+ tháng — tăng cơ/siết cơ)</option>
+              <option value="competitor">Nâng cao / Chuẩn bị thi đấu Classic Physique</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-zinc-400 mb-1 font-semibold">Mục tiêu chính</label>
+            <select id="filter-goal" onchange="renderCoachMarketplace()" class="w-full input-box rounded-lg px-3 py-2 text-white">
+              <option value="all">Tất cả mục tiêu</option>
+              <option value="hypertrophy">Tăng cơ & Cải thiện vóc dáng</option>
+              <option value="recomp">Giảm mỡ / Siết cơ (Cut)</option>
+              <option value="physique">Thi đấu Classic Physique / Pro Prep</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-zinc-400 mb-1 font-semibold">Ngân sách dự kiến / tháng</label>
+            <select id="filter-budget" onchange="renderCoachMarketplace()" class="w-full input-box rounded-lg px-3 py-2 text-white">
+              <option value="all">Mọi mức ngân sách</option>
+              <option value="low">Dưới 2.500.000đ / tháng</option>
+              <option value="mid">2.500.000đ – 4.000.000đ / tháng</option>
+              <option value="high">Trên 4.000.000đ / tháng (Chuyên sâu / Prep)</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="coach-marketplace-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+      </section>
+
+      <!-- BUSINESS MODEL & MONETIZATION OVERVIEW -->
+      <section id="business-model-section" class="space-y-4">
+        <div>
+          <h2 class="font-display text-3xl font-bold uppercase text-white">Mô hình Gói dịch vụ & Thu lợi nhuận</h2>
+          <p class="text-xs text-zinc-400">Kết hợp Phí kết nối tháng đầu + Thuê bao phần mềm SaaS cho Coach để tránh thất thoát khách hàng.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+          <div class="panel rounded-xl p-5 space-y-2.5">
+            <span class="px-2.5 py-0.5 rounded bg-zinc-800 text-zinc-200 font-bold uppercase text-[10px]">Tầng 1 • Acquisition Fee</span>
+            <h3 class="text-base font-bold text-white">Phí ghép đôi & kết nối tháng đầu</h3>
+            <p class="text-2xl font-display font-extrabold text-[#d4ff00]">15% – 20% <span class="text-sm font-sans text-zinc-400 font-normal">/ gói tháng đầu</span></p>
+            <p class="text-zinc-400 leading-relaxed">Thu một lần khi học viên hoàn tất ghép đôi và thanh toán gói tháng đầu qua nền tảng. Từ tháng thứ 2 giảm về 0% (nếu Coach dùng gói Pro) để giữ chân cả hai ở lại hệ thống.</p>
+          </div>
+
+          <div class="panel rounded-xl p-5 space-y-2.5 border-[#d4ff00]/50">
+            <span class="px-2.5 py-0.5 rounded bg-[#d4ff00]/15 text-[#d4ff00] font-bold uppercase text-[10px]">Tầng 2 • Coach SaaS</span>
+            <h3 class="text-base font-bold text-white">Phần mềm quản lý & AI cho Coach</h3>
+            <p class="text-2xl font-display font-extrabold text-[#d4ff00]">299k – 499k <span class="text-sm font-sans text-zinc-400 font-normal">/ Coach / tháng</span></p>
+            <p class="text-zinc-400 leading-relaxed">Không giới hạn học viên, AI tự động bóc tách ảnh giáo án & thực đơn ra bảng Excel, theo dõi tiến độ từng buổi tập và lưu trữ Form Check tập trung.</p>
+          </div>
+
+          <div class="panel rounded-xl p-5 space-y-2.5">
+            <span class="px-2.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 font-bold uppercase text-[10px]">Tầng 3 • Self-Guided AI</span>
+            <h3 class="text-base font-bold text-white">Gói tự tập kèm AI đổi món / Macro</h3>
+            <p class="text-2xl font-display font-extrabold text-[#d4ff00]">79k – 99k <span class="text-sm font-sans text-zinc-400 font-normal">/ học viên / tháng</span></p>
+            <p class="text-zinc-400 leading-relaxed">Dành cho người tự tập chưa thuê Coach 1-1: tick bài tập & bữa ăn mỗi ngày, dùng AI đổi thực phẩm giữ nguyên Macro — đóng vai trò phễu nâng cấp lên Coach 1-1.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- SCREEN 1: AUTH GATE -->
+  <div id="auth-screen" class="hidden min-h-screen flex items-center justify-center p-4">
+    <div class="max-w-md w-full panel rounded-2xl p-6 space-y-5 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <button type="button" onclick="closeAuthModal()" class="text-xs text-zinc-400 hover:text-white cursor-pointer">← Quay lại Sảnh Coach</button>
+        <span id="selected-coach-pill" class="hidden px-2 py-0.5 rounded bg-[#d4ff00]/15 text-[#d4ff00] text-[10px] font-bold"></span>
+      </div>
+
+      <div class="text-center space-y-1.5">
+        <div class="inline-flex items-center gap-2 justify-center">
+          <span class="w-2 h-6 bg-[#d4ff00] inline-block"></span>
+          <span class="font-display text-3xl font-extrabold uppercase text-white">PROCOACHMATCH <span class="text-[#d4ff00]">AI</span></span>
+        </div>
+        <p class="text-xs text-zinc-400">Đăng nhập hoặc đăng ký để vào không gian huấn luyện riêng tư 1-1</p>
+      </div>
+
+      <div class="grid grid-cols-2 gap-1.5 bg-[#0a0a0c] p-1 rounded-xl border border-zinc-800 text-xs font-bold">
+        <button type="button" onclick="switchAuthMode('login')" id="tab-auth-login" class="py-2 rounded-lg bg-[#d4ff00] text-black cursor-pointer">Đăng nhập Gmail</button>
+        <button type="button" onclick="switchAuthMode('signup')" id="tab-auth-signup" class="py-2 rounded-lg text-zinc-400 hover:text-white cursor-pointer">Đăng ký tài khoản mới</button>
+      </div>
+
+      <form onsubmit="handleAuthSubmit(event)" class="space-y-3 text-xs">
+        <div id="signup-extra-fields" class="hidden space-y-3">
+          <div>
+            <label class="block text-zinc-400 mb-1 font-semibold">Bạn tham gia với vai trò nào?</label>
+            <div class="grid grid-cols-2 gap-2">
+              <label class="p-2.5 rounded-lg bg-[#0a0a0c] border border-zinc-700 flex items-center gap-2 cursor-pointer">
+                <input type="radio" name="reg-role" value="client" checked onchange="toggleCoachEmailField()" class="accent-[#d4ff00]" />
+                <span class="font-bold text-white">Học viên (Client)</span>
+              </label>
+              <label class="p-2.5 rounded-lg bg-[#0a0a0c] border border-zinc-700 flex items-center gap-2 cursor-pointer">
+                <input type="radio" name="reg-role" value="coach" onchange="toggleCoachEmailField()" class="accent-[#d4ff00]" />
+                <span class="font-bold text-[#d4ff00]">HLV (Coach)</span>
+              </label>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-zinc-400 mb-1 font-semibold">Họ và tên hiển thị</label>
+            <input id="auth-name" type="text" placeholder="VD: Lê Nguyễn Thanh Tùng" class="w-full input-box rounded-lg px-3 py-2 text-white" />
+          </div>
+
+          <div id="reg-coach-email-wrap">
+            <label class="block text-zinc-400 mb-1 font-semibold">Gmail của Coach đã chọn (tự điền khi chọn từ Sảnh)</label>
+            <input id="auth-coach-email" type="email" placeholder="VD: coachliem@gmail.com" class="w-full input-box rounded-lg px-3 py-2 text-white" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-zinc-400 mb-1 font-semibold">Địa chỉ Gmail của bạn</label>
+          <input id="auth-email" type="email" required placeholder="tenban@gmail.com" class="w-full input-box rounded-lg px-3 py-2 text-white" />
+        </div>
+
+        <div>
+          <label class="block text-zinc-400 mb-1 font-semibold">Mật khẩu (tối thiểu 6 ký tự)</label>
+          <input id="auth-password" type="password" required minlength="6" placeholder="••••••••" class="w-full input-box rounded-lg px-3 py-2 text-white" />
+          <div id="forgot-password-wrap" class="text-right pt-1.5">
+            <button type="button" onclick="handleForgotPassword()" class="text-[11px] text-[#d4ff00] hover:underline cursor-pointer">
+              Quên mật khẩu?
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" id="btn-auth-submit" class="w-full py-2.5 rounded-xl btn-volt text-sm cursor-pointer">
+          Đăng nhập vào không gian riêng
+        </button>
+      </form>
+
+      <div class="relative flex py-1 items-center">
+        <div class="flex-grow border-t border-zinc-800"></div>
+        <span class="flex-shrink mx-3 text-[11px] text-zinc-500">HOẶC XÁC THỰC NHANH</span>
+        <div class="flex-grow border-t border-zinc-800"></div>
+      </div>
+
+      <button type="button" id="btn-google-oauth" onclick="signInWithGoogleOAuth()" class="w-full py-2.5 rounded-xl bg-[#18181d] hover:bg-zinc-800 border border-zinc-700 text-xs font-bold text-white flex items-center justify-center gap-2.5 cursor-pointer transition">
+        <svg class="w-4 h-4" viewBox="0 0 24 24">
+          <path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.6l3.1-3.1C17.3 1.7 14.8 1 12 1 7.4 1 3.5 3.6 1.6 7.4l3.7 2.8C6.2 7.2 8.9 5 12 5z"/>
+          <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.6l3.7 2.9c2.2-2 3.7-5 3.7-8.7z"/>
+          <path fill="#FBBC05" d="M5.3 14.8c-.2-.8-.4-1.6-.4-2.5s.2-1.7.4-2.5L1.6 7C.6 9 0 11.2 0 13.5s.6 4.5 1.6 6.5l3.7-2.8z"/>
+          <path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3.1 0-5.8-2.1-6.7-5l-3.7 2.8C3.5 21.1 7.4 24 12 24z"/>
+        </svg>
+        <span id="google-oauth-label">Tiếp tục bằng Google (Gmail OAuth)</span>
+      </button>
+
+      <p id="auth-message" class="text-xs text-center text-[#d4ff00] font-medium leading-relaxed"></p>
+    </div>
+  </div>
+
+  <!-- SCREEN 1.2: RESET PASSWORD SCREEN -->
+  <div id="reset-password-screen" class="hidden min-h-screen flex items-center justify-center p-4">
+    <div class="max-w-md w-full panel rounded-2xl p-6 space-y-4 shadow-2xl">
+      <div class="space-y-1">
+        <span class="px-2.5 py-0.5 rounded bg-[#d4ff00]/15 text-[#d4ff00] text-[10px] font-bold uppercase">KHÔI PHỤC TÀI KHOẢN</span>
+        <h2 class="text-xl font-bold text-white pt-1">Đặt lại mật khẩu mới</h2>
+        <p class="text-xs text-zinc-400">Nhập mật khẩu mới cho tài khoản của bạn (tối thiểu 6 ký tự).</p>
+      </div>
+      <form onsubmit="submitNewPassword(event)" class="space-y-3 text-xs">
+        <div>
+          <label class="block text-zinc-400 mb-1 font-semibold">Mật khẩu mới</label>
+          <input id="new-reset-password" type="password" required minlength="6" placeholder="••••••••" class="w-full input-box rounded-lg px-3 py-2.5 text-white" />
+        </div>
+        <div>
+          <label class="block text-zinc-400 mb-1 font-semibold">Xác nhận lại mật khẩu mới</label>
+          <input id="confirm-reset-password" type="password" required minlength="6" placeholder="••••••••" class="w-full input-box rounded-lg px-3 py-2.5 text-white" />
+        </div>
+        <button type="submit" id="btn-save-reset-pw" class="w-full py-2.5 rounded-xl btn-volt text-sm cursor-pointer">
+          Lưu mật khẩu mới & Đăng nhập
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- SCREEN 1.5: ONBOARDING ROLE CHO TÀI KHOẢN GOOGLE LẦN ĐẦU -->
+  <div id="oauth-onboarding-screen" class="hidden min-h-screen flex items-center justify-center p-4">
+    <div class="max-w-md w-full panel rounded-2xl p-6 space-y-5 shadow-2xl">
+      <div class="space-y-1">
+        <span class="px-2.5 py-0.5 rounded bg-[#d4ff00]/15 text-[#d4ff00] text-[10px] font-bold uppercase">HOÀN TẤT HỒ SƠ GOOGLE</span>
+        <h2 class="text-xl font-bold text-white pt-1">Chọn vai trò của bạn trên hệ thống</h2>
+        <p id="oauth-welcome-email" class="text-xs text-zinc-400"></p>
+      </div>
+
+      <form onsubmit="completeOAuthOnboarding(event)" class="space-y-4 text-xs">
+        <div>
+          <label class="block text-zinc-400 mb-1.5 font-semibold">Bạn đăng nhập với tư cách nào?</label>
+          <div class="grid grid-cols-2 gap-2.5">
+            <label class="p-3 rounded-xl bg-[#0a0a0c] border border-zinc-700 flex items-center gap-2 cursor-pointer">
+              <input type="radio" name="oauth-role" value="client" checked onchange="toggleOAuthCoachField()" class="accent-[#d4ff00]" />
+              <span class="font-bold text-white">Học viên (Client)</span>
+            </label>
+            <label class="p-3 rounded-xl bg-[#0a0a0c] border border-zinc-700 flex items-center gap-2 cursor-pointer">
+              <input type="radio" name="oauth-role" value="coach" onchange="toggleOAuthCoachField()" class="accent-[#d4ff00]" />
+              <span class="font-bold text-[#d4ff00]">HLV (Coach)</span>
+            </label>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-zinc-400 mb-1 font-semibold">Họ và tên hiển thị</label>
+          <input id="oauth-fullname" type="text" required class="w-full input-box rounded-lg px-3 py-2 text-white" />
+        </div>
+
+        <div id="oauth-coach-email-wrap">
+          <label class="block text-zinc-400 mb-1 font-semibold">Gmail của Coach hướng dẫn bạn</label>
+          <input id="oauth-coach-email" type="email" placeholder="VD: coachliem@gmail.com" class="w-full input-box rounded-lg px-3 py-2 text-white" />
+        </div>
+
+        <button type="submit" class="w-full py-2.5 rounded-xl btn-volt text-sm cursor-pointer">
+          Vào không gian làm việc
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- SCREEN 2: AUTHENTICATED APP -->
+  <div id="app-shell" class="hidden min-h-screen flex flex-col">
+    <header class="bg-[#0e0e12] border-b border-zinc-800 sticky top-0 z-40">
+      <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <span class="w-2 h-6 bg-[#d4ff00] inline-block"></span>
+          <span class="font-display text-2xl font-extrabold uppercase text-white">PROCOACHMATCH <span class="text-[#d4ff00]">AI</span></span>
+          <span id="role-badge" class="px-2.5 py-0.5 rounded text-[10px] font-bold uppercase"></span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5 text-xs">
+          <span id="user-email-label" class="text-zinc-400 font-medium"></span>
+          <button onclick="saveCurrentWorkspaceToCloud()" class="px-3 py-1.5 rounded-lg btn-volt cursor-pointer">
+            Lưu đồng bộ Cloud
+          </button>
+          <button onclick="handleSignOut()" class="px-3 py-1.5 rounded-lg bg-[#18181d] hover:bg-rose-950/50 border border-zinc-700 text-rose-300 font-semibold cursor-pointer">
+            Đăng xuất
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-7xl w-full mx-auto px-4 py-6 flex-1 space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div id="coach-sidebar" class="hidden lg:col-span-4 panel rounded-xl p-4 space-y-4">
+          <div class="border-b border-zinc-800 pb-3">
+            <h2 class="text-xs font-bold uppercase text-[#d4ff00]">Học viên thuộc quyền quản lý (<span id="coach-client-count">0</span>)</h2>
+            <p class="text-[11px] text-zinc-400 mt-0.5">Mỗi học viên chỉ thấy dữ liệu & tin nhắn của chính họ.</p>
+          </div>
+
+          <div class="p-3 rounded-lg bg-[#0a0a0c] border border-zinc-800 text-[11px] text-zinc-300 space-y-1">
+            <p class="font-bold text-white">Gmail Coach của bạn:</p>
+            <p><span id="coach-own-email-copy" class="text-[#d4ff00] font-mono"></span></p>
+          </div>
+
+          <div id="coach-roster-list" class="space-y-2"></div>
+
+          <div class="pt-3 border-t border-zinc-800 flex gap-2 text-xs">
+            <label class="flex-1 text-center py-2 rounded-lg bg-[#18181d] hover:bg-zinc-800 border border-zinc-700 font-semibold text-zinc-200 cursor-pointer">
+              Nạp từ file (.json)
+              <input type="file" accept=".json" onchange="importJsonToActiveClient(event)" class="hidden" />
+            </label>
+            <button onclick="exportActiveClientJson()" class="px-3 py-2 rounded-lg bg-[#18181d] border border-zinc-700 text-zinc-300 cursor-pointer">
+              Xuất (.json)
+            </button>
+          </div>
+        </div>
+
+        <div id="main-workspace-col" class="lg:col-span-12 space-y-5">
+          <div id="coach-no-client-empty" class="hidden panel rounded-xl p-10 text-center space-y-2">
+            <p class="font-display text-2xl font-bold uppercase text-white">Chưa có học viên nào liên kết với Gmail của bạn</p>
+            <p class="text-xs text-zinc-400 max-w-md mx-auto">
+              Khi học viên chọn Coach trên Marketplace hoặc điền Gmail của bạn, hồ sơ & hộp chat của họ sẽ tự động xuất hiện tại đây.
+            </p>
+          </div>
+
+          <div id="active-workspace-body" class="space-y-5">
+            <div class="panel rounded-xl p-4 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <div class="flex items-center gap-2">
+                    <h2 id="ws-title-name" class="text-lg font-bold text-white"></h2>
+                    <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-[10px] font-bold">
+                      RIÊNG TƯ 1-1
+                    </span>
+                  </div>
+                  <p id="ws-meta-line" class="text-xs text-zinc-400 mt-1"></p>
+                  <div id="client-coach-switcher" class="hidden mt-2.5 flex flex-wrap items-center gap-2 text-xs">
+                    <span class="text-zinc-400 font-semibold">Gmail Coach đang liên kết:</span>
+                    <input id="client-edit-coach-email" type="email" placeholder="Nhập Gmail Coach..." class="input-box rounded-lg px-2.5 py-1 text-white w-60" />
+                    <button type="button" onclick="updateClientCoachEmail()" class="px-3 py-1 rounded-lg btn-volt cursor-pointer">Lưu / Đổi Coach</button>
+                  </div>
+                </div>
+
+                <div class="flex flex-wrap gap-1.5 bg-[#0a0a0c] p-1 rounded-lg border border-zinc-800 text-xs font-bold">
+                  <button onclick="switchSubTab('workout')" id="sub-workout" class="px-3 py-1.5 rounded bg-[#d4ff00] text-black cursor-pointer">1. Lịch tập</button>
+                  <button onclick="switchSubTab('meals')" id="sub-meals" class="px-3 py-1.5 rounded text-zinc-400 hover:text-white cursor-pointer">2. Thực đơn</button>
+                  <button onclick="switchSubTab('supps')" id="sub-supps" class="px-3 py-1.5 rounded text-zinc-400 hover:text-white cursor-pointer">3. Supplements & Chất</button>
+                  <button onclick="switchSubTab('chat')" id="sub-chat" class="px-3 py-1.5 rounded text-zinc-400 hover:text-white cursor-pointer flex items-center gap-1.5">
+                    <span>4. Nhắn tin đề xuất</span>
+                    <span id="chat-count-pill" class="px-1.5 py-0.2 rounded-full bg-[#d4ff00]/20 text-[#d4ff00] text-[10px]">0</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="p-3 rounded-lg bg-[#0a0a0c] border border-zinc-800 flex flex-wrap items-center justify-between gap-3 text-xs">
+                <div class="flex items-center gap-2.5">
+                  <span class="px-2 py-0.5 rounded bg-[#d4ff00]/15 text-[#d4ff00] font-bold">TIẾN ĐỘ HÔM NAY (<span id="today-date-label"></span>)</span>
+                  <span id="daily-progress-text" class="text-zinc-300 font-semibold">Đã hoàn thành: 0 bài tập • 0 bữa ăn</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <label class="flex items-center gap-1.5 text-zinc-300 cursor-pointer">
+                    <input type="checkbox" id="filter-done-today" onchange="renderWorkspace()" class="accent-[#d4ff00]" />
+                    <span>Chỉ hiện bài đã tick hôm nay</span>
+                  </label>
+                  <button onclick="resetTodayProgress()" class="px-2.5 py-1 rounded bg-zinc-800 hover:bg-zinc-700 text-zinc-300 cursor-pointer">
+                    Reset ngày mới
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div id="gemini-dropzone" ondragover="event.preventDefault();this.classList.add('border-[#d4ff00]')" ondragleave="this.classList.remove('border-[#d4ff00]')" ondrop="handleComposerDrop(event)" class="relative rounded-2xl bg-[#16171b] border border-zinc-700/80 p-3.5 transition shadow-lg space-y-2.5">
+              <div id="composer-attachments" class="hidden flex flex-wrap gap-2.5 pb-2.5 border-b border-zinc-800"></div>
+
+              <textarea id="composer-prompt" rows="2" onpaste="handleComposerPaste(event)" placeholder="Dán ảnh (Ctrl+V), kéo thả ảnh hoặc gõ yêu cầu để AI hỗ trợ điền dữ liệu..." class="w-full bg-transparent text-sm text-white placeholder-zinc-400 resize-none focus:outline-none"></textarea>
+
+              <div id="role-quick-chips" class="flex flex-wrap items-center gap-1.5 text-[11px]"></div>
+
+              <div class="flex items-center justify-between pt-1.5 border-t border-zinc-800/80">
+                <div class="flex items-center gap-2 relative">
+                  <button type="button" onclick="toggleGeminiMenu(event)" id="btn-gemini-plus" class="w-9 h-9 rounded-full bg-[#24262d] hover:bg-zinc-700 text-zinc-200 flex items-center justify-center transition cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+                  </button>
+                  <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#d4ff00]/12 border border-[#d4ff00]/30 text-[11px] font-semibold text-[#d4ff00]">
+                    <span id="ai-mode-badge">Trợ lý AI Cá nhân hóa</span>
+                  </span>
+
+                  <div id="gemini-plus-menu" class="hidden gemini-popover absolute bottom-12 left-0 w-64 rounded-2xl py-2 z-50 text-[13px] text-zinc-200">
+                    <label class="flex items-center gap-3 px-4 py-2.5 hover:bg-white/5 cursor-pointer transition">
+                      <span>Tải tệp / nhiều ảnh lên</span>
+                      <input type="file" accept="image/*" multiple onchange="handleMultiFileSelect(event)" class="hidden" />
+                    </label>
+                    <button type="button" onclick="focusPasteTip()" class="w-full flex items-center justify-between px-4 py-2.5 hover:bg-white/5 text-left cursor-pointer transition">
+                      <span>Dán ảnh chụp màn hình (Ctrl+V)</span>
+                      <span class="text-zinc-500">›</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-2.5">
+                  <span id="ai-scan-status" class="text-xs text-[#d4ff00] font-semibold"></span>
+                  <button type="button" onclick="runGeminiComposerSubmit()" id="btn-composer-send" class="w-9 h-9 rounded-full btn-volt flex items-center justify-center cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div id="pane-workout" class="panel rounded-xl p-4 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div id="muscle-pills" class="flex gap-1.5 overflow-x-auto pb-1"></div>
+                <div id="coach-workout-actions" class="flex gap-2">
+                  <button onclick="addWorkoutRow()" class="px-3 py-1.5 rounded-lg bg-[#18181d] border border-zinc-700 text-xs font-semibold text-white cursor-pointer">
+                    + Thêm bài tập
+                  </button>
+                </div>
+              </div>
+
+              <div class="overflow-x-auto rounded-lg border border-zinc-800">
+                <table class="w-full border-collapse text-left">
+                  <thead>
+                    <tr class="excel-header">
+                      <th class="excel-cell w-12 text-center text-[#d4ff00]">Xong</th>
+                      <th class="excel-cell w-10 text-center">No.</th>
+                      <th class="excel-cell">Bài tập</th>
+                      <th class="excel-cell w-24 text-center">Ca tập</th>
+                      <th class="excel-cell w-14 text-center">Set</th>
+                      <th class="excel-cell">Rep</th>
+                      <th class="excel-cell w-20 text-center">RPE</th>
+                      <th class="excel-cell w-20 text-center">Tempo</th>
+                      <th class="excel-cell">Ghi chú kỹ thuật</th>
+                      <th class="excel-cell w-10 text-center coach-only-col">Xóa</th>
+                    </tr>
+                  </thead>
+                  <tbody id="workout-tbody" class="divide-y divide-zinc-800"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div id="pane-meals" class="hidden panel rounded-xl p-4 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h3 class="text-sm font-bold text-white">Thực đơn cá nhân hóa</h3>
+                  <p id="macro-summary-line" class="text-xs text-zinc-400 mt-0.5"></p>
+                </div>
+                <button id="btn-add-meal" onclick="addMealRow()" class="px-3 py-1.5 rounded-lg btn-volt text-xs cursor-pointer">+ Thêm bữa ăn</button>
+              </div>
+
+              <div class="overflow-x-auto rounded-lg border border-zinc-800">
+                <table class="w-full border-collapse text-left">
+                  <thead>
+                    <tr class="excel-header">
+                      <th class="excel-cell w-12 text-center text-[#d4ff00]">Đã ăn</th>
+                      <th class="excel-cell">Bữa / Giờ ăn</th>
+                      <th class="excel-cell">Thực phẩm & Định lượng (gram)</th>
+                      <th class="excel-cell w-20 text-center">Protein (g)</th>
+                      <th class="excel-cell w-20 text-center">Carb (g)</th>
+                      <th class="excel-cell w-20 text-center">Fat (g)</th>
+                      <th class="excel-cell w-24 text-center">Kcal</th>
+                      <th class="excel-cell w-10 text-center coach-only-col">Xóa</th>
+                    </tr>
+                  </thead>
+                  <tbody id="meals-tbody" class="divide-y divide-zinc-800"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div id="pane-supps" class="hidden panel rounded-xl p-4 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h3 class="text-sm font-bold text-white">Protocol Supplements & Hỗ trợ Thi đấu (Bảo mật riêng từng cá nhân)</h3>
+                  <p class="text-xs text-zinc-400 mt-0.5">Chỉ chủ tài khoản này và Coach trực tiếp mới có quyền xem mục này.</p>
+                </div>
+                <button id="btn-add-supp" onclick="addSuppRow()" class="px-3 py-1.5 rounded-lg btn-volt text-xs cursor-pointer">+ Thêm mục</button>
+              </div>
+
+              <div class="overflow-x-auto rounded-lg border border-zinc-800">
+                <table class="w-full border-collapse text-left">
+                  <thead>
+                    <tr class="excel-header">
+                      <th class="excel-cell">Tên hoạt chất / Supp</th>
+                      <th class="excel-cell">Áp dụng ngày</th>
+                      <th class="excel-cell">Thời điểm dùng</th>
+                      <th class="excel-cell">Liều lượng</th>
+                      <th class="excel-cell">Ghi chú chuyên môn</th>
+                      <th class="excel-cell w-10 text-center coach-only-col">Xóa</th>
+                    </tr>
+                  </thead>
+                  <tbody id="supps-tbody" class="divide-y divide-zinc-800"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div id="pane-chat" class="hidden panel rounded-2xl overflow-hidden flex flex-col border border-zinc-800">
+              <div class="px-4 py-3 bg-[#16171d] border-b border-zinc-800 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <div class="w-9 h-9 rounded-full bg-[#d4ff00] text-black font-extrabold flex items-center justify-center text-sm">CM</div>
+                  <div>
+                    <p id="chat-partner-title" class="text-sm font-bold text-white">Kênh trao đổi trực tiếp 1-1</p>
+                    <p class="text-[11px] text-emerald-400 flex items-center gap-1.5">
+                      <span class="w-2 h-2 rounded-full bg-emerald-400 inline-block"></span>
+                      <span>Tin nhắn bảo mật realtime • Đề xuất bài tập, lịch ăn, Form Check</span>
+                    </p>
+                  </div>
+                </div>
+                <button type="button" onclick="loadMessagesForActiveClient()" class="px-2.5 py-1 rounded bg-zinc-800 hover:bg-zinc-700 text-[11px] text-zinc-300 cursor-pointer">Làm mới</button>
+              </div>
+
+              <div id="chat-feed" class="chat-scroll p-4 h-[380px] overflow-y-auto space-y-3 bg-[#0a0a0c]"></div>
+
+              <div id="chat-img-preview-bar" class="hidden px-4 py-2 bg-[#14151a] border-t border-zinc-800 flex items-center gap-3">
+                <img id="chat-img-preview-thumb" src="" class="w-12 h-12 rounded-lg object-cover border border-zinc-700" />
+                <span class="text-xs text-zinc-300 flex-1">Ảnh đính kèm sẵn sàng gửi</span>
+                <button type="button" onclick="clearChatImage()" class="text-xs text-rose-400 hover:underline cursor-pointer">Xóa ảnh</button>
+              </div>
+
+              <form onsubmit="sendChatMessage(event)" class="p-3 bg-[#14151a] border-t border-zinc-800 flex items-center gap-2">
+                <label class="w-9 h-9 rounded-full bg-[#22242c] hover:bg-zinc-700 text-zinc-200 flex items-center justify-center cursor-pointer transition">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                  <input type="file" accept="image/*" onchange="handleChatImageSelect(event)" class="hidden" />
+                </label>
+
+                <input id="chat-input" type="text" onpaste="handleChatPaste(event)" placeholder="Nhắn tin hoặc đề xuất bất cứ điều gì cho Coach (hỗ trợ Ctrl+V dán ảnh)..." class="flex-1 rounded-full bg-[#0a0a0c] border border-zinc-700 px-4 py-2 text-xs text-white focus:outline-none focus:border-[#d4ff00]" />
+
+                <button type="submit" id="btn-chat-send" class="px-4 py-2 rounded-full btn-volt text-xs cursor-pointer">Gửi</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const SUPABASE_URL = "https://sieowidqinpoqjujabcc.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_UYdrLacVC8JQ4zqkdq_wAA_KN1KlPPQ";
+    const MUSCLE_GROUPS = ["CHEST (v1)", "CHEST (v2)", "BACK", "SHOULDER", "ARM", "ABS", "QUAD", "HAMSTRING", "CARDIO"];
+
+    const COACH_DIRECTORY = [
+      {
+        id: "coach_liem",
+        name: "Coach Liêm (@liemluu2512)",
+        email: "coachliem.pro@gmail.com",
+        badge: "IFBB Pro / Classic Physique",
+        tier: "competitor",
+        goals: ["physique", "hypertrophy"],
+        priceVnd: 4500000,
+        priceLabel: "4.500.000đ / tháng",
+        budgetBand: "high",
+        desc: "Chuyên sâu Classic Physique, chia ca tập linh hoạt, tối ưu Macro/Kcal và theo sát Form Check cho học viên có nền tảng hoặc hướng tới thi đấu."
+      },
+      {
+        id: "coach_minh",
+        name: "HLV Trần Minh — NASM CPT",
+        email: "tranminh.nasm@gmail.com",
+        badge: "NASM Certified PT",
+        tier: "beginner",
+        goals: ["recomp", "hypertrophy"],
+        priceVnd: 2200000,
+        priceLabel: "2.200.000đ / tháng",
+        budgetBand: "low",
+        desc: "Phù hợp người mới bắt đầu (0–3 tháng), tập trung xây nền kỹ thuật an toàn, kiểm soát tempo và thói quen ăn uống bền vững."
+      },
+      {
+        id: "coach_huy",
+        name: "HLV Hoàng Huy — ISSA Strength",
+        email: "hoanghuy.issa@gmail.com",
+        badge: "ISSA Strength & Nutrition",
+        tier: "intermediate",
+        goals: ["hypertrophy", "recomp"],
+        priceVnd: 3200000,
+        priceLabel: "3.200.000đ / tháng",
+        budgetBand: "mid",
+        desc: "Chuyên tối ưu progressive overload cho người đã tập 3+ tháng, điều chỉnh thực đơn linh hoạt theo lịch học/làm việc bận rộn."
+      }
+    ];
+
+    let supabaseClient = null;
+    let currentUser = null;
+    let currentProfile = null;
+    let managedClients = [];
+    let selectedClientId = null;
+    let activeWorkspace = { programs: {}, meals: [], supps: [] };
+    let chatMessages = [];
+    let chatImageBase64 = null;
+    let chatChannel = null;
+    let selectedMuscle = "CHEST (v1)";
+    let activeSubTab = "workout";
+    let authMode = "login";
+    let composerImages = [];
+    let isPasswordRecoveryFlow = false;
+    let preselectedCoachEmail = "";
+
+    function esc(s) {
+      return String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+    }
+    function todayKey() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+    function formatTime(iso) {
+      if (!iso) return "";
+      const d = new Date(iso);
+      return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")} ${d.getDate()}/${d.getMonth() + 1}`;
+    }
+    function toast(msg) {
+      const el = document.getElementById("toast-banner");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(window.__t);
+      window.__t = setTimeout(() => el.classList.remove("show"), 4200);
+    }
+    function scrollToSection(id) {
+      document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+    }
+
+    function renderCoachMarketplace() {
+      const exp = document.getElementById("filter-exp").value;
+      const goal = document.getElementById("filter-goal").value;
+      const budget = document.getElementById("filter-budget").value;
+
+      const list = COACH_DIRECTORY.filter(c => {
+        if (exp !== "all" && c.tier !== exp) return false;
+        if (goal !== "all" && !c.goals.includes(goal)) return false;
+        if (budget !== "all" && c.budgetBand !== budget) return false;
+        return true;
+      });
+
+      const items = list.length ? list : COACH_DIRECTORY;
+      document.getElementById("match-count-label").textContent = `Hiển thị ${items.length} Coach phù hợp`;
+
+      document.getElementById("coach-marketplace-grid").innerHTML = items.map(c => {
+        const feeFirstMonth = Math.round(c.priceVnd * 0.15).toLocaleString("vi-VN") + "đ";
+        return `
+          <div class="panel rounded-xl p-5 flex flex-col justify-between gap-4 border border-zinc-800 hover:border-[#d4ff00]/60 transition">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2 py-0.5 rounded bg-[#d4ff00]/15 text-[#d4ff00] text-[10px] font-bold uppercase">${esc(c.badge)}</span>
+                <span class="text-xs font-bold text-white">${esc(c.priceLabel)}</span>
+              </div>
+              <h3 class="text-base font-bold text-white">${esc(c.name)}</h3>
+              <p class="text-[11px] text-zinc-400 font-mono">${esc(c.email)}</p>
+              <p class="text-xs text-zinc-300 leading-relaxed">${esc(c.desc)}</p>
+              <p class="text-[11px] text-zinc-500">Phí kết nối tháng đầu (15%): <span class="text-zinc-300 font-semibold">${feeFirstMonth}</span></p>
+            </div>
+
+            <button type="button" onclick="selectCoachForMatching('${esc(c.email)}', '${esc(c.name)}')" class="w-full py-2.5 rounded-xl btn-volt text-xs cursor-pointer">
+              Chọn Coach & Vào Workspace
+            </button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function selectCoachForMatching(coachEmail, coachName) {
+      preselectedCoachEmail = coachEmail;
+      openAuthModal("signup", "client");
+      const pill = document.getElementById("selected-coach-pill");
+      pill.textContent = "Đã chọn: " + coachName;
+      pill.classList.remove("hidden");
+      document.getElementById("auth-coach-email").value = coachEmail;
+      document.getElementById("oauth-coach-email").value = coachEmail;
+      toast("Đã gán Coach " + coachName + ". Hãy đăng nhập hoặc đăng ký để vào phòng tập 1-1.");
+    }
+
+    function openAuthModal(mode = "login", role = "client") {
+      document.getElementById("marketplace-landing").classList.add("hidden");
+      document.getElementById("auth-screen").classList.remove("hidden");
+      switchAuthMode(mode);
+      if (mode === "signup") {
+        const radio = document.querySelector(`input[name="reg-role"][value="${role}"]`);
+        if (radio) {
+          radio.checked = true;
+          toggleCoachEmailField();
+        }
+      }
+    }
+
+    function closeAuthModal() {
+      document.getElementById("auth-screen").classList.add("hidden");
+      document.getElementById("marketplace-landing").classList.remove("hidden");
+    }
+
+    function initSupabase() {
+      if (window.supabase && SUPABASE_URL && SUPABASE_KEY) {
+        supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+        return true;
+      }
+      return false;
+    }
+
+    function switchAuthMode(mode) {
+      authMode = mode;
+      document.getElementById("signup-extra-fields").classList.toggle("hidden", mode === "login");
+      document.getElementById("forgot-password-wrap").classList.toggle("hidden", mode !== "login");
+      document.getElementById("tab-auth-login").className = mode === "login" ? "py-2 rounded-lg bg-[#d4ff00] text-black cursor-pointer" : "py-2 rounded-lg text-zinc-400 hover:text-white cursor-pointer";
+      document.getElementById("tab-auth-signup").className = mode === "signup" ? "py-2 rounded-lg bg-[#d4ff00] text-black cursor-pointer" : "py-2 rounded-lg text-zinc-400 hover:text-white cursor-pointer";
+      document.getElementById("btn-auth-submit").textContent = mode === "login" ? "Đăng nhập vào không gian riêng" : "Đăng ký & Vào không gian riêng";
+      document.getElementById("auth-message").textContent = "";
+    }
+
+    function toggleCoachEmailField() {
+      const role = document.querySelector('input[name="reg-role"]:checked')?.value;
+      document.getElementById("reg-coach-email-wrap").classList.toggle("hidden", role === "coach");
+    }
+
+    function toggleOAuthCoachField() {
+      const role = document.querySelector('input[name="oauth-role"]:checked')?.value;
+      document.getElementById("oauth-coach-email-wrap").classList.toggle("hidden", role === "coach");
+    }
+
+    async function handleForgotPassword() {
+      if (!supabaseClient && !initSupabase()) return toast("Chưa kết nối máy chủ.");
+      const email = document.getElementById("auth-email").value.trim().toLowerCase();
+      const msgEl = document.getElementById("auth-message");
+      if (!email) {
+        msgEl.textContent = "Hãy nhập địa chỉ Gmail của bạn vào ô phía trên rồi bấm Quên mật khẩu.";
+        document.getElementById("auth-email").focus();
+        return;
+      }
+      msgEl.textContent = "Đang gửi link đặt lại mật khẩu tới Gmail...";
+      const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
+        redirectTo: window.location.origin
+      });
+      msgEl.textContent = error
+        ? "Lỗi: " + error.message
+        : "Đã gửi link đặt lại mật khẩu tới " + email + "! Hãy kiểm tra hộp thư (cả mục Spam).";
+    }
+
+    async function submitNewPassword(e) {
+      e.preventDefault();
+      if (!supabaseClient) return;
+      const pw1 = document.getElementById("new-reset-password").value;
+      const pw2 = document.getElementById("confirm-reset-password").value;
+      if (pw1 !== pw2) return toast("Mật khẩu xác nhận không khớp.");
+      const { error } = await supabaseClient.auth.updateUser({ password: pw1 });
+      if (error) return toast("Lỗi đổi mật khẩu: " + error.message);
+      isPasswordRecoveryFlow = false;
+      toast("Đổi mật khẩu thành công!");
+      document.getElementById("reset-password-screen").classList.add("hidden");
+      const { data: { session } } = await supabaseClient.auth.getSession();
+      if (session?.user) await bootstrapSession(session.user);
+    }
+
+    async function handleAuthSubmit(e) {
+      e.preventDefault();
+      if (!supabaseClient && !initSupabase()) return toast("Không thể khởi tạo kết nối máy chủ.");
+      const email = document.getElementById("auth-email").value.trim().toLowerCase();
+      const password = document.getElementById("auth-password").value;
+      const msgEl = document.getElementById("auth-message");
+      msgEl.textContent = "Đang xác thực với máy chủ...";
+
+      try {
+        if (authMode === "signup") {
+          const fullName = document.getElementById("auth-name").value.trim() || email.split("@")[0];
+          const role = document.querySelector('input[name="reg-role"]:checked')?.value || "client";
+          const coachEmail = role === "client"
+            ? (document.getElementById("auth-coach-email").value.trim().toLowerCase() || preselectedCoachEmail)
+            : "";
+
+          const { data, error } = await supabaseClient.auth.signUp({
+            email,
+            password,
+            options: {
+              emailRedirectTo: window.location.origin,
+              data: { full_name: fullName, role, coach_email: coachEmail }
+            }
+          });
+          if (error) throw error;
+
+          if (data.user && !data.session) {
+            msgEl.textContent = "Đã gửi link xác nhận tới Gmail! Hãy mở hộp thư bấm xác nhận rồi đăng nhập.";
+            return;
+          }
+          if (data.session) await bootstrapSession(data.session.user);
+        } else {
+          const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+          if (error) throw error;
+          await bootstrapSession(data.user);
+        }
+      } catch (err) {
+        msgEl.textContent = "Lỗi: " + err.message;
+      }
+    }
+
+    async function signInWithGoogleOAuth() {
+      if (!supabaseClient && !initSupabase()) return toast("Chưa khởi tạo kết nối.");
+      const btn = document.getElementById("btn-google-oauth");
+      btn.disabled = true;
+      document.getElementById("google-oauth-label").textContent = "Đang chuyển hướng sang Google...";
+      try {
+        const { data, error } = await supabaseClient.auth.signInWithOAuth({
+          provider: "google",
+          options: {
+            redirectTo: window.location.origin,
+            queryParams: { access_type: "offline", prompt: "select_account" }
+          }
+        });
+        if (error) throw error;
+        if (data?.url) window.location.assign(data.url);
+      } catch (err) {
+        btn.disabled = false;
+        document.getElementById("google-oauth-label").textContent = "Tiếp tục bằng Google (Gmail OAuth)";
+        document.getElementById("auth-message").textContent = "Lỗi Google OAuth: " + err.message;
+      }
+    }
+
+    async function completeOAuthOnboarding(e) {
+      e.preventDefault();
+      if (!currentUser || !supabaseClient) return;
+      const role = document.querySelector('input[name="oauth-role"]:checked')?.value || "client";
+      const fullName = document.getElementById("oauth-fullname").value.trim() || currentUser.email.split("@")[0];
+      const coachEmail = role === "client"
+        ? (document.getElementById("oauth-coach-email").value.trim().toLowerCase() || preselectedCoachEmail)
+        : "";
+
+      const newProf = {
+        id: currentUser.id,
+        email: currentUser.email.toLowerCase(),
+        full_name: fullName,
+        role,
+        coach_email: coachEmail,
+        goal: "Tăng cơ / Thi đấu",
+        target_kcal: 2400
+      };
+      const { data: inserted, error } = await supabaseClient.from("profiles").insert(newProf).select().single();
+      if (error) return toast("Lỗi tạo hồ sơ: " + error.message);
+      await enterWorkspaceWithProfile(inserted);
+    }
+
+    async function handleSignOut() {
+      if (chatChannel && supabaseClient) supabaseClient.removeChannel(chatChannel);
+      if (supabaseClient) await supabaseClient.auth.signOut();
+      currentUser = null;
+      currentProfile = null;
+      document.getElementById("app-shell").classList.add("hidden");
+      document.getElementById("marketplace-landing").classList.remove("hidden");
+    }
+
+    async function bootstrapSession(user) {
+      if (isPasswordRecoveryFlow) return;
+      currentUser = user;
+      const meta = user.user_metadata || {};
+      let { data: prof } = await supabaseClient.from("profiles").select("*").eq("id", user.id).maybeSingle();
+
+      if (!prof && !meta.role) {
+        document.getElementById("marketplace-landing").classList.add("hidden");
+        document.getElementById("auth-screen").classList.add("hidden");
+        document.getElementById("oauth-onboarding-screen").classList.remove("hidden");
+        document.getElementById("oauth-welcome-email").textContent = `Tài khoản Google: ${user.email}`;
+        document.getElementById("oauth-fullname").value = meta.full_name || meta.name || user.email.split("@")[0];
+        if (preselectedCoachEmail) document.getElementById("oauth-coach-email").value = preselectedCoachEmail;
+        return;
+      }
+
+      if (!prof) {
+        const newProf = {
+          id: user.id,
+          email: user.email.toLowerCase(),
+          full_name: meta.full_name || meta.name || user.email.split("@")[0],
+          role: meta.role || "client",
+          coach_email: (meta.coach_email || preselectedCoachEmail || "").toLowerCase(),
+          goal: "Tăng cơ / Thi đấu",
+          target_kcal: 2400
+        };
+        const { data: inserted, error: insErr } = await supabaseClient.from("profiles").insert(newProf).select().single();
+        if (insErr) throw insErr;
+        prof = inserted;
+      } else if (prof.role === "client" && preselectedCoachEmail && !prof.coach_email) {
+        await supabaseClient.from("profiles").update({ coach_email: preselectedCoachEmail }).eq("id", prof.id);
+        prof.coach_email = preselectedCoachEmail;
+      }
+
+      await enterWorkspaceWithProfile(prof);
+    }
+
+    async function enterWorkspaceWithProfile(prof) {
+      currentProfile = prof;
+      document.getElementById("marketplace-landing").classList.add("hidden");
+      document.getElementById("auth-screen").classList.add("hidden");
+      document.getElementById("oauth-onboarding-screen").classList.add("hidden");
+      document.getElementById("app-shell").classList.remove("hidden");
+      document.getElementById("user-email-label").textContent = `${prof.full_name} (${prof.email})`;
+      document.getElementById("today-date-label").textContent = todayKey();
+
+      const badge = document.getElementById("role-badge");
+      if (prof.role === "coach") {
+        badge.textContent = "KHÔNG GIAN COACH";
+        badge.className = "px-2.5 py-0.5 rounded text-[10px] font-bold uppercase bg-[#d4ff00]/15 text-[#d4ff00] border border-[#d4ff00]/30";
+        document.getElementById("coach-sidebar").classList.remove("hidden");
+        document.getElementById("main-workspace-col").className = "lg:col-span-8 space-y-5";
+        document.getElementById("coach-own-email-copy").textContent = prof.email;
+        await loadCoachRoster();
+      } else {
+        badge.textContent = "KHÔNG GIAN HỌC VIÊN 1-1";
+        badge.className = "px-2.5 py-0.5 rounded text-[10px] font-bold uppercase bg-emerald-500/20 text-emerald-300 border border-emerald-500/30";
+        document.getElementById("coach-sidebar").classList.add("hidden");
+        document.getElementById("main-workspace-col").className = "lg:col-span-12 space-y-5";
+        selectedClientId = prof.id;
+        await loadWorkspaceForClient(prof);
+      }
+    }
+
+    async function updateClientCoachEmail() {
+      if (!supabaseClient || !currentProfile || currentProfile.role !== "client") return;
+      const newCoach = document.getElementById("client-edit-coach-email").value.trim().toLowerCase();
+      if (!newCoach) return toast("Vui lòng nhập địa chỉ Gmail của Coach.");
+
+      await supabaseClient.from("profiles").update({ coach_email: newCoach }).eq("id", currentProfile.id);
+      await supabaseClient.from("client_workspaces").update({ coach_email: newCoach }).eq("client_id", currentProfile.id);
+      await supabaseClient.from("coaching_messages").update({ coach_email: newCoach }).eq("client_id", currentProfile.id);
+
+      currentProfile.coach_email = newCoach;
+      activeWorkspace.clientProfile.coach_email = newCoach;
+      renderWorkspace();
+      document.getElementById("chat-partner-title").textContent = `Nhắn tin đề xuất trực tiếp với Coach (${newCoach})`;
+      toast("Đã liên kết sang Coach mới: " + newCoach);
+    }
+
+    async function loadCoachRoster() {
+      const { data: clients } = await supabaseClient
+        .from("profiles")
+        .select("*")
+        .eq("role", "client")
+        .ilike("coach_email", currentProfile.email);
+
+      managedClients = clients || [];
+      document.getElementById("coach-client-count").textContent = String(managedClients.length);
+      document.getElementById("coach-no-client-empty").classList.toggle("hidden", managedClients.length > 0);
+      document.getElementById("active-workspace-body").classList.toggle("hidden", managedClients.length === 0);
+
+      document.getElementById("coach-roster-list").innerHTML = managedClients.map(c => `
+        <div onclick="selectManagedClient('${c.id}')" class="p-3 rounded-lg border cursor-pointer transition ${c.id === selectedClientId ? 'bg-[#18181d] border-[#d4ff00]/60' : 'bg-[#0a0a0c] border-zinc-800 hover:border-zinc-700'}">
+          <p class="font-bold text-xs text-white">${esc(c.full_name)}</p>
+          <p class="text-[11px] text-zinc-400 mt-0.5">${esc(c.email)} • ${c.target_kcal} kcal</p>
+        </div>
+      `).join("");
+
+      if (managedClients.length > 0) {
+        const target = managedClients.find(c => c.id === selectedClientId) || managedClients[0];
+        selectedClientId = target.id;
+        await loadWorkspaceForClient(target);
+      }
+    }
+
+    async function selectManagedClient(id) {
+      selectedClientId = id;
+      await loadCoachRoster();
+    }
+
+    async function loadWorkspaceForClient(clientProf) {
+      let { data: ws } = await supabaseClient.from("client_workspaces").select("*").eq("client_id", clientProf.id).maybeSingle();
+      if (!ws) {
+        const blankPrograms = {};
+        MUSCLE_GROUPS.forEach(g => blankPrograms[g] = []);
+        const initWs = { client_id: clientProf.id, coach_email: clientProf.coach_email || "", programs: blankPrograms, meals: [], supps: [] };
+        const { data: created } = await supabaseClient.from("client_workspaces").insert(initWs).select().single();
+        ws = created || initWs;
+      }
+
+      const normalizedPrograms = {};
+      MUSCLE_GROUPS.forEach(g => normalizedPrograms[g] = Array.isArray(ws.programs?.[g]) ? ws.programs[g] : []);
+      activeWorkspace = {
+        clientProfile: clientProf,
+        programs: normalizedPrograms,
+        meals: Array.isArray(ws.meals) ? ws.meals : [],
+        supps: Array.isArray(ws.supps) ? ws.supps : []
+      };
+
+      document.getElementById("chat-partner-title").textContent = currentProfile.role === "coach"
+        ? `Nhắn tin trực tiếp với học viên: ${clientProf.full_name}`
+        : `Nhắn tin đề xuất trực tiếp với Coach (${clientProf.coach_email || "Chưa gắn Gmail Coach"})`;
+
+      renderWorkspace();
+      await loadMessagesForActiveClient();
+      subscribeRealtimeChat(clientProf.id);
+    }
+
+    async function loadMessagesForActiveClient() {
+      if (!supabaseClient || !selectedClientId) return;
+      const { data, error } = await supabaseClient
+        .from("coaching_messages")
+        .select("*")
+        .eq("client_id", selectedClientId)
+        .order("created_at", { ascending: true })
+        .limit(100);
+      if (!error) {
+        chatMessages = data || [];
+        renderChatFeed();
+      }
+    }
+
+    function subscribeRealtimeChat(clientId) {
+      if (!supabaseClient) return;
+      if (chatChannel) supabaseClient.removeChannel(chatChannel);
+      chatChannel = supabaseClient
+        .channel("chat_room_" + clientId)
+        .on("postgres_changes", { event: "INSERT", schema: "public", table: "coaching_messages", filter: `client_id=eq.${clientId}` }, payload => {
+          if (!chatMessages.some(m => m.id === payload.new.id)) {
+            chatMessages.push(payload.new);
+            renderChatFeed();
+          }
+        })
+        .subscribe();
+    }
+
+    async function handleChatImageSelect(e) {
+      const file = e.target.files?.[0];
+      e.target.value = "";
+      if (!file) return;
+      const compressed = await compressImageFile(file, 1024, 0.78);
+      chatImageBase64 = compressed.dataUrl;
+      document.getElementById("chat-img-preview-thumb").src = chatImageBase64;
+      document.getElementById("chat-img-preview-bar").classList.remove("hidden");
+    }
+
+    async function handleChatPaste(e) {
+      const items = e.clipboardData?.items || [];
+      for (const it of items) {
+        if (it.type.startsWith("image/")) {
+          const file = it.getAsFile();
+          if (file) {
+            e.preventDefault();
+            const compressed = await compressImageFile(file, 1024, 0.78);
+            chatImageBase64 = compressed.dataUrl;
+            document.getElementById("chat-img-preview-thumb").src = chatImageBase64;
+            document.getElementById("chat-img-preview-bar").classList.remove("hidden");
+          }
+        }
+      }
+    }
+
+    function clearChatImage() {
+      chatImageBase64 = null;
+      document.getElementById("chat-img-preview-bar").classList.add("hidden");
+      document.getElementById("chat-img-preview-thumb").src = "";
+    }
+
+    async function sendChatMessage(e) {
+      e.preventDefault();
+      if (!supabaseClient || !selectedClientId || !currentProfile) return;
+      const inp = document.getElementById("chat-input");
+      const text = inp.value.trim();
+      if (!text && !chatImageBase64) return;
+      const { data, error } = await supabaseClient.from("coaching_messages").insert({
+        client_id: selectedClientId,
+        coach_email: activeWorkspace.clientProfile.coach_email || "",
+        sender_id: currentProfile.id,
+        sender_role: currentProfile.role,
+        sender_name: currentProfile.full_name,
+        content: text,
+        image_data: chatImageBase64
+      }).select().single();
+      if (error) return toast("Lỗi gửi tin nhắn: " + error.message);
+      if (data && !chatMessages.some(m => m.id === data.id)) chatMessages.push(data);
+      inp.value = "";
+      clearChatImage();
+      renderChatFeed();
+    }
+
+    function renderChatFeed() {
+      document.getElementById("chat-count-pill").textContent = String(chatMessages.length);
+      const feed = document.getElementById("chat-feed");
+      if (!chatMessages.length) {
+        feed.innerHTML = `<div class="h-full flex items-center justify-center text-center text-xs text-zinc-500 px-6">Chưa có tin nhắn nào. Hãy nhắn tin đề xuất hoặc gửi ảnh Form Check trực tiếp cho Coach.</div>`;
+        return;
+      }
+      feed.innerHTML = chatMessages.map(m => {
+        const isMine = m.sender_id === currentProfile?.id;
+        return `
+          <div class="flex flex-col ${isMine ? 'items-end' : 'items-start'}">
+            <span class="text-[10px] text-zinc-500 mb-1 px-1">${esc(m.sender_name)} (${m.sender_role === 'coach' ? 'Coach' : 'Học viên'}) • ${formatTime(m.created_at)}</span>
+            <div class="max-w-[80%] rounded-2xl px-3.5 py-2.5 text-xs leading-relaxed ${isMine ? 'bg-[#d4ff00] text-black font-medium rounded-br-sm' : 'bg-[#1c1d24] text-zinc-100 border border-zinc-800 rounded-bl-sm'}">
+              ${m.image_data ? `<img src="${m.image_data}" class="max-h-56 rounded-xl mb-2 border border-black/20" />` : ""}
+              ${m.content ? `<p class="whitespace-pre-wrap">${esc(m.content)}</p>` : ""}
+            </div>
+          </div>
+        `;
+      }).join("");
+      feed.scrollTop = feed.scrollHeight;
+    }
+
+    async function saveCurrentWorkspaceToCloud() {
+      if (!supabaseClient || !selectedClientId) return;
+      const { error } = await supabaseClient.from("client_workspaces").upsert({
+        client_id: selectedClientId,
+        coach_email: activeWorkspace.clientProfile.coach_email || "",
+        programs: activeWorkspace.programs,
+        meals: activeWorkspace.meals,
+        supps: activeWorkspace.supps,
+        updated_at: new Date().toISOString()
+      });
+      if (error) toast("Lỗi lưu Cloud: " + error.message);
+      else toast("Đã lưu đồng bộ dữ liệu bảo mật lên Cloud!");
+    }
+
+    function toggleGeminiMenu(e) { e.stopPropagation(); document.getElementById("gemini-plus-menu").classList.toggle("hidden"); }
+    function focusPasteTip() { document.getElementById("gemini-plus-menu").classList.add("hidden"); document.getElementById("composer-prompt").focus(); toast("Bấm Ctrl+V để dán ảnh!"); }
+
+    function compressImageFile(file, maxDim = 1280, quality = 0.8) {
+      return new Promise((resolve) => {
+        const rd = new FileReader();
+        rd.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            let { width, height } = img;
+            if (width > maxDim || height > maxDim) {
+              if (width > height) { height = Math.round((height * maxDim) / width); width = maxDim; }
+              else { width = Math.round((width * maxDim) / height); height = maxDim; }
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = width; canvas.height = height;
+            canvas.getContext("2d").drawImage(img, 0, 0, width, height);
+            const compressedDataUrl = canvas.toDataURL("image/jpeg", quality);
+            resolve({ mimeType: "image/jpeg", dataUrl: compressedDataUrl, base64: compressedDataUrl.split(",")[1] });
+          };
+          img.src = rd.result;
+        };
+        rd.readAsDataURL(file);
+      });
+    }
+
+    async function addImageFiles(fileList) {
+      const files = Array.from(fileList || []).filter(f => f.type.startsWith("image/"));
+      for (const file of files) {
+        const compressed = await compressImageFile(file, 1280, 0.8);
+        composerImages.push({ id: "img_" + Date.now() + Math.random(), ...compressed });
+      }
+      renderComposerAttachments();
+    }
+    function handleMultiFileSelect(e) { document.getElementById("gemini-plus-menu").classList.add("hidden"); addImageFiles(e.target.files); e.target.value = ""; }
+    function handleComposerDrop(e) { e.preventDefault(); document.getElementById("gemini-dropzone").classList.remove("border-[#d4ff00]"); if (e.dataTransfer?.files?.length) addImageFiles(e.dataTransfer.files); }
+    function handleComposerPaste(e) {
+      const items = e.clipboardData?.items || [];
+      const imgs = [];
+      for (const it of items) if (it.type.startsWith("image/")) { const f = it.getAsFile(); if (f) imgs.push(f); }
+      if (imgs.length) { e.preventDefault(); addImageFiles(imgs); }
+    }
+    function removeComposerImage(id) { composerImages = composerImages.filter(x => x.id !== id); renderComposerAttachments(); }
+    function renderComposerAttachments() {
+      const strip = document.getElementById("composer-attachments");
+      strip.classList.toggle("hidden", !composerImages.length);
+      strip.innerHTML = composerImages.map(img => `
+        <div class="relative w-16 h-16 rounded-xl overflow-hidden border border-zinc-700 bg-black">
+          <img src="${img.dataUrl}" class="w-full h-full object-cover" />
+          <button type="button" onclick="removeComposerImage('${img.id}')" class="absolute top-0.5 right-0.5 w-5 h-5 rounded-full bg-black/80 text-white text-xs cursor-pointer">×</button>
+        </div>
+      `).join("");
+    }
+
+    async function runGeminiComposerSubmit() {
+      const noteText = document.getElementById("composer-prompt").value.trim();
+      if (!composerImages.length && !noteText) return toast("Hãy dán ảnh hoặc nhập nội dung yêu cầu.");
+      const statusEl = document.getElementById("ai-scan-status");
+      statusEl.textContent = "AI đang phân tích dữ liệu...";
+      const systemPrompt = `Trả về DUY NHẤT JSON thuần (không markdown): {"workouts":[{"muscleGroup":"CHEST (v1)","name":"","session":"Ca 1","set":"4","rep":"10-12","rpe":"RPE8","tempo":"2020","note":""}],"meals":[{"slot":"Bữa 1","food":"","p":0,"c":0,"f":0}],"supps":[{"name":"","dayType":"Ngày tập nặng","timing":"","dose":"","note":""}]}. muscleGroup thuộc ${JSON.stringify(MUSCLE_GROUPS)}.`;
+      const parts = [{ text: systemPrompt + (noteText ? `\nYêu cầu: ${noteText}` : "") }];
+      composerImages.forEach(img => parts.push({ inlineData: { mimeType: img.mimeType, data: img.base64 } }));
+
+      try {
+        const resp = await fetch("/api/ai", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ action: "parse_bundle", payload: { parts } })
+        });
+        const rawText = await resp.text();
+        const data = JSON.parse(rawText);
+        if (!resp.ok) throw new Error(data.error || "Lỗi gọi AI Server");
+        const cleanJson = String(data.result || "{}").replace(/^```json\s*/i, "").replace(/```\s*$/i, "").trim();
+        const parsed = JSON.parse(cleanJson);
+
+        (parsed.workouts || []).forEach(w => {
+          const grp = MUSCLE_GROUPS.includes(w.muscleGroup) ? w.muscleGroup : selectedMuscle;
+          activeWorkspace.programs[grp].push({ name: w.name || "", session: w.session || "Ca 1", set: w.set || "3", rep: w.rep || "12", rpe: w.rpe || "RPE8", tempo: w.tempo || "2020", note: w.note || "", doneDates: [] });
+        });
+        (parsed.meals || []).forEach(m => {
+          activeWorkspace.meals.push({ slot: m.slot || "Bữa phụ", food: m.food || "", p: parseFloat(m.p) || 0, c: parseFloat(m.c) || 0, f: parseFloat(m.f) || 0, doneDates: [] });
+        });
+        (parsed.supps || []).forEach(s => {
+          activeWorkspace.supps.push({ name: s.name || "", dayType: s.dayType || "Ngày tập", timing: s.timing || "", dose: s.dose || "", note: s.note || "" });
+        });
+
+        composerImages = [];
+        document.getElementById("composer-prompt").value = "";
+        renderComposerAttachments();
+        renderWorkspace();
+        await saveCurrentWorkspaceToCloud();
+        statusEl.textContent = "Đã điền & đồng bộ lên Cloud!";
+      } catch (err) {
+        statusEl.textContent = "Lỗi: " + err.message;
+        toast(err.message);
+      }
+    }
+
+    function switchSubTab(tab) {
+      activeSubTab = tab;
+      ["workout", "meals", "supps", "chat"].forEach(k => {
+        document.getElementById("pane-" + k).classList.toggle("hidden", k !== tab);
+        document.getElementById("sub-" + k).className = k === tab
+          ? "px-3 py-1.5 rounded bg-[#d4ff00] text-black cursor-pointer flex items-center gap-1.5"
+          : "px-3 py-1.5 rounded text-zinc-400 hover:text-white cursor-pointer flex items-center gap-1.5";
+      });
+    }
+
+    function toggleExerciseDone(idx) { const ex = activeWorkspace.programs[selectedMuscle][idx]; ex.doneDates = ex.doneDates || []; const t = todayKey(); const p = ex.doneDates.indexOf(t); if (p >= 0) ex.doneDates.splice(p, 1); else ex.doneDates.push(t); renderWorkspace(); saveCurrentWorkspaceToCloud(); }
+    function toggleMealDone(idx) { const m = activeWorkspace.meals[idx]; m.doneDates = m.doneDates || []; const t = todayKey(); const p = m.doneDates.indexOf(t); if (p >= 0) m.doneDates.splice(p, 1); else m.doneDates.push(t); renderWorkspace(); saveCurrentWorkspaceToCloud(); }
+    function resetTodayProgress() { const t = todayKey(); Object.values(activeWorkspace.programs).forEach(arr => arr.forEach(ex => { if (ex.doneDates) ex.doneDates = ex.doneDates.filter(d => d !== t); })); activeWorkspace.meals.forEach(m => { if (m.doneDates) m.doneDates = m.doneDates.filter(d => d !== t); }); renderWorkspace(); saveCurrentWorkspaceToCloud(); }
+    function addWorkoutRow() { activeWorkspace.programs[selectedMuscle].push({ name: "", session: "Ca 1", set: "3", rep: "12", rpe: "RPE8", tempo: "2020", note: "", doneDates: [] }); renderWorkspace(); }
+    function editWorkout(i, f, v) { activeWorkspace.programs[selectedMuscle][i][f] = v; }
+    function removeWorkout(i) { activeWorkspace.programs[selectedMuscle].splice(i, 1); renderWorkspace(); }
+    function addMealRow() { activeWorkspace.meals.push({ slot: "Bữa " + (activeWorkspace.meals.length + 1), food: "", p: 0, c: 0, f: 0, doneDates: [] }); renderWorkspace(); }
+    function editMeal(i, f, v) { activeWorkspace.meals[i][f] = (f === "p" || f === "c" || f === "f") ? (parseFloat(v) || 0) : v; renderWorkspace(); }
+    function removeMeal(i) { activeWorkspace.meals.splice(i, 1); renderWorkspace(); }
+    function addSuppRow() { activeWorkspace.supps.push({ name: "", dayType: "Ngày tập nặng", timing: "", dose: "", note: "" }); renderWorkspace(); }
+    function editSupp(i, f, v) { activeWorkspace.supps[i][f] = v; }
+    function removeSupp(i) { activeWorkspace.supps.splice(i, 1); renderWorkspace(); }
+    function importJsonToActiveClient(e) { const f = e.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = async ev => { try { const p = JSON.parse(ev.target.result); const fc = Array.isArray(p.clients) ? p.clients[0] : p; if (fc.programs) MUSCLE_GROUPS.forEach(g => activeWorkspace.programs[g] = fc.programs[g] || []); if (Array.isArray(fc.meals)) activeWorkspace.meals = fc.meals; if (Array.isArray(fc.supps)) activeWorkspace.supps = fc.supps; renderWorkspace(); await saveCurrentWorkspaceToCloud(); } catch { toast("File JSON không hợp lệ."); } }; r.readAsText(f); }
+    function exportActiveClientJson() { const b = new Blob([JSON.stringify(activeWorkspace, null, 2)], { type: "application/json" }); const u = URL.createObjectURL(b); const a = document.createElement("a"); a.href = u; a.download = `${activeWorkspace.clientProfile.full_name.replace(/\s+/g, "_")}_private.json`; a.click(); URL.revokeObjectURL(u); }
+
+    function renderWorkspace() {
+      const cProf = activeWorkspace.clientProfile;
+      if (!cProf) return;
+      const isCoach = currentProfile?.role === "coach";
+      const roAttr = isCoach ? "" : "readonly";
+
+      document.getElementById("ws-title-name").textContent = cProf.full_name;
+      document.getElementById("ws-meta-line").textContent = `Gmail: ${cProf.email} • Mục tiêu: ${cProf.goal} • Kcal mục tiêu: ${cProf.target_kcal} kcal`;
+
+      const switcherEl = document.getElementById("client-coach-switcher");
+      if (switcherEl) {
+        switcherEl.classList.toggle("hidden", isCoach);
+        if (!isCoach) document.getElementById("client-edit-coach-email").value = cProf.coach_email || "";
+      }
+
+      document.getElementById("coach-workout-actions").classList.toggle("hidden", !isCoach);
+      document.getElementById("btn-add-meal").classList.toggle("hidden", !isCoach);
+      document.getElementById("btn-add-supp").classList.toggle("hidden", !isCoach);
+      document.querySelectorAll(".coach-only-col").forEach(el => el.classList.toggle("hidden", !isCoach));
+
+      const today = todayKey();
+      let doneEx = 0;
+      Object.values(activeWorkspace.programs).forEach(arr => doneEx += arr.filter(x => x.doneDates?.includes(today)).length);
+      const doneM = activeWorkspace.meals.filter(m => m.doneDates?.includes(today)).length;
+      document.getElementById("daily-progress-text").textContent = `Đã hoàn thành: ${doneEx} bài tập • ${doneM}/${activeWorkspace.meals.length} bữa ăn`;
+
+      document.getElementById("muscle-pills").innerHTML = MUSCLE_GROUPS.map(g => {
+        const arr = activeWorkspace.programs[g] || [];
+        const dCount = arr.filter(x => x.doneDates?.includes(today)).length;
+        return `<button onclick="selectedMuscle='${esc(g)}';renderWorkspace();" class="px-2.5 py-1.5 rounded text-xs font-bold whitespace-nowrap cursor-pointer ${selectedMuscle === g ? 'bg-[#d4ff00] text-black' : 'bg-[#0a0a0c] text-zinc-400 border border-zinc-800'}">${esc(g)} ${arr.length ? `(${dCount}/${arr.length})` : ""}</button>`;
+      }).join("");
+
+      const filterDone = document.getElementById("filter-done-today").checked;
+      const list = activeWorkspace.programs[selectedMuscle] || [];
+      document.getElementById("workout-tbody").innerHTML = list.map((ex, i) => {
+        const isDone = ex.doneDates?.includes(today);
+        if (filterDone && !isDone) return "";
+        return `
+          <tr class="${isDone ? 'bg-emerald-950/25' : ''}">
+            <td class="excel-cell text-center"><input type="checkbox" ${isDone ? "checked" : ""} onchange="toggleExerciseDone(${i})" class="w-4 h-4 accent-[#d4ff00] cursor-pointer" /></td>
+            <td class="excel-cell text-center text-zinc-500">${i + 1}</td>
+            <td class="excel-cell"><input ${roAttr} value="${esc(ex.name)}" onchange="editWorkout(${i},'name',this.value)" class="w-full bg-transparent font-semibold focus:outline-none ${isDone ? 'line-through text-zinc-400' : 'text-white'}" /></td>
+            <td class="excel-cell text-center text-[#d4ff00] font-bold text-xs">${esc(ex.session || "Ca 1")}</td>
+            <td class="excel-cell"><input ${roAttr} value="${esc(ex.set)}" onchange="editWorkout(${i},'set',this.value)" class="w-full bg-transparent text-[#d4ff00] font-bold text-center focus:outline-none" /></td>
+            <td class="excel-cell"><input ${roAttr} value="${esc(ex.rep)}" onchange="editWorkout(${i},'rep',this.value)" class="w-full bg-transparent text-zinc-200 focus:outline-none" /></td>
+            <td class="excel-cell"><input ${roAttr} value="${esc(ex.rpe)}" onchange="editWorkout(${i},'rpe',this.value)" class="w-full bg-transparent text-zinc-300 text-center focus:outline-none" /></td>
+            <td class="excel-cell"><input ${roAttr} value="${esc(ex.tempo)}" onchange="editWorkout(${i},'tempo',this.value)" class="w-full bg-transparent text-zinc-400 text-center focus:outline-none" /></td>
+            <td class="excel-cell"><input ${roAttr} value="${esc(ex.note)}" onchange="editWorkout(${i},'note',this.value)" class="w-full bg-transparent text-zinc-300 italic focus:outline-none" /></td>
+            ${isCoach ? `<td class="excel-cell text-center"><button onclick="removeWorkout(${i})" class="text-rose-400 font-bold cursor-pointer">×</button></td>` : ""}
+          </tr>
+        `;
+      }).join("") || `<tr><td colspan="10" class="excel-cell text-center text-zinc-500 py-5">Chưa có bài tập nào trong nhóm ${esc(selectedMuscle)}.</td></tr>`;
+
+      let totP = 0, totC = 0, totF = 0, totKcal = 0, eatenKcal = 0;
+      document.getElementById("meals-tbody").innerHTML = activeWorkspace.meals.map((m, i) => {
+        const kcal = Math.round((m.p * 4) + (m.c * 4) + (m.f * 9));
+        const isDone = m.doneDates?.includes(today);
+        totP += m.p; totC += m.c; totF += m.f; totKcal += kcal;
+        if (isDone) eatenKcal += kcal;
+        return `
+          <tr class="${isDone ? 'bg-emerald-950/25' : ''}">
+            <td class="excel-cell text-center"><input type="checkbox" ${isDone ? "checked" : ""} onchange="toggleMealDone(${i})" class="w-4 h-4 accent-[#d4ff00] cursor-pointer" /></td>
+            <td class="excel-cell"><input ${roAttr} value="${esc(m.slot)}" onchange="editMeal(${i},'slot',this.value)" class="w-full bg-transparent text-white font-bold focus:outline-none" /></td>
+            <td class="excel-cell"><input ${roAttr} value="${esc(m.food)}" onchange="editMeal(${i},'food',this.value)" class="w-full bg-transparent focus:outline-none ${isDone ? 'line-through text-zinc-400' : 'text-zinc-200'}" /></td>
+            <td class="excel-cell"><input ${roAttr} type="number" value="${m.p}" onchange="editMeal(${i},'p',this.value)" class="w-full bg-transparent text-white text-center font-bold focus:outline-none" /></td>
+            <td class="excel-cell"><input ${roAttr} type="number" value="${m.c}" onchange="editMeal(${i},'c',this.value)" class="w-full bg-transparent text-zinc-300 text-center focus:outline-none" /></td>
+            <td class="excel-cell"><input ${roAttr} type="number" value="${m.f}" onchange="editMeal(${i},'f',this.value)" class="w-full bg-transparent text-zinc-400 text-center focus:outline-none" /></td>
+            <td class="excel-cell text-center font-extrabold text-[#d4ff00]">${kcal}</td>
+            ${isCoach ? `<td class="excel-cell text-center"><button onclick="removeMeal(${i})" class="text-rose-400 font-bold cursor-pointer">×</button></td>` : ""}
+          </tr>
+        `;
+      }).join("") || `<tr><td colspan="8" class="excel-cell text-center text-zinc-500 py-5">Chưa có thực đơn cá nhân.</td></tr>`;
+
+      document.getElementById("macro-summary-line").innerHTML = `Tổng thực đơn: <strong class="text-white">${totP}g P / ${totC}g C / ${totF}g F = ${totKcal} kcal</strong> • <span class="text-emerald-400 font-bold">Đã nạp hôm nay: ${eatenKcal}/${totKcal} kcal</span>`;
+
+      document.getElementById("supps-tbody").innerHTML = activeWorkspace.supps.map((s, i) => `
+        <tr>
+          <td class="excel-cell"><input ${roAttr} value="${esc(s.name)}" onchange="editSupp(${i},'name',this.value)" class="w-full bg-transparent text-white font-bold focus:outline-none" /></td>
+          <td class="excel-cell"><input ${roAttr} value="${esc(s.dayType)}" onchange="editSupp(${i},'dayType',this.value)" class="w-full bg-transparent text-[#d4ff00] font-semibold focus:outline-none" /></td>
+          <td class="excel-cell"><input ${roAttr} value="${esc(s.timing)}" onchange="editSupp(${i},'timing',this.value)" class="w-full bg-transparent text-zinc-200 focus:outline-none" /></td>
+          <td class="excel-cell"><input ${roAttr} value="${esc(s.dose)}" onchange="editSupp(${i},'dose',this.value)" class="w-full bg-transparent text-white font-semibold focus:outline-none" /></td>
+          <td class="excel-cell"><input ${roAttr} value="${esc(s.note)}" onchange="editSupp(${i},'note',this.value)" class="w-full bg-transparent text-zinc-300 italic focus:outline-none" /></td>
+          ${isCoach ? `<td class="excel-cell text-center"><button onclick="removeSupp(${i})" class="text-rose-400 font-bold cursor-pointer">×</button></td>` : ""}
+        </tr>
+      `).join("") || `<tr><td colspan="6" class="excel-cell text-center text-zinc-500 py-5">Chưa có protocol cá nhân nào được thiết lập.</td></tr>`;
+    }
+
+    (async function boot() {
+      renderCoachMarketplace();
+      if (initSupabase()) {
+        supabaseClient.auth.onAuthStateChange((event) => {
+          if (event === "PASSWORD_RECOVERY") {
+            isPasswordRecoveryFlow = true;
+            document.getElementById("marketplace-landing").classList.add("hidden");
+            document.getElementById("auth-screen").classList.add("hidden");
+            document.getElementById("app-shell").classList.add("hidden");
+            document.getElementById("reset-password-screen").classList.remove("hidden");
+          }
+        });
+
+        const { data: { session } } = await supabaseClient.auth.getSession();
+        if (session?.user && !isPasswordRecoveryFlow) {
+          await bootstrapSession(session.user);
+        }
+      }
+    })();
+  </script>
+</body>
+</html>
