@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -75,6 +76,7 @@
         <div class="flex flex-wrap gap-3 pt-1 text-xs">
           <button type="button" id="hero-cta-find" onclick="scrollToSection('coach-directory-section')" class="px-5 py-2.5 rounded-xl btn-volt cursor-pointer">Tìm Coach phù hợp ngay</button>
           <button type="button" id="hero-cta-coach" onclick="openAuthModal('signup', 'coach')" class="px-5 py-2.5 rounded-xl bg-[#18181d] hover:bg-zinc-800 border border-zinc-700 text-white font-bold cursor-pointer">Đăng ký làm Coach</button>
+          <button type="button" onclick="openDemoWorkspace()" class="px-5 py-2.5 rounded-xl bg-[#18181d] hover:bg-zinc-800 border border-[#d4ff00]/50 text-[#d4ff00] font-bold cursor-pointer">Try the demo</button>
         </div>
       </section>
 
@@ -107,9 +109,9 @@
           <div>
             <label id="lbl-budget" class="block text-zinc-400 mb-1 font-semibold">Ngân sách / tháng</label>
             <select id="intake-budget" onchange="renderCoachMarketplace();renderCompareTable();" class="w-full input-box rounded-lg px-3 py-2 text-white">
-              <option value="low">1.8 – 2.5 triệu</option>
+              <option value="low">2.2 – 2.5 triệu</option>
               <option value="mid" selected>2.5 – 4.0 triệu</option>
-              <option value="high">4.0 – 5.0 triệu+</option>
+              <option value="high">Trên 4.0 triệu</option>
             </select>
           </div>
           <div>
@@ -303,6 +305,10 @@
           <input id="cert-file-input" type="file" accept="image/*,application/pdf" onchange="handleCertFilePicked(event)" class="w-full input-box rounded-lg px-3 py-2 text-zinc-300" />
           <img id="cert-file-preview-img" src="" class="hidden mt-2 max-h-36 rounded-lg border border-zinc-700" />
         </div>
+        <div id="cert-reason-wrap" class="hidden">
+          <label class="block text-zinc-400 mb-1 font-semibold">Review reason (required if more docs are needed)</label>
+          <input id="cert-reason-input" type="text" class="w-full input-box rounded-lg px-3 py-2 text-white" />
+        </div>
         <div class="flex justify-end gap-2 pt-1">
           <button type="submit" class="px-4 py-2 rounded-lg btn-volt cursor-pointer">Save</button>
         </div>
@@ -350,6 +356,7 @@
             </label>
           </div>
           <input id="auth-name" type="text" placeholder="Full Name" class="w-full input-box rounded-lg px-3 py-2 text-white" />
+          <label class="flex items-start gap-2 text-[11px] text-zinc-400 leading-snug cursor-pointer"><input id="auth-consent" type="checkbox" class="accent-[#d4ff00] mt-0.5" /><span id="auth-consent-text"></span></label>
           <div id="reg-coach-select-wrap" class="space-y-2">
             <select id="auth-coach-select" onchange="syncCoachSelection('auth')" class="w-full input-box rounded-lg px-3 py-2 text-white"></select>
             <input id="auth-coach-email" type="email" placeholder="coach@gmail.com" class="w-full input-box rounded-lg px-3 py-2 text-white text-[11px]" />
@@ -400,6 +407,7 @@
           </label>
         </div>
         <input id="oauth-fullname" type="text" required placeholder="Full name" class="w-full input-box rounded-lg px-3 py-2 text-white" />
+        <label class="flex items-start gap-2 text-[11px] text-zinc-400 leading-snug cursor-pointer"><input id="oauth-consent" type="checkbox" class="accent-[#d4ff00] mt-0.5" /><span id="oauth-consent-text"></span></label>
         <div id="oauth-coach-email-wrap" class="space-y-2">
           <select id="oauth-coach-select" onchange="syncCoachSelection('oauth')" class="w-full input-box rounded-lg px-3 py-2 text-white"></select>
           <input id="oauth-coach-email" type="email" placeholder="coach@gmail.com" class="w-full input-box rounded-lg px-3 py-2 text-white text-[11px]" />
@@ -498,6 +506,8 @@
     const SUPABASE_URL = "https://sieowidqinpoqjujabcc.supabase.co";
     const SUPABASE_KEY = "sb_publishable_UYdrLacVC8JQ4zqkdq_wAA_KN1KlPPQ";
     const COACH_BUCKET = "coach-assets";
+    const CERT_BUCKET = "coach-credentials"; // PRIVATE bucket
+    const CERT_LOG_TABLE = "cert_reviews";
     const COACH_TABLE = "coach_directory";
     const MUSCLE_GROUPS = ["NGỰC (v1)", "NGỰC (v2)", "LƯNG", "VAI", "TAY", "BỤNG", "ĐÙI TRƯỚC", "ĐÙI SAU", "CARDIO"];
     const COACH_STORAGE_KEY = "procoachmatch_coaches_v2";
@@ -847,6 +857,45 @@
       populateCoachDropdowns();
       renderCoachMarketplace();
       renderCompareTable();
+      applyStaticTranslations();
+    }
+
+    const UI_VI = {
+      "← Back": "← Quay lại", "Log In": "Đăng nhập", "Sign Up": "Đăng ký", "Reset": "Đặt lại", "Client": "Học viên",
+      "Continue": "Tiếp tục", "Send Reset Link": "Gửi liên kết đặt lại", "Continue with Google": "Tiếp tục với Google",
+      "New Password": "Mật khẩu mới", "Close": "Đóng", "Save": "Lưu", "Complete Profile": "Hoàn tất hồ sơ",
+      "Enter Workspace": "Vào không gian làm việc", "Save Cloud": "Lưu lên Cloud", "Log Out": "Đăng xuất",
+      "Clients (": "Học viên (", "No clients linked yet": "Chưa có học viên nào", "1. Workout": "1. Buổi tập", "2. Meals": "2. Thực đơn",
+      "3. Chat (": "3. Trò chuyện (", "+ Add Exercise": "+ Thêm bài tập", "+ Add Meal": "+ Thêm bữa ăn", "Done": "Xong",
+      "Meal": "Bữa", "Foods": "Món ăn", "Send": "Gửi", "Reps": "Số lần", "Coach Gmail:": "Gmail Coach:",
+      "CREDENTIAL VERIFICATION": "XÁC MINH CHỨNG CHỈ", "Credential Submission & Review": "Nộp & Duyệt chứng chỉ", "Admin": "Quản trị",
+      "Status": "Trạng thái", "Pending Review": "Chờ kiểm duyệt", "Verified": "Đã xác minh", "Needs Additional Docs": "Cần bổ sung hồ sơ",
+      "Certificate Title": "Tên chứng chỉ", "Issuer": "Đơn vị cấp", "Credential ID": "Số hiệu chứng chỉ", "Issue Date": "Ngày cấp",
+      "Expiry Date": "Ngày hết hạn", "Photo / Document (max 5MB)": "Ảnh / Tài liệu (tối đa 5MB)",
+      "Review reason (required if more docs are needed)": "Lý do duyệt (bắt buộc nếu yêu cầu bổ sung hồ sơ)",
+      "Metric": "Chỉ số", "Tier": "Phân tầng", "Tuition": "Học phí", "Try the demo": "Xem thử bản demo"
+    };
+    const UI_VI_PH = { "Full Name": "Họ và tên", "Full name": "Họ và tên", "Password (min 8 chars)": "Mật khẩu (tối thiểu 8 ký tự)", "New password": "Mật khẩu mới", "Confirm password": "Xác nhận mật khẩu", "Message...": "Nhập tin nhắn..." };
+    function applyStaticTranslations() {
+      const vi = currentLang !== "en";
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
+      nodes.forEach(n => {
+        if (!n.parentElement || ["SCRIPT", "STYLE"].includes(n.parentElement.tagName)) return;
+        const raw = n.__en !== undefined ? n.__en : n.nodeValue;
+        const key = raw.trim();
+        if (!Object.prototype.hasOwnProperty.call(UI_VI, key)) return;
+        if (n.__en === undefined) n.__en = raw;
+        n.nodeValue = vi ? raw.replace(key, UI_VI[key]) : raw;
+      });
+      document.querySelectorAll("[placeholder]").forEach(el => {
+        const en = el.dataset.phEn || el.getAttribute("placeholder");
+        if (!Object.prototype.hasOwnProperty.call(UI_VI_PH, en)) return;
+        el.dataset.phEn = en; el.setAttribute("placeholder", vi ? UI_VI_PH[en] : en);
+      });
+      const ct = document.getElementById("auth-consent-text");
+      const ct2 = document.getElementById("oauth-consent-text"); const consentTxt = vi ? "Tôi đồng ý cho ProCoachMatch AI xử lý dữ liệu cá nhân và dữ liệu sức khỏe/thể trạng của tôi để ghép Coach và vận hành dịch vụ (theo Nghị định 13/2023/NĐ-CP)." : "I consent to ProCoachMatch AI processing my personal and health/fitness data to match coaches and operate the service (per Decree 13/2023/ND-CP).";
+      if (ct) ct.textContent = consentTxt; if (ct2) ct2.textContent = consentTxt;
     }
 
     let certReviewerRole = "coach";
@@ -861,8 +910,8 @@
     let activeWorkspace = {
       programs: {},
       meals: [
-        { slot: "Meal 1 (07:30)", food: "150g chicken breast + 180g white rice + 100g broccoli", p: 42, c: 55, f: 5, doneDates: [] },
-        { slot: "Meal 2 (13:00)", food: "150g lean beef + 200g boiled sweet potato", p: 38, c: 48, f: 8, doneDates: [] }
+        { slot: "Bữa 1 (07:30)", food: "150g ức gà + 180g cơm trắng + 100g bông cải xanh", p: 42, c: 55, f: 5, doneDates: [] },
+        { slot: "Bữa 2 (13:00)", food: "150g thịt bò nạc + 200g khoai lang luộc", p: 38, c: 48, f: 8, doneDates: [] }
       ],
       supps: [],
       checkins: []
@@ -876,6 +925,12 @@
     let preselectedCoachEmail = "";
     let compareCoachIds = [];
 
+    function tr(vi, en) { return currentLang === "en" ? en : vi; }
+    function authErr(m) {
+      const map = [["Invalid login credentials", "Email hoặc mật khẩu không đúng."], ["Email not confirmed", "Email chưa được xác minh, vui lòng kiểm tra hộp thư."], ["User already registered", "Email này đã được đăng ký."], ["Password should be at least", "Mật khẩu cần tối thiểu 8 ký tự."], ["rate limit", "Thao tác quá nhanh, vui lòng thử lại sau ít phút."]];
+      const hit = map.find(([k]) => String(m).includes(k));
+      return hit ? tr(hit[1], m) : m;
+    }
     function esc(s) { return String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;"); }
     function todayKey() { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; }
     function toast(msg) { const el = document.getElementById("toast-banner"); el.textContent = msg; el.classList.add("show"); clearTimeout(window.__t); window.__t = setTimeout(() => el.classList.remove("show"), 4500); }
@@ -939,7 +994,7 @@
       const { data, error } = await supabaseClient.from(COACH_TABLE).select("*");
       if (error) {
         if (badge) badge.textContent = t("syncLocalOnly");
-        if (showToast) toast("Supabase error: " + error.message);
+        if (showToast) toast(tr("Lỗi Supabase: ", "Supabase error: ") + error.message);
         return;
       }
       if (Array.isArray(data) && data.length) {
@@ -992,9 +1047,14 @@
       return { url: compressedObj.dataUrl, fromCloud: false, storageErr: "No Supabase client" };
     }
 
+    function canEditCoach(coach) {
+      if (!currentProfile || !coach) return false;
+      return isAdminUser() || (currentProfile.role === "coach" && (currentProfile.email || "").toLowerCase() === (coach.email || "").toLowerCase());
+    }
     async function attachPhotoToCoach(coachId, file) {
       if (!file || !file.type.startsWith("image/")) return;
-      if (file.size > MAX_CERT_BYTES) return toast("Max file size is 5MB.");
+      if (!canEditCoach(COACH_DIRECTORY.find(x => x.id === coachId))) return toast(currentLang === "en" ? "Only this coach or an admin (logged in) can change the photo." : "Chỉ chính Coach này hoặc Admin (đã đăng nhập) mới đổi được ảnh.");
+      if (file.size > MAX_CERT_BYTES) return toast(tr("Tối đa 5MB.", "Max file size is 5MB."));
       const coach = COACH_DIRECTORY.find(x => x.id === coachId);
       if (!coach) return;
 
@@ -1011,9 +1071,9 @@
       if (uploaded.fromCloud && dbRes.ok) {
         toast(currentLang === "en" ? `Saved ${coach.name}'s photo to Cloud!` : `Đã lưu ảnh ${coach.name} lên Cloud — mở trên điện thoại cũng thấy!`);
       } else if (!uploaded.fromCloud) {
-        toast(`Storage policy error: ${uploaded.storageErr}`);
+        toast(tr(`Lỗi quyền lưu trữ: ${uploaded.storageErr}`, `Storage policy error: ${uploaded.storageErr}`));
       } else {
-        toast(`DB error: ${dbRes.err}`);
+        toast(tr(`Lỗi cơ sở dữ liệu: ${dbRes.err}`, `DB error: ${dbRes.err}`));
       }
     }
 
@@ -1044,7 +1104,9 @@
       if (sel && inp) inp.value = sel.value;
     }
 
+    function isAdminUser() { return currentProfile?.role === "admin"; }
     function setCertReviewerRole(role) {
+      if (role === "admin" && !isAdminUser()) role = "coach";
       certReviewerRole = role;
       const isAdmin = role === "admin";
       document.getElementById("btn-mode-coach-submit").className = !isAdmin ? "px-2.5 py-1 rounded bg-[#d4ff00] text-black cursor-pointer" : "px-2.5 py-1 rounded text-zinc-400 cursor-pointer";
@@ -1052,13 +1114,15 @@
       const statusSel = document.getElementById("cert-status-select");
       statusSel.disabled = !isAdmin;
       if (!isAdmin) statusSel.value = "pending";
+      document.getElementById("btn-mode-admin-review").classList.toggle("hidden", !isAdminUser());
+      document.getElementById("cert-reason-wrap").classList.toggle("hidden", !isAdmin);
     }
 
     function openCertVerifyModal(coachId = null) {
       populateCoachDropdowns();
       const sel = document.getElementById("cert-coach-select");
       if (coachId && sel) sel.value = coachId;
-      setCertReviewerRole("admin");
+      setCertReviewerRole(isAdminUser() ? "admin" : "coach");
       loadCoachCertForm();
       document.getElementById("cert-verify-modal").classList.remove("hidden");
     }
@@ -1069,7 +1133,9 @@
       if (!c) return;
       document.getElementById("cert-title-input").value = loc(c.certTitle);
       document.getElementById("cert-issuer-input").value = c.certIssuer || "";
-      document.getElementById("cert-number-input").value = c.certNumber || "";
+      const numEl = document.getElementById("cert-number-input");
+      numEl.value = isAdminUser() ? (c.certNumber || "") : "";
+      numEl.placeholder = isAdminUser() ? "" : maskCertNumber(c.certNumber);
       document.getElementById("cert-issue-date").value = c.issueDate || "";
       document.getElementById("cert-expiry-date").value = c.expiryDate || "";
       document.getElementById("cert-status-select").value = c.certStatus || "pending";
@@ -1088,28 +1154,48 @@
       }
     }
 
+    async function uploadCertPrivate(coachId, obj) {
+      if (!supabaseClient || !obj?.blob) return null;
+      const path = `${coachId}/${Date.now()}.jpg`;
+      const { error } = await supabaseClient.storage.from(CERT_BUCKET).upload(path, obj.blob, { contentType: "image/jpeg", upsert: false });
+      return error ? null : path;
+    }
+    async function logCertReview(coach, oldStatus, newStatus, reason) {
+      if (!supabaseClient || !currentProfile) return;
+      const { error } = await supabaseClient.from(CERT_LOG_TABLE).insert({ coach_id: coach.id, reviewer_id: currentProfile.id, reviewer_email: currentProfile.email, old_status: oldStatus, new_status: newStatus, reason: reason || "" });
+      if (error) toast("Audit log error: " + error.message);
+    }
+
     async function submitCertificateUpload(e) {
       e.preventDefault();
-      const id = document.getElementById("cert-coach-select").value;
-      const c = COACH_DIRECTORY.find(x => x.id === id);
+      const vi = currentLang !== "en";
+      if (!currentProfile) return toast(vi ? "Vui lòng đăng nhập trước." : "Please log in first.");
+      const c = COACH_DIRECTORY.find(x => x.id === document.getElementById("cert-coach-select").value);
       if (!c) return;
+      const admin = certReviewerRole === "admin" && isAdminUser();
+      const own = currentProfile.role === "coach" && (currentProfile.email || "").toLowerCase() === c.email.toLowerCase();
+      if (!admin && !own) return toast(vi ? "Chỉ chính Coach này hoặc Admin mới nộp/duyệt được." : "Only this coach or an admin can submit or review.");
+      const oldStatus = c.certStatus || "pending";
+      const newStatus = admin ? document.getElementById("cert-status-select").value : "pending";
+      const reason = (document.getElementById("cert-reason-input")?.value || "").trim();
+      if (admin && newStatus === "review" && !reason) return toast(vi ? "Cần nhập lý do khi yêu cầu bổ sung hồ sơ." : "A reason is required when requesting more docs.");
       c.certTitle = document.getElementById("cert-title-input").value.trim();
       c.certIssuer = document.getElementById("cert-issuer-input").value.trim();
       c.certNumber = document.getElementById("cert-number-input").value.trim();
       c.issueDate = document.getElementById("cert-issue-date").value;
       c.expiryDate = document.getElementById("cert-expiry-date").value;
-      c.certStatus = certReviewerRole === "admin" ? document.getElementById("cert-status-select").value : "pending";
-      if (pendingCertUploadFileName) c.certFileName = pendingCertUploadFileName;
+      c.certStatus = newStatus;
       if (pendingCertUploadBlob) {
-        const uploaded = await uploadImageAndGetUrl(c.id, pendingCertUploadBlob);
-        c.avatarUrl = uploaded.url;
-      }
+        const path = await uploadCertPrivate(c.id, pendingCertUploadBlob);
+        if (path) c.certFileName = path; else toast(vi ? "Không tải được ảnh chứng chỉ (kiểm tra bucket coach-credentials)." : "Credential upload failed (check coach-credentials bucket).");
+      } else if (pendingCertUploadFileName) c.certFileName = pendingCertUploadFileName;
       saveCoachesToLocalStorage();
       await persistCoachToCloud(c);
+      await logCertReview(c, oldStatus, newStatus, reason);
       document.getElementById("cert-verify-modal").classList.add("hidden");
       renderCoachMarketplace();
       renderCompareTable();
-      toast(`Updated ${c.name}`);
+      toast(tr(`Đã cập nhật ${c.name}`, `Updated ${c.name}`));
     }
 
     function getCertBadgeHtml(status) {
@@ -1118,12 +1204,18 @@
       return `<span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 text-[10px] font-bold">${t("badgePending")}</span>`;
     }
 
+    const LEGAL = {
+      terms: { vi: ["Bản nháp — chờ luật sư rà soát trước khi thu tiền thật.", "1. Nền tảng kết nối Học viên với Coach đã nộp chứng chỉ; ProCoachMatch AI không trực tiếp cung cấp dịch vụ huấn luyện.", "2. Giáo án và thực đơn cuối cùng do Coach phê duyệt và chịu trách nhiệm; nội dung AI chỉ là bản nháp.", "3. Không thay thế tư vấn y tế. Người có bệnh lý hoặc chấn thương cần hỏi bác sĩ trước khi tập.", "4. Học phí thanh toán qua nền tảng theo mức niêm yết; phí kết nối 15% tháng đầu trừ vào phần Coach nhận, từ tháng 2 là 0%.", "5. Chứng chỉ giả hoặc sai lệch sẽ bị gỡ huy hiệu và khóa hồ sơ Coach."],
+              en: ["Draft — pending legal review before live billing.", "1. The platform connects clients with coaches who submit credentials; ProCoachMatch AI does not itself provide coaching.", "2. Final training and meal plans are approved by, and the responsibility of, the Coach; AI output is a draft only.", "3. Not medical advice. Anyone with a condition or injury should consult a doctor first.", "4. Tuition is paid via the platform at the listed price; the 15% first-month fee is deducted from the Coach's payout, 0% from month 2.", "5. False credentials lead to badge removal and account suspension."] },
+      privacy: { vi: ["Bản nháp — chờ luật sư rà soát (tham chiếu Nghị định 13/2023/NĐ-CP).", "• Dữ liệu thu thập: tài khoản, thể trạng, chấn thương/lưu ý, nhật ký tập, thực đơn, tin nhắn, tài liệu chứng chỉ của Coach.", "• Dữ liệu sức khỏe/thể trạng là dữ liệu nhạy cảm: chỉ xử lý khi có sự đồng ý rõ ràng của bạn và chỉ chia sẻ với Coach bạn chọn.", "• Tài liệu chứng chỉ lưu ở kho riêng tư, chỉ người duyệt được xem; số hiệu được che khi hiển thị công khai.", "• Quyền của bạn: truy cập, chỉnh sửa, xóa dữ liệu và rút lại đồng ý qua support@procoachmatch.ai."],
+                en: ["Draft — pending legal review (Decree 13/2023/ND-CP).", "• Data collected: account, fitness profile, injuries/notes, workout logs, meals, messages, coach credential documents.", "• Health/fitness data is sensitive: processed only with your explicit consent and shared only with the Coach you choose.", "• Credential documents are stored privately and visible only to reviewers; IDs are masked in public view.", "• Your rights: access, correct, delete and withdraw consent via support@procoachmatch.ai."] },
+      refund: { vi: ["Bản nháp — chờ luật sư rà soát.", "• Tuần tập thử 7 ngày: 299.000đ.", "• Hoàn 100% trong 72 giờ nếu Coach không phản hồi trong 24 giờ hoặc phạm vi dịch vụ không đúng mô tả.", "• Ngoài các trường hợp trên, yêu cầu hoàn tiền được xem xét riêng. Thời hạn xử lý sẽ được ghi rõ sau khi luật sư rà soát."],
+                en: ["Draft — pending legal review.", "• 7-day trial week: 299,000đ.", "• 100% refund within 72h if the Coach is unresponsive for 24h or the scope does not match the listing.", "• Other requests are reviewed case by case. Processing time will be stated after legal review."] }
+    };
     function openLegalModal(type) {
-      const titleEl = document.getElementById("legal-modal-title");
-      const bodyEl = document.getElementById("legal-modal-body");
-      if (type === "terms") { titleEl.textContent = t("ftTerms"); bodyEl.innerHTML = `<p>1. Platform connecting trainees with verified Coaches.</p><p>2. Coaches approve all final training and meal plans.</p>`; }
-      else if (type === "privacy") { titleEl.textContent = t("ftPrivacy"); bodyEl.innerHTML = `<p>Personal fitness data is shared strictly between client and chosen Coach (Decree 13/2023/ND-CP).</p>`; }
-      else { titleEl.textContent = t("ftRefund"); bodyEl.innerHTML = `<p>100% refund within 72h if coach is inactive >24h or scope mismatches.</p>`; }
+      const key = LEGAL[type] ? type : "refund";
+      document.getElementById("legal-modal-title").textContent = t(key === "terms" ? "ftTerms" : key === "privacy" ? "ftPrivacy" : "ftRefund");
+      document.getElementById("legal-modal-body").innerHTML = LEGAL[key][currentLang === "en" ? "en" : "vi"].map(p => `<p>${esc(p)}</p>`).join("");
       document.getElementById("legal-modal").classList.remove("hidden");
     }
 
@@ -1142,7 +1234,7 @@
 
     function toggleCompareCoach(id) {
       if (compareCoachIds.includes(id)) compareCoachIds = compareCoachIds.filter(x => x !== id);
-      else { if (compareCoachIds.length >= 3) return toast("Max 3 coaches."); compareCoachIds.push(id); }
+      else { if (compareCoachIds.length >= 3) return toast(tr("Chỉ so sánh tối đa 3 Coach.", "Max 3 coaches.")); compareCoachIds.push(id); }
       document.getElementById("compare-count").textContent = String(compareCoachIds.length);
       renderCoachMarketplace();
       renderCompareTable();
@@ -1179,7 +1271,7 @@
                     ? `<img src="${esc(c.avatarUrl)}" alt="${esc(c.name)}" class="w-full h-full object-cover rounded-lg" />`
                     : `<span class="text-xs font-bold text-white leading-snug">${esc(c.name)}</span>
                        <span class="text-[10px] text-zinc-400 mt-0.5">${esc(loc(c.tierLabel))}</span>
-                       <span class="text-[10px] text-[#d4ff00] mt-1.5">${t("cardDragDrop")}</span>`
+                       <span class="text-[10px] text-[#d4ff00] mt-1.5">${canEditCoach(c) ? t("cardDragDrop") : ""}</span>`
                   }
                 </div>
                 <div class="col-span-7 flex flex-col justify-between space-y-1.5">
@@ -1194,7 +1286,7 @@
                     <p class="text-[11px] text-zinc-300 mt-1">${t("cardCert")} <span>${esc(loc(c.certTitle))}</span></p>
                     <p class="text-[10px] text-zinc-400 mt-0.5">${t("cardIssuer")} ${esc(c.certIssuer || "—")} • ${t("cardCode")} <span class="font-mono">${esc(maskCertNumber(c.certNumber))}</span></p>
                   </div>
-                  <button type="button" onclick="triggerCoachPhotoUpload('${c.id}', event)" class="w-full py-1 rounded-lg bg-[#18181d] hover:bg-zinc-800 border border-zinc-700 text-[10px] text-zinc-200 font-semibold cursor-pointer">
+                  <button type="button" onclick="triggerCoachPhotoUpload('${c.id}', event)" style="${canEditCoach(c) ? '' : 'display:none'}" class="w-full py-1 rounded-lg bg-[#18181d] hover:bg-zinc-800 border border-zinc-700 text-[10px] text-zinc-200 font-semibold cursor-pointer">
                     ${c.avatarUrl ? t("cardChangePhoto") : t("cardAddPhoto")}
                   </button>
                 </div>
@@ -1229,7 +1321,7 @@
       preselectedCoachEmail = coachEmail;
       openAuthModal("signup", "client");
       const pill = document.getElementById("selected-coach-pill");
-      pill.textContent = (isTrial ? "Trial: " : "Monthly: ") + coachName;
+      pill.textContent = (isTrial ? tr("Tuần tập thử: ", "Trial: ") : tr("Gói tháng: ", "Monthly: ")) + coachName;
       pill.classList.remove("hidden");
       ["auth-coach-select", "auth-coach-email", "oauth-coach-select", "oauth-coach-email"].forEach(id => { const el = document.getElementById(id); if (el) el.value = coachEmail; });
     }
@@ -1267,13 +1359,13 @@
       const email = document.getElementById("forgot-email-input").value.trim().toLowerCase();
       if (!email || (!supabaseClient && !initSupabase())) return;
       const { error } = await supabaseClient.auth.resetPasswordForEmail(email, { redirectTo: window.location.origin });
-      document.getElementById("auth-message").textContent = error ? error.message : "Reset link sent to " + email;
+      document.getElementById("auth-message").textContent = error ? authErr(error.message) : tr("Đã gửi liên kết đặt lại tới ", "Reset link sent to ") + email;
     }
     function cancelResetPasswordScreen() { isPasswordRecoveryFlow = false; document.getElementById("reset-password-screen").classList.add("hidden"); document.getElementById("marketplace-landing").classList.remove("hidden"); }
     async function submitNewPassword(e) {
       e.preventDefault();
       const pw1 = document.getElementById("new-reset-password").value, pw2 = document.getElementById("confirm-reset-password").value;
-      if (pw1.length < 8 || pw1 !== pw2) return toast("Password mismatch.");
+      if (pw1.length < 8 || pw1 !== pw2) return toast(tr("Mật khẩu không khớp hoặc dưới 8 ký tự.", "Password mismatch."));
       const { error } = await supabaseClient.auth.updateUser({ password: pw1 });
       if (error) return toast(error.message);
       isPasswordRecoveryFlow = false; document.getElementById("reset-password-screen").classList.add("hidden");
@@ -1288,19 +1380,20 @@
       const msgEl = document.getElementById("auth-message");
       try {
         if (authMode === "signup") {
+          if (!document.getElementById("auth-consent")?.checked) { msgEl.textContent = currentLang === "en" ? "Please tick the consent box to sign up." : "Vui lòng đồng ý xử lý dữ liệu để đăng ký."; return; }
           const fullName = document.getElementById("auth-name").value.trim() || email.split("@")[0];
           const role = document.querySelector('input[name="reg-role"]:checked')?.value || "client";
           const pickedCoach = (document.getElementById("auth-coach-email").value.trim() || document.getElementById("auth-coach-select").value || preselectedCoachEmail || "").toLowerCase();
           const { data, error } = await supabaseClient.auth.signUp({ email, password, options: { emailRedirectTo: window.location.origin, data: { full_name: fullName, role, coach_email: role === "client" ? pickedCoach : "" } } });
           if (error) throw error;
           if (data.session) await bootstrapSession(data.session.user);
-          else msgEl.textContent = "Verification email sent!";
+          else msgEl.textContent = tr("Đã gửi email xác minh, vui lòng kiểm tra hộp thư.", "Verification email sent!");
         } else {
           const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
           if (error) throw error;
           await bootstrapSession(data.user);
         }
-      } catch (err) { msgEl.textContent = err.message; }
+      } catch (err) { msgEl.textContent = authErr(err.message); }
     }
 
     async function signInWithGoogleOAuth() {
@@ -1312,6 +1405,7 @@
 
     async function completeOAuthOnboarding(e) {
       e.preventDefault();
+      if (!document.getElementById("oauth-consent")?.checked) return toast(tr("Vui lòng đồng ý xử lý dữ liệu để tiếp tục.", "Please tick the consent box to continue."));
       const role = document.querySelector('input[name="oauth-role"]:checked')?.value || "client";
       const fullName = document.getElementById("oauth-fullname").value.trim() || currentUser.email.split("@")[0];
       const pickedCoach = (document.getElementById("oauth-coach-email").value.trim() || document.getElementById("oauth-coach-select").value || "").toLowerCase();
@@ -1323,7 +1417,7 @@
     async function handleSignOut() {
       if (chatChannel && supabaseClient) supabaseClient.removeChannel(chatChannel);
       if (supabaseClient) await supabaseClient.auth.signOut();
-      currentUser = null; currentProfile = null;
+      currentUser = null; currentProfile = null; renderCoachMarketplace();
       document.getElementById("app-shell").classList.add("hidden");
       document.getElementById("marketplace-landing").classList.remove("hidden");
     }
@@ -1407,16 +1501,16 @@
       await loadMessagesForActiveClient();
     }
 
-    function addWorkoutRow() { activeWorkspace.programs[selectedMuscle].push({ name: "Exercise", setsLog: [{ setNo: 1, weight: "", reps: "10", done: false }] }); renderWorkspace(); }
+    function addWorkoutRow() { activeWorkspace.programs[selectedMuscle].push({ name: tr("Bài tập mới", "Exercise"), setsLog: [{ setNo: 1, weight: "", reps: "10", done: false }] }); renderWorkspace(); }
     function addSetToExercise(exIdx) { const ex = activeWorkspace.programs[selectedMuscle][exIdx]; ex.setsLog.push({ setNo: ex.setsLog.length + 1, weight: "", reps: "10", done: false }); renderWorkspace(); }
     function updateSetLog(exIdx, setIdx, field, val) { activeWorkspace.programs[selectedMuscle][exIdx].setsLog[setIdx][field] = val; renderWorkspace(); }
     function editWorkoutMeta(i, f, v) { activeWorkspace.programs[selectedMuscle][i][f] = v; }
-    function addMealRow() { activeWorkspace.meals.push({ slot: "Meal", food: "", p: 0, c: 0, f: 0, doneDates: [] }); renderWorkspace(); }
+    function addMealRow() { activeWorkspace.meals.push({ slot: tr("Bữa mới", "Meal"), food: "", p: 0, c: 0, f: 0, doneDates: [] }); renderWorkspace(); }
     function editMeal(i, f, v) { activeWorkspace.meals[i][f] = (f === "p" || f === "c" || f === "f") ? (parseFloat(v) || 0) : v; renderWorkspace(); }
     function toggleMealDone(idx) { const m = activeWorkspace.meals[idx]; m.doneDates = m.doneDates || []; const t = todayKey(); const p = m.doneDates.indexOf(t); if (p >= 0) m.doneDates.splice(p, 1); else m.doneDates.push(t); renderWorkspace(); }
 
     function renderWorkspace() {
-      const cProf = activeWorkspace.clientProfile || { full_name: "Client", email: "" };
+      const cProf = activeWorkspace.clientProfile || { full_name: tr("Học viên", "Client"), email: "" };
       document.getElementById("ws-title-name").textContent = cProf.full_name;
       document.getElementById("ws-meta-line").textContent = cProf.email;
       document.getElementById("muscle-pills").innerHTML = MUSCLE_GROUPS.map(g => `<button onclick="selectedMuscle='${esc(g)}';renderWorkspace();" class="px-2.5 py-1.5 rounded text-xs font-bold cursor-pointer ${selectedMuscle === g ? 'bg-[#d4ff00] text-black' : 'bg-[#0a0a0c] text-zinc-400 border border-zinc-800'}">${esc(g)}</button>`).join("");
@@ -1440,13 +1534,15 @@
         const kcal = Math.round((m.p * 4) + (m.c * 4) + (m.f * 9)); totKcal += kcal;
         return `<tr><td class="excel-cell text-center"><input type="checkbox" ${m.doneDates?.includes(today) ? "checked" : ""} onchange="toggleMealDone(${i})" /></td><td class="excel-cell"><input value="${esc(m.slot)}" onchange="editMeal(${i},'slot',this.value)" class="w-full bg-transparent text-white" /></td><td class="excel-cell"><input value="${esc(m.food)}" onchange="editMeal(${i},'food',this.value)" class="w-full bg-transparent text-zinc-200" /></td><td class="excel-cell"><input type="number" value="${m.p}" onchange="editMeal(${i},'p',this.value)" class="w-full bg-transparent text-center text-white" /></td><td class="excel-cell"><input type="number" value="${m.c}" onchange="editMeal(${i},'c',this.value)" class="w-full bg-transparent text-center text-zinc-300" /></td><td class="excel-cell"><input type="number" value="${m.f}" onchange="editMeal(${i},'f',this.value)" class="w-full bg-transparent text-center text-zinc-400" /></td><td class="excel-cell text-center text-[#d4ff00] font-bold">${kcal}</td></tr>`;
       }).join("");
-      document.getElementById("macro-summary-line").textContent = `Total: ${totKcal} kcal`;
+      document.getElementById("macro-summary-line").textContent = (currentLang === "en" ? "Total: " : "Tổng: ") + totKcal + " kcal";
+      applyStaticTranslations();
     }
 
     async function saveCurrentWorkspaceToCloud() {
-      if (!supabaseClient || !selectedClientId) return;
+      if (!selectedClientId) return toast(currentLang === "en" ? "Demo mode: data is not saved." : "Chế độ demo: dữ liệu không được lưu.");
+      if (!supabaseClient) return;
       await supabaseClient.from("client_workspaces").upsert({ client_id: selectedClientId, coach_email: activeWorkspace.clientProfile.coach_email || "", programs: activeWorkspace.programs, meals: activeWorkspace.meals, updated_at: new Date().toISOString() });
-      toast("Saved!");
+      toast(tr("Đã lưu!", "Saved!"));
     }
 
     function switchSubTab(tab) {
@@ -1464,10 +1560,38 @@
       document.getElementById("chat-feed").innerHTML = chatMessages.map(m => `<div class="text-xs p-2 rounded bg-[#18181d]"><strong class="text-[#d4ff00]">${esc(m.sender_name)}:</strong> ${esc(m.content)}</div>`).join("");
     }
 
+    function renderChatFeed() {
+      document.getElementById("chat-count-pill").textContent = String(chatMessages.length);
+      document.getElementById("chat-feed").innerHTML = chatMessages.map(m => `<div class="text-xs p-2 rounded bg-[#18181d]"><strong class="text-[#d4ff00]">${esc(m.sender_name)}:</strong> ${esc(m.content)}</div>`).join("");
+    }
+    function openDemoWorkspace() {
+      const programs = {}; MUSCLE_GROUPS.forEach(g => programs[g] = []);
+      const s = (w, r, d) => ({ weight: w, reps: r, done: d });
+      const mk = (name, arr) => ({ name, setsLog: arr.map((x, i) => ({ setNo: i + 1, ...x })) });
+      programs["NGỰC (v1)"] = [mk("Bench Press", [s("60", "10", true), s("65", "8", true), s("70", "6", false)]), mk("Incline Dumbbell Press", [s("22", "10", true), s("24", "8", false)])];
+      programs["LƯNG"] = [mk("Lat Pulldown", [s("50", "12", true), s("55", "10", false)])];
+      currentProfile = { id: null, role: "client", full_name: "Học viên mẫu (Demo)", email: "demo@procoachmatch.ai", coach_email: "" };
+      selectedClientId = null; selectedMuscle = "NGỰC (v1)";
+      activeWorkspace = { clientProfile: currentProfile, programs, supps: [], checkins: [], meals: [
+        { slot: "Bữa 1 (07:30)", food: "150g ức gà + 180g cơm trắng + 100g bông cải xanh", p: 42, c: 55, f: 5, doneDates: [] },
+        { slot: "Bữa 2 (13:00)", food: "150g thịt bò nạc + 200g khoai lang luộc", p: 38, c: 48, f: 8, doneDates: [] }] };
+      chatMessages = [{ sender_name: "Coach Liêm", content: "Chào bạn! Tuần này mình tăng nhẹ mức tạ ở bài Bench Press nhé." }, { sender_name: "Học viên mẫu", content: "Dạ em nhận rồi, em sẽ ghi lại từng set ạ." }];
+      document.getElementById("marketplace-landing").classList.add("hidden");
+      document.getElementById("auth-screen").classList.add("hidden");
+      document.getElementById("app-shell").classList.remove("hidden");
+      document.getElementById("user-email-label").textContent = "Demo";
+      const badge = document.getElementById("role-badge"); badge.textContent = "DEMO";
+      badge.className = "px-2.5 py-0.5 rounded text-[10px] font-bold uppercase bg-[#d4ff00]/15 text-[#d4ff00]";
+      document.getElementById("coach-sidebar").classList.add("hidden");
+      document.getElementById("main-workspace-col").className = "lg:col-span-12 space-y-5";
+      renderWorkspace(); renderChatFeed(); switchSubTab("workout");
+    }
+
     async function sendChatMessage(e) {
       e.preventDefault();
       const inp = document.getElementById("chat-input"); const text = inp.value.trim();
       if (!text) return;
+      if (!selectedClientId) { chatMessages.push({ sender_name: currentProfile?.full_name || "Demo", content: text }); inp.value = ""; renderChatFeed(); return; }
       await supabaseClient.from("coaching_messages").insert({ client_id: selectedClientId, coach_email: activeWorkspace.clientProfile.coach_email || "", sender_id: currentProfile.id, sender_role: currentProfile.role, sender_name: currentProfile.full_name, content: text });
       inp.value = ""; await loadMessagesForActiveClient();
     }
