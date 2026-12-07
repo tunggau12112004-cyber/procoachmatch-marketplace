@@ -11,7 +11,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="ProCoachMatch" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black" />
-  <title>ProCoachMatch AI — Unified Fitness Coaching Ecosystem</title>
+  <title>ProCoachMatch AI v5.0 — Unified Fitness Coaching Ecosystem</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -843,7 +843,17 @@
     const CERT_LOG_TABLE = "cert_reviews";
     const COACH_TABLE = "coach_directory";
     const MUSCLE_GROUPS = ["NGỰC (v1)", "NGỰC (v2)", "LƯNG", "VAI", "TAY", "BỤNG", "ĐÙI TRƯỚC", "ĐÙI SAU", "CARDIO"];
-    const COACH_STORAGE_KEY = "procoachmatch_coaches_v4_2";
+        window.PCM_RELEASE = {
+      version: "5.0.0",
+      codename: "Unified Core",
+      releaseDate: "2026-12-07",
+      aiTiers: {
+        live: ["Vietnamese Meal Swap", "Meal Photo Scan", "Weekly Check-in Summary", "Coach AI Draft Studio"],
+        demo: ["Home Smart Tip", "Equivalent Exercise Swap"],
+        planned: ["Multi-Expert Case Synthesis"]
+      }
+    };
+    const COACH_STORAGE_KEY = "procoachmatch_coaches_v5_0";
     const LANG_STORAGE_KEY = "procoachmatch_lang";
     const MAX_CERT_BYTES = 5 * 1024 * 1024;
 
@@ -874,7 +884,7 @@
         lblInjury: "Chấn thương / Lưu ý",
         matchStep: "Bước 2 • Huy hiệu chứng chỉ & Điểm tương thích",
         matchSample: "Hồ sơ Coach mẫu để minh họa",
-        matchHeading: "6 Coach đề xuất cho bạn",
+        matchHeading: "10 Coach & Chuyên gia đề xuất",
         btnCertSub: "Nộp & Duyệt chứng chỉ",
         btnCompareText: "So sánh Coach đã chọn",
         compareTitle: "Bảng so sánh trực diện các Coach đã chọn",
@@ -944,7 +954,7 @@
         lblInjury: "Injuries / Notes",
         matchStep: "Step 2 • Credential Badges & Compatibility Score",
         matchSample: "Sample coach profiles for demo",
-        matchHeading: "6 Recommended Coaches For You",
+        matchHeading: "10 Recommended Coaches & Specialists",
         btnCertSub: "Credential Review",
         btnCompareText: "Compare Selected Coaches",
         compareTitle: "Side-by-Side Coach Comparison",
@@ -1142,6 +1152,106 @@
         rating: "4.9 (64)",
         proof: { vi: "Phù hợp người mới 0–3 tháng làm quen tạ, giảm mỡ an toàn và cải thiện tư thế.", en: "Ideal for 0–3 month beginners building safe lifting habits and posture." },
         desc: { vi: "Đồng hành người mới bắt đầu xây nền tảng vận động an toàn, dễ theo trên lịch bận rộn.", en: "Beginner-friendly strength foundations and sustainable fat loss for busy schedules." }
+      },
+      {
+        id: "coach_thao_vy",
+        name: "Nguyễn Thảo Vy",
+        email: "thaovy.nutrition@gmail.com",
+        tierLabel: { vi: "Dinh dưỡng & Ăn chay / Cơm văn phòng", en: "Nutrition, Vegetarian & Busy Office" },
+        achievements: { vi: "Chứng chỉ Dinh dưỡng Precision Nutrition PN1 • ACE-CPT", en: "Precision Nutrition PN1 • ACE-CPT" },
+        certTitle: { vi: "Chứng chỉ Dinh dưỡng Thể thao PN1 & HLV Cá nhân ACE", en: "Precision Nutrition Level 1 & ACE-CPT" },
+        certIssuer: "Precision Nutrition & ACE",
+        certNumber: "PN1-VN-2024-8821",
+        issueDate: "2024-03-15",
+        expiryDate: "2028-03-15",
+        certStatus: "verified",
+        certFileName: "private-credential.jpg",
+        avatarUrl: "",
+        tier: "beginner",
+        goals: ["recomp", "general_health", "hypertrophy"],
+        priceText: { vi: "1.800.000đ / tháng", en: "1,800,000đ / mo" },
+        trialText: { vi: "Tuần tập thử: 299.000đ", en: "Trial Week: 299,000đ" },
+        budgetBand: "low",
+        slotsLeft: 4,
+        responseTime: "< 30m",
+        rating: "5.0 (52)",
+        proof: { vi: "Thiết kế thực đơn cơm nhà, ăn ngoài văn phòng, ăn chay & ngân sách tiết kiệm dưới 80k/ngày.", en: "Practical home-cooked, eat-out, vegetarian & budget-friendly meal plans." },
+        desc: { vi: "Chuyên giảm mỡ & tăng cơ cho người bận rộn ít nấu ăn, ăn ngoài thường xuyên hoặc ăn chay thuần thực vật.", en: "Fat loss & lean muscle coaching for busy non-cooks, eat-out routines, and vegetarian diets." }
+      },
+      {
+        id: "coach_quoc_khanh",
+        name: "Đặng Quốc Khánh",
+        email: "quockhanh.homefit@gmail.com",
+        tierLabel: { vi: "Tập tại nhà & Lịch làm ca", en: "Home Workout & Shift Schedule" },
+        achievements: { vi: "Chứng chỉ NSCA-CPT • Chuyên gia Kháng lực Tại nhà", en: "NSCA-CPT • Home & Bodyweight Conditioning" },
+        certTitle: { vi: "Chứng chỉ HLV Cá nhân NSCA-CPT & Tập luyện Linh hoạt", en: "NSCA-CPT & Flexible Home Conditioning" },
+        certIssuer: "NSCA",
+        certNumber: "NSCA-2024-6190",
+        issueDate: "2024-06-01",
+        expiryDate: "2028-06-01",
+        certStatus: "verified",
+        certFileName: "private-credential.jpg",
+        avatarUrl: "",
+        tier: "beginner",
+        goals: ["general_health", "recomp", "hypertrophy"],
+        priceText: { vi: "1.500.000đ / tháng", en: "1,500,000đ / mo" },
+        trialText: { vi: "Tuần tập thử: 299.000đ", en: "Trial Week: 299,000đ" },
+        budgetBand: "low",
+        slotsLeft: 6,
+        responseTime: "< 25m",
+        rating: "4.9 (46)",
+        proof: { vi: "Giáo án tối ưu 30–45 phút tại nhà/tạ đơn cho người làm ca kíp, ngủ ít hoặc chưa từng tập.", en: "30–45 min home/dumbbell plans tailored for shift workers and sleep-constrained schedules." },
+        desc: { vi: "Huấn luyện linh hoạt tại nhà hoặc phòng gym nhỏ, điều chỉnh khối lượng theo giấc ngủ và giờ làm ca không cố định.", en: "Flexible home or minimal-equipment coaching adapted to irregular shifts and recovery capacity." }
+      },
+      {
+        id: "coach_minh_quan",
+        name: "Lê Minh Quân",
+        email: "minhquan.endurance@gmail.com",
+        tierLabel: { vi: "Cardio, Chạy bộ & Giảm mỡ", en: "Cardio, Running & Fat Loss" },
+        achievements: { vi: "Chứng chỉ UESCA Running Coach • ACSM Exercise Physiologist", en: "UESCA Running Coach • ACSM Exercise Physiologist" },
+        certTitle: { vi: "Chứng chỉ Huấn luyện Chạy bộ UESCA & Sinh lý Vận động ACSM", en: "UESCA Running Coach & ACSM Exercise Physiology" },
+        certIssuer: "UESCA & ACSM",
+        certNumber: "ACSM-2023-3305",
+        issueDate: "2023-08-20",
+        expiryDate: "2027-08-20",
+        certStatus: "verified",
+        certFileName: "private-credential.jpg",
+        avatarUrl: "",
+        tier: "intermediate",
+        goals: ["recomp", "general_health"],
+        priceText: { vi: "2.400.000đ / tháng", en: "2,400,000đ / mo" },
+        trialText: { vi: "Tuần tập thử: 299.000đ", en: "Trial Week: 299,000đ" },
+        budgetBand: "mid",
+        slotsLeft: 4,
+        responseTime: "< 35m",
+        rating: "4.9 (39)",
+        proof: { vi: "Phân tích dữ liệu nhịp tim, số bước/ngày, kết hợp chạy bộ & kháng lực để giảm mỡ bền vững.", en: "Data-driven heart-rate, daily step & hybrid cardio-strength programming." },
+        desc: { vi: "Chuyên kết hợp Cardio, chạy bộ, lớp nhóm thể thao và tạ nền tảng theo biểu đồ dữ liệu chi tiết.", en: "Data-driven hybrid cardio, running, group-sport conditioning, and sustainable fat loss." }
+      },
+      {
+        id: "coach_gia_bao",
+        name: "Phạm Gia Bảo",
+        email: "giabao.rehab@gmail.com",
+        tierLabel: { vi: "Phục hồi & Hiệu chỉnh tư thế", en: "Rehab & Corrective Specialist" },
+        achievements: { vi: "Thạc sĩ Y học Thể thao • Chứng chỉ NASM-CES", en: "M.Sc. Sports Medicine • NASM-CES" },
+        certTitle: { vi: "Thạc sĩ Y học Thể thao & Chuyên gia Hiệu chỉnh Vận động NASM-CES", en: "M.Sc. Sports Medicine & NASM Corrective Exercise" },
+        certIssuer: "NASM & Sports Medicine Board",
+        certNumber: "CES-VN-2023-9012",
+        issueDate: "2023-04-10",
+        expiryDate: "2028-04-10",
+        certStatus: "verified",
+        certFileName: "private-credential.jpg",
+        avatarUrl: "",
+        tier: "intermediate",
+        goals: ["general_health", "recomp"],
+        priceText: { vi: "3.000.000đ / tháng", en: "3,000,000đ / mo" },
+        trialText: { vi: "Tuần tập thử: 299.000đ", en: "Trial Week: 299,000đ" },
+        budgetBand: "mid",
+        slotsLeft: 3,
+        responseTime: "< 40m",
+        rating: "5.0 (44)",
+        proof: { vi: "Giảm đau lưng cổ vai gáy dân văn phòng, phục hồi sau chấn thương & phối hợp chuyên gia.", en: "Office posture relief, injury-safe progression & interdisciplinary case support." },
+        desc: { vi: "Chuyên phục hồi vận động, tập an toàn cho người có tiền sử chấn thương lưng/gối/vai và lao động thể lực.", en: "Corrective exercise and injury-safe programming for back/knee/shoulder issues and physical jobs." }
       }
     ];
 
@@ -1602,15 +1712,46 @@
       const cat=m.bmi<18.5?(currentLang==='en'?'Below reference range':'Thấp hơn ngưỡng tham chiếu'):m.bmi<25?(currentLang==='en'?'Reference range':'Trong ngưỡng tham chiếu'):m.bmi<30?(currentLang==='en'?'Above reference range':'Cao hơn ngưỡng tham chiếu'):(currentLang==='en'?'High range':'Ngưỡng cao');
       put('client-bmi-label',cat);
     }
+    async function syncClientAssessmentToCloud(profile) {
+      if (!supabaseClient || !currentUser?.id) return false;
+      try {
+        const metrics = calculateClientMetrics(profile);
+        const payload = profile.shareConsent
+          ? { ...profile, metrics, updated_at: new Date().toISOString() }
+          : { shareConsent: false, revoked_at: new Date().toISOString() };
+        const { error } = await supabaseClient
+          .from("profiles")
+          .update({ fitness_assessment: payload })
+          .eq("id", currentUser.id);
+        return !error;
+      } catch (_) {
+        return false;
+      }
+    }
     function saveClientAssessment(refresh=false) {
-      const profile=getClientAssessment();
-      try { localStorage.setItem(CLIENT_ASSESSMENT_KEY,JSON.stringify(profile)); } catch(e) {}
-      profile.shareConsent = !!document.getElementById('client-share-consent')?.checked;
-      window.PROCOACH_CLIENT_ASSESSMENT=profile;
+      const profile = getClientAssessment();
+      const consentChecked = !!document.getElementById('client-share-consent')?.checked;
+      profile.shareConsent = consentChecked;
+      profile.matchConsent = consentChecked;
+      profile.updatedAt = new Date().toISOString();
+      try { localStorage.setItem(CLIENT_ASSESSMENT_KEY, JSON.stringify(profile)); } catch(e) {}
+      window.PROCOACH_CLIENT_ASSESSMENT = consentChecked ? profile : null;
       renderClientMetrics();
-      const status=document.getElementById('client-profile-save-status');
-      if(status) status.textContent=currentLang==='en'?'Profile saved on this device (demo).':'Đã lưu hồ sơ trên thiết bị này (bản demo).';
-      if(refresh){renderCoachMarketplace();renderCompareTable();}
+      const status = document.getElementById('client-profile-save-status');
+      if (currentUser?.id && supabaseClient) {
+        syncClientAssessmentToCloud(profile).then(ok => {
+          if (status) {
+            status.textContent = ok
+              ? (currentLang === 'en' ? 'Profile & consent synced to your Cloud account.' : 'Đã đồng bộ hồ sơ & quyền chia sẻ lên tài khoản Cloud.')
+              : (currentLang === 'en' ? 'Saved on this device (Cloud column pending).' : 'Đã lưu trên thiết bị này (chờ cột Cloud).');
+          }
+        });
+      } else if (status) {
+        status.textContent = currentLang === 'en'
+          ? (consentChecked ? 'Profile & consent saved on this device.' : 'Saved locally (sharing consent is OFF).')
+          : (consentChecked ? 'Đã lưu hồ sơ & quyền cá nhân hóa trên thiết bị này.' : 'Đã lưu trên thiết bị (đang TẮT quyền chia sẻ dữ liệu).');
+      }
+      if (refresh) { renderCoachMarketplace(); renderCompareTable(); }
       return profile;
     }
     function clearClientAssessment() {
@@ -1618,34 +1759,204 @@
       const consent=document.getElementById('client-share-consent'); if(consent) consent.checked=false;
       try { localStorage.removeItem(CLIENT_ASSESSMENT_KEY); } catch(e) {}
       window.PROCOACH_CLIENT_ASSESSMENT=null; renderClientMetrics(); renderCoachMarketplace(); renderCompareTable();
+      if (currentUser?.id && supabaseClient) syncClientAssessmentToCloud({ shareConsent: false });
       const status=document.getElementById('client-profile-save-status'); if(status)status.textContent=currentLang==='en'?'Local assessment data cleared.':'Đã xóa dữ liệu đánh giá trên thiết bị này.';
     }
     function loadClientAssessment() {
-      try { const p=JSON.parse(localStorage.getItem(CLIENT_ASSESSMENT_KEY)||'null'); if(p) { CLIENT_ASSESSMENT_IDS.forEach(id=>{const key=id.replace('client-','').replace(/-([a-z])/g,(_,c)=>c.toUpperCase());const el=document.getElementById(id);if(el && p[key]!==undefined)el.value=p[key];}); const consent=document.getElementById('client-share-consent');if(consent)consent.checked=!!p.shareConsent; } } catch(e) {}
-      CLIENT_ASSESSMENT_IDS.forEach(id=>{const el=document.getElementById(id);if(el){el.addEventListener('input',renderClientMetrics);el.addEventListener('change',()=>{renderClientMetrics();saveClientAssessment(false);});}});
+      try {
+        const p = JSON.parse(localStorage.getItem(CLIENT_ASSESSMENT_KEY) || 'null');
+        if (p) {
+          CLIENT_ASSESSMENT_IDS.forEach(id => {
+            const key = id.replace('client-','').replace(/-([a-z])/g,(_,c)=>c.toUpperCase());
+            const el = document.getElementById(id);
+            if (el && p[key] !== undefined) el.value = p[key];
+          });
+          const consent = document.getElementById('client-share-consent');
+          if (consent) consent.checked = !!(p.shareConsent ?? p.matchConsent);
+        }
+      } catch(e) {}
+      CLIENT_ASSESSMENT_IDS.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.addEventListener('input', renderClientMetrics);
+          el.addEventListener('change', () => { renderClientMetrics(); saveClientAssessment(false); });
+        }
+      });
+      const consentEl = document.getElementById('client-share-consent');
+      if (consentEl) {
+        consentEl.addEventListener('change', () => saveClientAssessment(true));
+      }
       renderClientMetrics();
     }
     document.addEventListener('DOMContentLoaded',loadClientAssessment);
 
-    function computeMatchScore(coach) {
+    function computeSmartMatchBreakdown(coach) {
       const exp = document.getElementById("intake-exp")?.value || "intermediate";
+      const monthsInput = Number(document.getElementById("intake-months")?.value);
+      const months = Number.isFinite(monthsInput) ? monthsInput : (exp === "never" ? 0 : exp === "beginner" ? 1 : exp === "competitor" ? 24 : 8);
       const goal = document.getElementById("intake-goal")?.value || "hypertrophy";
       const budget = document.getElementById("intake-budget")?.value || "mid";
+      const scheduleTxt = (document.getElementById("intake-schedule")?.value || "").toLowerCase();
+      const equipTxt = (document.getElementById("intake-equipment")?.value || "").toLowerCase();
+      const injuryTxt = (document.getElementById("intake-injury")?.value || "").toLowerCase();
+
       const profile = getClientAssessment();
       const useLifestyle = !!profile.matchConsent;
-      let score = 48;
+      const vi = currentLang !== "en";
+      const blob = [
+        coach.name, coach.location, coach.modes, coach.tier,
+        loc(coach.tierLabel), loc(coach.achievements), loc(coach.certTitle),
+        loc(coach.desc), loc(coach.proof), coach.bioFull, (coach.specialties || []).join(" ")
+      ].join(" ").toLowerCase();
+
       const reasons = [];
-      if (coach.tier === exp) { score += 12; reasons.push(currentLang === "en" ? "Experience match" : "Khớp trình độ"); }
-      if ((coach.goals || []).includes(goal)) { score += 14; reasons.push(currentLang === "en" ? "Goal specialization" : "Đúng chuyên môn mục tiêu"); }
-      if (coach.budgetBand === budget) { score += 8; reasons.push(currentLang === "en" ? "Budget fit" : "Vừa ngân sách"); }
-      const text = [coach.desc, coach.proof, coach.achievements, coach.tierLabel].map(v => typeof v === 'object' ? (v.vi || '') + ' ' + (v.en || '') : (v || '')).join(' ').toLowerCase();
-      if (useLifestyle && profile.trainingType && ((profile.trainingType === 'gym' && /gym|tạ|hypertrophy|bodybuilding|thể hình/.test(text)) || (profile.trainingType === 'cardio' && /cardio|running|chạy|conditioning/.test(text)) || (profile.trainingType === 'home' && /home|tại nhà|beginner|nền tảng/.test(text)))) { score += 5; reasons.push(currentLang === 'en' ? 'Training preference fit' : 'Khớp hình thức tập'); }
-      if (useLifestyle && profile.coachStyle === 'structured' && /period|phân kỳ|kỷ luật|structured|plan|kế hoạch/.test(text)) { score += 4; reasons.push(currentLang === 'en' ? 'Structured coaching fit' : 'Khớp phong cách kỷ luật'); }
-      if (useLifestyle && profile.coachStyle === 'supportive' && /beginner|new|người mới|đồng hành|support|nền tảng/.test(text)) { score += 4; reasons.push(currentLang === 'en' ? 'Supportive coaching fit' : 'Khớp phong cách đồng hành'); }
-      if (useLifestyle && profile.work === 'shift' && /flexible|linh hoạt|schedule|lịch/.test(text)) { score += 3; reasons.push(currentLang === 'en' ? 'Schedule flexibility' : 'Phù hợp lịch làm việc'); }
-      if (useLifestyle && profile.diet === 'highprotein' && /nutrition|dinh dưỡng|macro|protein/.test(text)) { score += 3; reasons.push(currentLang === 'en' ? 'Nutrition support fit' : 'Có chuyên môn dinh dưỡng'); }
-      if (!reasons.length) reasons.push(currentLang === "en" ? "Potential fit — review profile details" : "Có thể phù hợp — hãy xem hồ sơ chi tiết");
-      return { score: Math.min(98, score), reasonText: reasons.slice(0,4).join(" • ") };
+
+      // 1. Goal & Coach Specialization (25 pts)
+      let goalPts = 10;
+      const hasInjury = injuryTxt && !["không", "không có", "none", "no", ""].includes(injuryTxt.trim());
+      if (hasInjury && /rehab|phục hồi|ces|hiệu chỉnh|y học/.test(blob)) {
+        goalPts = 25;
+        reasons.push(vi ? "Chuyên phục hồi & xử lý chấn thương" : "Injury-safe & rehab specialist");
+      } else if ((coach.goals || []).includes(goal)) {
+        goalPts = (coach.goals[0] === goal) ? 25 : 21;
+        reasons.push(vi ? "Đúng chuyên môn mục tiêu" : "Primary goal match");
+      } else if (goal === "general_health" && (coach.tier === "beginner" || /recomp|cardio|phục hồi/.test(blob))) {
+        goalPts = 22;
+        reasons.push(vi ? "Phù hợp sức khỏe & vóc dáng nền tảng" : "Great for general fitness & posture");
+      }
+
+      // 2. Experience & Client Level (15 pts)
+      let expPts = 7;
+      const isNoviceOrBeginner = exp === "never" || exp === "beginner" || months < 3;
+      const isAdvanced = exp === "competitor" || months >= 18;
+      if (isNoviceOrBeginner) {
+        if (coach.tier === "beginner") { expPts = 15; reasons.push(vi ? "Chuyên kèm người mới 0–3 tháng" : "Beginner specialist (0–3m)"); }
+        else if (coach.tier === "intermediate") { expPts = 10; }
+        else { expPts = 5; }
+      } else if (isAdvanced) {
+        if (coach.tier === "competitor") { expPts = 15; reasons.push(vi ? "Phù hợp trình độ nâng cao / thi đấu" : "Advanced / contest-level fit"); }
+        else if (coach.tier === "intermediate") { expPts = 11; }
+        else { expPts = 6; }
+      } else {
+        if (coach.tier === "intermediate") { expPts = 15; reasons.push(vi ? "Khớp trình độ trung cấp (3–18 tháng)" : "Intermediate level match"); }
+        else { expPts = 10; }
+      }
+
+      // 3. Lifestyle Compatibility (20 pts): work pattern, sleep, steps, training days & preferred modality
+      let lifestylePts = 12; // neutral baseline when consent is off
+      if (useLifestyle) {
+        lifestylePts = 8;
+        const tType = profile.trainingType || "gym";
+        if (tType === "home" || /tại nhà|home/.test(equipTxt)) {
+          if (/tại nhà|home|linh hoạt|phục hồi/.test(blob)) { lifestylePts += 5; reasons.push(vi ? "Hỗ trợ tập tại nhà / dụng cụ tối giản" : "Home workout friendly"); }
+        } else if (tType === "cardio" || tType === "class") {
+          if (/cardio|chạy|endurance|uesca|acsm|giảm mỡ/.test(blob)) { lifestylePts += 5; reasons.push(vi ? "Chuyên Cardio & sức bền" : "Cardio & endurance fit"); }
+        } else if (tType === "gym") {
+          if (/gym|tạ|hypertrophy|physique|nasm|nsca/.test(blob)) { lifestylePts += 4; }
+        } else {
+          lifestylePts += 3;
+        }
+
+        if (profile.work === "shift" || profile.sleep === "lt6" || profile.sleep === "irregular") {
+          if (/linh hoạt|ca|ngủ|phục hồi|rpe|bận rộn/.test(blob)) {
+            lifestylePts += 4;
+            reasons.push(vi ? "Tối ưu cho lịch làm ca / ngủ ít" : "Adapted for shift work & low sleep");
+          }
+        } else if (profile.work === "desk") {
+          if (/văn phòng|tư thế|phục hồi|bận rộn|nasm/.test(blob)) {
+            lifestylePts += 3;
+            reasons.push(vi ? "Hiểu đặc thù dân văn phòng" : "Office lifestyle fit");
+          }
+        } else {
+          lifestylePts += 2;
+        }
+
+        const steps = profile.steps || "mid";
+        const tDays = Number(profile.trainingDays || 3);
+        if ((steps === "high" && /cardio|chạy|steps|bước/.test(blob)) || (tDays <= 3 && /30–45|3 buổi|bận rộn|nền tảng/.test(blob)) || (tDays >= 5 && /phân kỳ|thi đấu|hypertrophy/.test(blob))) {
+          lifestylePts += 3;
+        }
+        lifestylePts = Math.min(20, lifestylePts);
+      }
+
+      // 4. Nutrition Compatibility (15 pts): diet pattern, meals/day, cooking ability, food budget, allergies
+      let nutritionPts = 9;
+      if (useLifestyle) {
+        nutritionPts = 6;
+        const diet = profile.diet || "vietnamese";
+        const cooking = profile.cooking || "sometimes";
+        const fBudget = profile.foodBudget || "mid";
+        const allergies = (profile.allergies || "").trim().toLowerCase();
+
+        if (diet === "vegetarian") {
+          if (/chay|vegetarian|dinh dưỡng|pn1/.test(blob)) { nutritionPts += 5; reasons.push(vi ? "Hỗ trợ thực đơn ăn chay" : "Vegetarian nutrition support"); }
+        } else if (diet === "eatout" || cooking === "rarely" || cooking === "outside") {
+          if (/văn phòng|ăn ngoài|cơm|dinh dưỡng|linh hoạt|pn1/.test(blob)) { nutritionPts += 4; reasons.push(vi ? "Thực đơn linh hoạt cho người ít nấu ăn" : "Eat-out & low-prep meal fit"); }
+        } else if (/dinh dưỡng|nutrition|macro|pn1|issn/.test(blob)) {
+          nutritionPts += 4;
+        } else {
+          nutritionPts += 2;
+        }
+
+        if (fBudget === "low" && /tiết kiệm|80k|cơm nhà|pn1|sinh viên/.test(blob)) {
+          nutritionPts += 3;
+          reasons.push(vi ? "Tối ưu ngân sách ăn uống tiết kiệm" : "Budget-conscious meal planning");
+        } else {
+          nutritionPts += 2;
+        }
+
+        if (allergies && !["không", "không có", "none", "no"].includes(allergies) && /dinh dưỡng|pn1|issn|cá nhân/.test(blob)) {
+          nutritionPts += 2;
+        }
+        nutritionPts = Math.min(15, nutritionPts);
+      }
+
+      // 5. Coaching Style Compatibility (10 pts)
+      let stylePts = 6;
+      if (useLifestyle && profile.coachStyle) {
+        const st = profile.coachStyle;
+        if (st === "supportive" && /đồng hành|người mới|nhẹ nhàng|pn1|nasm/.test(blob)) { stylePts = 10; reasons.push(vi ? "Phong cách đồng hành, khích lệ" : "Supportive coaching style"); }
+        else if (st === "structured" && /kỷ luật|phân kỳ|kế hoạch|kiện tướng/.test(blob)) { stylePts = 10; reasons.push(vi ? "Kế hoạch kỷ luật, rõ ràng" : "Structured & disciplined style"); }
+        else if (st === "data" && /dữ liệu|rpe|tempo|acsm|sinh lý|chỉ số/.test(blob)) { stylePts = 10; reasons.push(vi ? "Theo dõi & phân tích số liệu chi tiết" : "Data-driven coaching style"); }
+        else if (st === "flexible" && /linh hoạt|bận rộn|tại nhà/.test(blob)) { stylePts = 10; reasons.push(vi ? "Linh hoạt theo lịch sống thực tế" : "Lifestyle-flexible style"); }
+        else { stylePts = 7; }
+      }
+
+      // 6. Schedule, Location & Responsiveness (10 pts)
+      let opsPts = 5;
+      if ((coach.slotsLeft || 0) > 0) opsPts += 2;
+      const replyMins = parseInt(String(coach.responseTime || "45").replace(/[^0-9]/g, ""), 10) || 45;
+      if (replyMins <= 35) opsPts += 2;
+      else if (replyMins <= 50) opsPts += 1;
+      if (scheduleTxt.includes("online") || /online/.test(String(coach.modes || "").toLowerCase())) opsPts += 1;
+      opsPts = Math.min(10, opsPts);
+
+      // 7. Budget Compatibility (5 pts)
+      let budgetPts = 3;
+      const price = typeof parsePriceNumFromCoach === "function" ? parsePriceNumFromCoach(coach) : 2500000;
+      if (budget === "self") {
+        budgetPts = price <= 1800000 ? 4 : 2;
+      } else if (budget === "low" && price <= 2200000) {
+        budgetPts = 5; reasons.push(vi ? "Vừa ngân sách tháng" : "Within monthly budget");
+      } else if (budget === "mid" && price > 2200000 && price <= 3200000) {
+        budgetPts = 5; reasons.push(vi ? "Vừa ngân sách tháng" : "Within monthly budget");
+      } else if (budget === "high" && price > 3200000) {
+        budgetPts = 5; reasons.push(vi ? "Khớp phân khúc chuyên sâu" : "Matches premium tier");
+      }
+
+      const total = Math.max(45, Math.min(99, Math.round(goalPts + expPts + lifestylePts + nutritionPts + stylePts + opsPts + budgetPts)));
+      if (!reasons.length) reasons.push(vi ? "Hồ sơ phù hợp để bắt đầu tuần tập thử" : "Solid baseline fit for a 7-day trial");
+
+      return {
+        score: total,
+        breakdown: { goalPts, expPts, lifestylePts, nutritionPts, stylePts, opsPts, budgetPts },
+        reasonText: reasons.slice(0, 3).join(" • ")
+      };
+    }
+
+    function computeMatchScore(coach) {
+      const res = computeSmartMatchBreakdown(coach);
+      return { score: res.score, reasonText: res.reasonText, breakdown: res.breakdown };
     }
 
     function toggleCompareCoach(id) {
@@ -1661,21 +1972,29 @@
     function renderCompareTable() {
       const selected = COACH_DIRECTORY.filter(c => compareCoachIds.includes(c.id));
       if (!selected.length) return;
+      const vi = currentLang !== "en";
+      const scored = selected.map(c => ({ c, m: computeSmartMatchBreakdown(c) }));
       document.getElementById("compare-table-wrap").innerHTML = `
         <table class="w-full border-collapse text-left text-xs">
-          <thead><tr class="excel-header"><th class="excel-cell">Metric</th>${selected.map(c => `<th class="excel-cell text-[#d4ff00]">${esc(c.name)}</th>`).join("")}</tr></thead>
+          <thead><tr class="excel-header"><th class="excel-cell">${vi ? "Tiêu chí đối chiếu" : "Criteria"}</th>${scored.map(({ c }) => `<th class="excel-cell text-[#d4ff00]">${esc(c.name)}</th>`).join("")}</tr></thead>
           <tbody>
-            <tr><td class="excel-cell text-zinc-400">${t("cardMatch")}</td>${selected.map(c => `<td class="excel-cell text-[#d4ff00] font-bold">${computeMatchScore(c).score}%</td>`).join("")}</tr>
-            <tr><td class="excel-cell text-zinc-400">Tier</td>${selected.map(c => `<td class="excel-cell text-white">${esc(loc(c.tierLabel))}</td>`).join("")}</tr>
-            <tr><td class="excel-cell text-zinc-400">Tuition</td>${selected.map(c => `<td class="excel-cell text-[#d4ff00] font-bold">${esc(loc(c.priceText))}</td>`).join("")}</tr>
+            <tr><td class="excel-cell text-zinc-400 font-bold">${t("cardMatch")}</td>${scored.map(({ m }) => `<td class="excel-cell text-[#d4ff00] font-extrabold text-sm">${m.score}%</td>`).join("")}</tr>
+            <tr><td class="excel-cell text-zinc-400">${vi ? "Mục tiêu & Chuyên môn (25đ)" : "Goal & Specialty (25)"}</td>${scored.map(({ m }) => `<td class="excel-cell text-white">${m.breakdown.goalPts}/25</td>`).join("")}</tr>
+            <tr><td class="excel-cell text-zinc-400">${vi ? "Trình độ & Kinh nghiệm (15đ)" : "Experience Fit (15)"}</td>${scored.map(({ m }) => `<td class="excel-cell text-white">${m.breakdown.expPts}/15</td>`).join("")}</tr>
+            <tr><td class="excel-cell text-zinc-400">${vi ? "Tương thích Lối sống (20đ)" : "Lifestyle Fit (20)"}</td>${scored.map(({ m }) => `<td class="excel-cell text-white">${m.breakdown.lifestylePts}/20</td>`).join("")}</tr>
+            <tr><td class="excel-cell text-zinc-400">${vi ? "Tương thích Dinh dưỡng (15đ)" : "Nutrition Fit (15)"}</td>${scored.map(({ m }) => `<td class="excel-cell text-white">${m.breakdown.nutritionPts}/15</td>`).join("")}</tr>
+            <tr><td class="excel-cell text-zinc-400">${vi ? "Phong cách & Lịch/Phản hồi (20đ)" : "Style & Ops (20)"}</td>${scored.map(({ m }) => `<td class="excel-cell text-white">${m.breakdown.stylePts + m.breakdown.opsPts}/20</td>`).join("")}</tr>
+            <tr><td class="excel-cell text-zinc-400">${vi ? "Ngân sách (5đ)" : "Budget (5)"}</td>${scored.map(({ m }) => `<td class="excel-cell text-white">${m.breakdown.budgetPts}/5</td>`).join("")}</tr>
+            <tr><td class="excel-cell text-zinc-400">${vi ? "Phân tầng" : "Tier"}</td>${scored.map(({ c }) => `<td class="excel-cell text-zinc-200">${esc(loc(c.tierLabel))}</td>`).join("")}</tr>
+            <tr><td class="excel-cell text-zinc-400">${vi ? "Học phí / tháng" : "Monthly Tuition"}</td>${scored.map(({ c }) => `<td class="excel-cell text-[#d4ff00] font-bold">${esc(loc(c.priceText))}</td>`).join("")}</tr>
           </tbody>
         </table>
       `;
     }
 
 
-    const APP_VERSION = "4.1.0";
-    const APP_SEEN_VERSION_KEY = "procoachmatch_seen_version";
+    const APP_VERSION = window.PCM_RELEASE.version;
+    const APP_SEEN_VERSION_KEY = "procoachmatch_seen_version_v5";
     let autoSaveTimer = null;
     let swRegistration = null;
 
@@ -1773,11 +2092,11 @@
       document.getElementById("upd-btn-reload").textContent = vi ? "Tải lại bản mới nhất" : "Reload Latest App";
       document.getElementById("upd-btn-ok").textContent = vi ? "Đã hiểu" : "Got it";
       const items = vi ? [
-        "1. Cập nhật hồ sơ & bảng giá Coach trực tiếp: Coach đăng nhập có thể tự chỉnh học phí/tháng, slot trống, thời gian phản hồi, thành tích và mô tả ngay trên thẻ Coach và đồng bộ Cloud.",
-        "2. Check-in thể trạng hằng tuần & Lịch Supplements: Theo dõi cân nặng, vòng eo, mức năng lượng, ảnh tiến độ và checklist thực phẩm bổ sung ngay trong không gian 1-1.",
-        "3. Coach OS: Coach Demo riêng, danh sách học viên, phân tầng theo kinh nghiệm và cảnh báo retention.",
-        "4. AI Draft Studio: tạo nháp Workout, Meals, Supplement theo style imprint; Coach chỉnh sửa và duyệt trước khi áp dụng.",
-        "5. Workspace SQL: bổ sung RPE, Tempo, Form-check, cập nhật giáo án và Group Team Chat; đồng bộ các bảng kế hoạch riêng."
+        "1. Unified Core v5.0.0: Hợp nhất phiên bản toàn hệ thống, mở rộng danh mục lên 10 Coach & Chuyên gia phủ kín mọi nhu cầu tập luyện, dinh dưỡng và phục hồi.",
+        "2. Smart Matching 2.0 (7 nhóm trọng số): Chấm điểm tương thích đa chiều từ Mục tiêu (25%), Kinh nghiệm (15%), Lối sống/Giấc ngủ/Ca làm (20%), Dinh dưỡng/Nấu ăn/Dị ứng (15%), Phong cách Coach (10%), Lịch & Khu vực (10%) và Ngân sách (5%).",
+        "3. Client Intelligence 2.0 & Consent Sync: Sửa lỗi đồng bộ quyền chia sẻ dữ liệu (shareConsent) trên thiết bị và tài khoản đăng nhập.",
+        "4. Expert Collaboration thật (6 bước + Audit Log): Quy trình mời chuyên gia theo phạm vi dữ liệu được Client cấp quyền, hỗ trợ Chấp nhận / Từ chối, Thu hồi quyền và lưu lịch sử kiểm soát.",
+        "5. AI Orchestration minh bạch: Phân định rõ 3 cấp độ Live AI, Demo AI và Planned — luôn giữ nguyên tắc con người duyệt quyết định chuyên môn."
       ] : [
         "1. Live Coach Profile & Pricing Editor: Logged-in coaches can edit monthly tuition, open slots, response time, achievements, and bio directly from their card and sync to Cloud.",
         "2. Weekly Check-ins & Supplement Tracker: Track weight, waist, energy score, progress photos, and daily supplement checklists inside the 1-1 workspace.",
@@ -2413,7 +2732,7 @@
 <script>
 /* ProCoachMatch AI v2.4 — Coach OS, normalized SQL workspace, team chat and editable plan drafts */
 (() => {
-  const PC_VERSION = "2.4.0";
+  const PC_VERSION = window.PCM_RELEASE.version;
   const PC_SQL_TABLES = ["workout_plans","workout_logs","meal_plans","supplement_plans","chat_messages","coach_team_messages"];
   let pcChatMode = "direct";
   let pcTeamMessages = [];
@@ -2884,23 +3203,7 @@
   };
 
 
-  // Experience-aware ranking: beginners are routed toward suitable PTs; experienced lifters toward IFBB/advanced coaches.
-  const pcBaseMatchScore = window.computeMatchScore;
-  if (typeof pcBaseMatchScore === "function") {
-    window.computeMatchScore = function(coach) {
-      const base = pcBaseMatchScore(coach);
-      const level = document.getElementById("intake-exp")?.value || "intermediate";
-      const monthsInput = Number(document.getElementById("intake-months")?.value);
-      const months = Number.isFinite(monthsInput) ? monthsInput : (level === "beginner" ? 1 : level === "competitor" ? 24 : 8);
-      const advanced = months >= 3 || ["advanced","competitor","pro"].includes(String(level).toLowerCase());
-      const ifbb = pcIsIfbb(coach) || /competitor|advanced/i.test(String(coach?.tier || ""));
-      const bonus = advanced ? (ifbb ? 12 : -4) : (ifbb ? -2 : 8);
-      const reason = advanced
-        ? (ifbb ? "Ưu tiên IFBB Pro cho nền tảng từ 3+ tháng" : "Ưu tiên Coach chuyên sâu")
-        : (ifbb ? "PT phù hợp hơn ở giai đoạn mới tập" : "Ưu tiên PT cho nền tảng 0–2 tháng");
-      return { score: Math.max(0, Math.min(99, base.score + bonus)), reasonText: base.reasonText + " • " + reason };
-    };
-  }
+  // Smart Matching 2.0 unified in core engine.
 
   // Ensure controls exist after the initial workspace has rendered.
   pcEnsureExtensionUI();
@@ -2967,23 +3270,7 @@
     };
   }
 
-  // Upgrade computeMatchScore to handle "never", "general_health", and "self" cleanly
-  const _prevMatchScore = window.computeMatchScore;
-  if (typeof _prevMatchScore === "function") {
-    window.computeMatchScore = function(coach) {
-      const exp = document.getElementById("intake-exp")?.value || "intermediate";
-      const goal = document.getElementById("intake-goal")?.value || "hypertrophy";
-      const budget = document.getElementById("intake-budget")?.value || "mid";
-      if (exp === "never" || goal === "general_health" || budget === "self") {
-        let score = coach.tier === "beginner" ? 95 : (coach.tier === "intermediate" ? 82 : 71);
-        const reasons = coach.tier === "beginner"
-          ? ["Chuyên kèm người mới từ con số 0", "Giáo án dễ theo & an toàn"]
-          : ["Phù hợp khi bạn muốn nâng cấp chuyên sâu hơn"];
-        return { score, reasonText: reasons.join(" • ") };
-      }
-      return _prevMatchScore(coach);
-    };
-  }
+  // Smart Matching 2.0 unified in core engine.
 
   // 2. Swap Equivalent Exercise (Tab 1 Workout)
   window.swapWorkoutExercise = function(exIdx) {
@@ -3744,6 +4031,82 @@
       community: [
         { date: "1 ngày trước", title: "Lộ trình 3 buổi/tuần cho người mới chưa từng cầm tạ", likes: 83 }
       ]
+    },
+    coach_thao_vy: {
+      location: "Hà Nội",
+      expYears: 6,
+      activeClients: 20,
+      modes: "Online, Offline",
+      avgReplyText: "< 30 phút",
+      specialties: ["Ăn chay / Thuần chay", "Cơm văn phòng / Ăn ngoài", "Ngân sách tiết kiệm", "Giảm mỡ & Tăng cơ"],
+      bioFull: "Chuyên xây dựng chế độ ăn thực tế theo thói quen người Việt: từ cơm văn phòng, đặt đồ ăn ngoài đến thực đơn chay đủ đạm với ngân sách dưới 80.000đ/ngày, kết hợp tập luyện vừa sức.",
+      credentials: [
+        { icon: "🥗", title: "Chứng chỉ Dinh dưỡng Precision Nutrition Level 1 (PN1)", org: "Precision Nutrition", year: "2024", code: "PN1-VN-2024-8821", status: "verified" },
+        { icon: "🛡️", title: "Chứng chỉ HLV Cá nhân ACE-CPT", org: "American Council on Exercise", year: "2022", code: "ACE-VN-2022-419", status: "verified" }
+      ],
+      reviews: [
+        { user: "Lan Phương • Ăn chay 10 tuần", rating: 5, text: "Mình ăn chay trường và hay đặt đồ ăn ngoài, nhờ Coach Vy thiết kế thực đơn đậu hũ, nấm, sữa hạt mà giảm 4kg vẫn khỏe." }
+      ],
+      community: [
+        { date: "2 ngày trước", title: "Gợi ý 7 bữa ăn văn phòng dưới 60.000đ vẫn đạt 35g Protein", likes: 94 }
+      ]
+    },
+    coach_quoc_khanh: {
+      location: "TP.HCM",
+      expYears: 5,
+      activeClients: 24,
+      modes: "Online, Offline",
+      avgReplyText: "< 25 phút",
+      specialties: ["Tập tại nhà", "Làm ca / Giờ linh hoạt", "Ngủ ít / Phục hồi", "Người mới từ số 0"],
+      bioFull: "Thiết kế giáo án 30–45 phút tại nhà (bodyweight, dây kháng lực hoặc tạ đơn) cho người làm ca kíp, ngủ dưới 6 tiếng hoặc không có thời gian đến phòng gym.",
+      credentials: [
+        { icon: "🛡️", title: "Chứng chỉ HLV Cá nhân Quốc tế NSCA-CPT", org: "National Strength and Conditioning Association", year: "2024", code: "NSCA-2024-6190", status: "verified" },
+        { icon: "🏠", title: "Chuyên viên Huấn luyện Kháng lực Tại nhà", org: "Vietnam Conditioning Lab", year: "2023", code: "VCL-2023-208", status: "verified" }
+      ],
+      reviews: [
+        { user: "Hoàng Phúc • Làm ca đêm 8 tuần", rating: 5, text: "Lịch làm ca của mình đổi liên tục, Coach Khánh chia bài tập tại nhà 35 phút cực kỳ dễ theo." }
+      ],
+      community: [
+        { date: "3 ngày trước", title: "Cách điều chỉnh cường độ tập khi đêm hôm trước bạn chỉ ngủ được 5 tiếng", likes: 71 }
+      ]
+    },
+    coach_minh_quan: {
+      location: "Hà Nội",
+      expYears: 7,
+      activeClients: 17,
+      modes: "Online, Offline",
+      avgReplyText: "< 35 phút",
+      specialties: ["Cardio & Chạy bộ", "Phân tích số liệu", "Giảm mỡ bền vững", "Thể thao phối hợp"],
+      bioFull: "Huấn luyện dựa trên chỉ số vận động hằng ngày (số bước, vùng nhịp tim Zone 2, TDEE) kết hợp tập kháng lực giúp giảm mỡ bền vững và tăng sức bền tim mạch.",
+      credentials: [
+        { icon: "🏃", title: "Chứng chỉ Huấn luyện Chạy bộ UESCA", org: "United Endurance Sports Coaching Academy", year: "2023", code: "UESCA-2023-774", status: "verified" },
+        { icon: "📊", title: "Nhà Sinh lý học Vận động ACSM-EP", org: "American College of Sports Medicine", year: "2023", code: "ACSM-2023-3305", status: "verified" }
+      ],
+      reviews: [
+        { user: "Minh Khôi • 12 tuần", rating: 5, text: "Mình thích chạy bộ và đá bóng cuối tuần, Coach Quân sắp xếp lịch tạ + cardio không hề bị quá tải khớp gối." }
+      ],
+      community: [
+        { date: "4 ngày trước", title: "Kết hợp 8.000 bước/ngày và 3 buổi tạ để đốt mỡ mà không mất cơ", likes: 62 }
+      ]
+    },
+    coach_gia_bao: {
+      location: "TP.HCM",
+      expYears: 8,
+      activeClients: 14,
+      modes: "Online, Offline",
+      avgReplyText: "< 40 phút",
+      specialties: ["Phục hồi chấn thương", "Hiệu chỉnh tư thế", "Đau lưng / Cổ vai gáy", "Chuyên gia phối hợp"],
+      bioFull: "Thạc sĩ Y học Thể thao & Chuyên gia Hiệu chỉnh Vận động (NASM-CES). Chuyên xử lý đau mỏi lưng dưới, cổ vai gáy dân văn phòng, khớp gối/vai và phối hợp đa chuyên khoa cho các case đặc thù.",
+      credentials: [
+        { icon: "🩺", title: "Thạc sĩ Y học Thể thao", org: "Đại học Y Dược / Sports Medicine Board", year: "2022", code: "MED-SM-2022-019", status: "verified" },
+        { icon: "🛡️", title: "Chứng chỉ Hiệu chỉnh Vận động NASM-CES", org: "National Academy of Sports Medicine", year: "2023", code: "CES-VN-2023-9012", status: "verified" }
+      ],
+      reviews: [
+        { user: "Anh Tú • Thoát vị nhẹ L4-L5", rating: 5, text: "Tập 10 tuần cùng Coach Bảo mình hết hẳn tê mỏi lưng dưới và quay lại tập Squat an toàn." }
+      ],
+      community: [
+        { date: "1 ngày trước", title: "5 bài kích hoạt cơ mông & lõi trước khi tập cho người ngồi văn phòng 8–10 tiếng", likes: 112 }
+      ]
     }
   };
 
@@ -4263,11 +4626,41 @@
 </style>
 <script>
 (function(){
-  const demoInvites = [];
+  const COLLAB_STORAGE_KEY = "procoachmatch_expert_collabs_v5";
   const byId = id => document.getElementById(id);
   const tx = (vi,en) => (typeof currentLang !== 'undefined' ? currentLang : 'vi') === 'en' ? en : vi;
   const safe = value => typeof window.esc === 'function' ? window.esc(value ?? '') : String(value ?? '').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const localized = value => value && typeof value === 'object' ? (value[(typeof currentLang !== 'undefined' ? currentLang : 'vi')] || value.vi || value.en || '') : (value || '');
+
+  function loadCollabs() {
+    try {
+      const arr = JSON.parse(localStorage.getItem(COLLAB_STORAGE_KEY) || "[]");
+      return Array.isArray(arr) ? arr : [];
+    } catch (_) { return []; }
+  }
+  function saveCollabs(list) {
+    try { localStorage.setItem(COLLAB_STORAGE_KEY, JSON.stringify(list)); } catch (_) {}
+  }
+
+  async function syncCollabRecordToCloud(record) {
+    if (typeof supabaseClient === "undefined" || !supabaseClient) return false;
+    try {
+      const { error } = await supabaseClient.from("expert_collaborations").upsert({
+        id: record.id,
+        case_id: record.caseId,
+        specialist_id: record.specialistId,
+        specialist_name: record.specialistName,
+        lead_coach_email: record.leadCoachEmail || "",
+        scopes: record.scopes,
+        status: record.status,
+        client_approved: !!record.clientApproved,
+        audit_log: record.auditLog || [],
+        updated_at: new Date().toISOString()
+      }, { onConflict: "id" });
+      return !error;
+    } catch (_) { return false; }
+  }
+
   function renderExpertNetwork(){
     if(typeof COACH_DIRECTORY === 'undefined' || !Array.isArray(COACH_DIRECTORY)) return;
     const grids=[byId('eco-expert-grid'),byId('eco-workspace-expert-grid')].filter(Boolean); if(!grids.length) return;
@@ -4290,35 +4683,828 @@
         <p class="text-sm text-zinc-300 leading-relaxed">${desc}</p>
         <div class="flex flex-wrap gap-2">${tags.map(t=>`<span class="eco-pill">${safe(t)}</span>`).join('')}</div>
         <div id="eco-detail-${id}-${suffix}" class="eco-detail" hidden><div class="text-[10px] text-zinc-500 uppercase tracking-wider mb-1">${tx('Thành tích & chứng chỉ','Achievements & credentials')}</div><p class="text-sm text-zinc-300">${achievements}</p><div class="grid grid-cols-2 gap-2 mt-3"><div class="rounded-lg bg-[#0a0a0c] p-2"><small class="block text-zinc-500">${tx('Đơn vị cấp','Issuer')}</small><b class="text-xs text-zinc-200">${safe(c.certIssuer||'—')}</b></div><div class="rounded-lg bg-[#0a0a0c] p-2"><small class="block text-zinc-500">${tx('Đánh giá','Rating')}</small><b class="text-xs text-zinc-200">${safe(c.rating||'—')}</b></div></div></div>
-        <div class="eco-card-actions flex flex-wrap gap-2 mt-auto"><button type="button" onclick="toggleEcoExpertDetail('${id}-${suffix}')" class="flex-1 px-3 py-2.5 rounded-lg border border-zinc-700 bg-[#18181d] text-white text-xs font-bold">${tx('Xem hồ sơ chuyên môn','View professional profile')}</button><button type="button" onclick="prepareEcoInvite('${id}', '${suffix}')" class="flex-1 px-3 py-2.5 rounded-lg btn-volt text-xs font-extrabold">${tx('Mời vào case','Invite to case')}</button></div>
+        <div class="eco-card-actions flex flex-wrap gap-2 mt-auto"><button type="button" onclick="toggleEcoExpertDetail('${id}-${suffix}')" class="flex-1 px-3 py-2.5 rounded-lg border border-zinc-700 bg-[#18181d] text-white text-xs font-bold cursor-pointer">${tx('Xem hồ sơ chuyên môn','View professional profile')}</button><button type="button" onclick="prepareEcoInvite('${id}', '${suffix}')" class="flex-1 px-3 py-2.5 rounded-lg btn-volt text-xs font-extrabold cursor-pointer">${tx('Mời vào case','Invite to case')}</button></div>
       </article>`;
     }).join('');
     grids.forEach((grid,index)=>grid.innerHTML=makeCards(index===0?'public':'workspace'));
     ['eco-expert-select','eco-ws-expert-select'].forEach(selectId=>{const select=byId(selectId);if(select){const old=select.value;select.innerHTML=coaches.map(c=>`<option value="${safe(c.id)}">${safe(c.name)} · ${safe(localized(c.tierLabel)||c.tier||'')}</option>`).join('');if(coaches.some(c=>c.id===old))select.value=old;}});
     renderInvites();
   }
+
   window.switchEcosystemTab=function(tab){
     document.querySelectorAll('.eco-panel').forEach(el=>el.classList.toggle('hidden',el.id!==`eco-panel-${tab}`));
     document.querySelectorAll('.eco-tab').forEach(el=>{const active=el.dataset.ecoTab===tab;el.classList.toggle('bg-[#d4ff00]',active);el.classList.toggle('text-black',active);el.classList.toggle('bg-[#18181d]',!active);el.classList.toggle('text-zinc-300',!active);el.classList.toggle('border',!active);el.classList.toggle('border-zinc-800',!active);});
   };
   window.toggleEcoExpertDetail=function(id){const el=byId(`eco-detail-${id}`);if(el)el.hidden=!el.hidden;};
-  window.prepareEcoInvite=function(id,context='public'){const workspace=context==='workspace';const select=byId(workspace?'eco-ws-expert-select':'eco-expert-select');if(select)select.value=id;if(!workspace)window.switchEcosystemTab('collaboration');if(typeof window.toast==='function')window.toast(tx('Đã chọn chuyên gia. Kiểm tra phạm vi dữ liệu trước khi mời.','Specialist selected. Review data scope before inviting.'));};
-  window.createDemoExpertInvite=function(context='public'){
-    const ws=context==='workspace';const id=byId(ws?'eco-ws-expert-select':'eco-expert-select')?.value;const coach=(typeof COACH_DIRECTORY !== 'undefined' ? COACH_DIRECTORY : []).find(c=>c.id===id);if(!coach)return;
-    const scopes=[];if(byId(ws?'eco-ws-scope-progress':'eco-scope-progress')?.checked)scopes.push(tx('Tiến độ tập luyện','Training progress'));if(byId(ws?'eco-ws-scope-nutrition':'eco-scope-nutrition')?.checked)scopes.push(tx('Dinh dưỡng','Nutrition'));if(byId(ws?'eco-ws-scope-checkin':'eco-scope-checkin')?.checked)scopes.push(tx('Check-in và phản hồi','Check-ins and feedback'));
-    if(!scopes.length){if(typeof window.toast==='function')window.toast(tx('Chọn ít nhất một phạm vi dữ liệu.','Select at least one data scope.'));return;}
-    demoInvites.unshift({name:coach.name,caseId:byId(ws?'eco-ws-case-select':'eco-case-select')?.value||'demo',scopes});renderInvites();if(typeof window.toast==='function')window.toast(tx('Đã tạo lời mời demo trong phiên hiện tại.','Demo invitation created for this session.'));
+  window.prepareEcoInvite=function(id,context='public'){const workspace=context==='workspace';const select=byId(workspace?'eco-ws-expert-select':'eco-expert-select');if(select)select.value=id;if(!workspace)window.switchEcosystemTab('collaboration');if(typeof window.toast==='function')window.toast(tx('Đã chọn chuyên gia. Kiểm tra phạm vi dữ liệu & sự đồng ý của Client trước khi mời.','Specialist selected. Verify data scope & Client consent before inviting.'));};
+
+  window.createDemoExpertInvite=async function(context='public'){
+    const ws = context === 'workspace';
+    const consentOk = !!document.getElementById('client-share-consent')?.checked || (typeof currentProfile !== 'undefined' && currentProfile?.role === 'coach');
+    if (!consentOk) {
+      if (typeof window.toast === 'function') window.toast(tx('Cần Client bật đồng ý chia sẻ dữ liệu trước khi mời chuyên gia.', 'Client data-sharing consent must be enabled before inviting a specialist.'));
+      return;
+    }
+    const id = byId(ws ? 'eco-ws-expert-select' : 'eco-expert-select')?.value;
+    const coach = (typeof COACH_DIRECTORY !== 'undefined' ? COACH_DIRECTORY : []).find(c => c.id === id);
+    if (!coach) return;
+    const scopes = [];
+    if (byId(ws ? 'eco-ws-scope-progress' : 'eco-scope-progress')?.checked) scopes.push({ key: 'workout', label: tx('Tiến độ tập luyện', 'Training progress') });
+    if (byId(ws ? 'eco-ws-scope-nutrition' : 'eco-scope-nutrition')?.checked) scopes.push({ key: 'meals', label: tx('Dinh dưỡng', 'Nutrition') });
+    if (byId(ws ? 'eco-ws-scope-checkin' : 'eco-scope-checkin')?.checked) scopes.push({ key: 'checkin', label: tx('Check-in và phản hồi', 'Check-ins and feedback') });
+    if (!scopes.length) {
+      if (typeof window.toast === 'function') window.toast(tx('Chọn ít nhất một phạm vi dữ liệu.', 'Select at least one data scope.'));
+      return;
+    }
+    const caseId = byId(ws ? 'eco-ws-case-select' : 'eco-case-select')?.value || 'minh-anh';
+    const actor = (typeof currentProfile !== 'undefined' && currentProfile?.email) ? currentProfile.email : 'lead.coach@procoachmatch.ai';
+    const now = new Date().toLocaleString('vi-VN');
+    const record = {
+      id: 'collab_' + Date.now(),
+      caseId,
+      specialistId: coach.id,
+      specialistName: coach.name,
+      leadCoachEmail: actor,
+      scopes,
+      status: 'invited',
+      clientApproved: true,
+      auditLog: [
+        { at: now, actor: 'Client', action: tx('Cấp quyền chia sẻ dữ liệu theo phạm vi', 'Granted scoped data-sharing consent') },
+        { at: now, actor, action: tx(`Gửi lời mời tới ${coach.name} (${scopes.map(s=>s.label).join(', ')})`, `Invited ${coach.name} (${scopes.map(s=>s.label).join(', ')})`) }
+      ]
+    };
+    const list = loadCollabs();
+    list.unshift(record);
+    saveCollabs(list);
+    await syncCollabRecordToCloud(record);
+    renderInvites();
+    if (typeof window.toast === 'function') window.toast(tx(`Đã gửi lời mời phối hợp tới ${coach.name} (có lưu Audit Log).`, `Collaboration invite sent to ${coach.name} (Audit logged).`));
   };
-  function renderInvites(){const targets=[byId('eco-invite-list'),byId('eco-ws-invite-list')].filter(Boolean);if(!targets.length)return;const html=!demoInvites.length?tx('Chưa có lời mời nào.','No invitations yet.'):demoInvites.map(i=>`<div class="rounded-lg border border-zinc-800 bg-[#121216] p-3"><b class="text-white">${safe(i.name)}</b><span class="text-zinc-500 text-xs"> · ${safe(i.caseId)}</span><p class="text-xs text-zinc-400 mt-1">${safe(i.scopes.join(' · '))}</p></div>`).join('');targets.forEach(el=>el.innerHTML=html);}
-  function refreshTranslations(){document.querySelectorAll('#ecosystem-section [data-vi][data-en], #pane-ecosystem [data-vi][data-en], #sub-ecosystem[data-vi][data-en]').forEach(el=>{const lang=(typeof currentLang !== 'undefined' ? currentLang : 'vi');el.innerHTML=el.getAttribute(`data-${lang}`)||el.getAttribute('data-vi');});renderExpertNetwork();}
+
+  window.updateCollabStatus = async function(collabId, nextStatus) {
+    const list = loadCollabs();
+    const item = list.find(x => x.id === collabId);
+    if (!item) return;
+    const actor = (typeof currentProfile !== 'undefined' && currentProfile?.email) ? currentProfile.email : item.specialistName;
+    const now = new Date().toLocaleString('vi-VN');
+    item.status = nextStatus;
+    const labelMap = {
+      accepted: tx(`${item.specialistName} đã chấp nhận tham gia case — mở quyền xem đúng phạm vi`, `${item.specialistName} accepted case — scoped access active`),
+      declined: tx(`${item.specialistName} đã từ chối lời mời`, `${item.specialistName} declined invitation`),
+      revoked: tx(`Đã thu hồi toàn bộ quyền truy cập dữ liệu của ${item.specialistName}`, `Revoked all data access for ${item.specialistName}`)
+    };
+    item.auditLog = item.auditLog || [];
+    item.auditLog.push({ at: now, actor, action: labelMap[nextStatus] || nextStatus });
+    saveCollabs(list);
+    await syncCollabRecordToCloud(item);
+    renderInvites();
+    if (typeof window.toast === 'function') window.toast(labelMap[nextStatus] || nextStatus);
+  };
+
+  function renderInvites(){
+    const targets=[byId('eco-invite-list'),byId('eco-ws-invite-list')].filter(Boolean);
+    if(!targets.length) return;
+    const list = loadCollabs();
+    const statusBadge = (st) => {
+      if (st === 'accepted') return `<span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">${tx('Đang phối hợp (Active)', 'Accepted • Active')}</span>`;
+      if (st === 'declined') return `<span class="px-2 py-0.5 rounded bg-zinc-800 text-zinc-400 text-[10px] font-bold">${tx('Đã từ chối', 'Declined')}</span>`;
+      if (st === 'revoked') return `<span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 text-[10px] font-bold">${tx('Đã thu hồi quyền', 'Access Revoked')}</span>`;
+      return `<span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[10px] font-bold">${tx('Chờ chuyên gia xác nhận', 'Pending Specialist')}</span>`;
+    };
+    const html = !list.length
+      ? `<span class="text-zinc-500">${tx('Chưa có lời mời phối hợp nào. Hãy chọn chuyên gia và phạm vi dữ liệu ở trên.', 'No collaboration invites yet. Select a specialist and data scopes above.')}</span>`
+      : list.map(i => `
+        <div class="rounded-xl border border-zinc-800 bg-[#121216] p-3.5 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <b class="text-white">${safe(i.specialistName)}</b>
+              <span class="text-zinc-500 text-xs"> · Case: ${safe(i.caseId)}</span>
+            </div>
+            ${statusBadge(i.status)}
+          </div>
+          <p class="text-xs text-zinc-300">${tx('Phạm vi dữ liệu được cấp:', 'Authorized scopes:')} <span class="text-[#d4ff00] font-semibold">${safe((i.scopes || []).map(s => s.label || s).join(' • '))}</span></p>
+          <div class="flex flex-wrap gap-1.5 pt-1">
+            ${i.status === 'invited' ? `
+              <button type="button" onclick="updateCollabStatus('${safe(i.id)}','accepted')" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 text-[11px] font-bold cursor-pointer">✓ ${tx('Chuyên gia Chấp nhận', 'Accept')}</button>
+              <button type="button" onclick="updateCollabStatus('${safe(i.id)}','declined')" class="px-2.5 py-1 rounded-lg bg-[#18181d] hover:bg-zinc-800 border border-zinc-700 text-zinc-300 text-[11px] font-semibold cursor-pointer">✕ ${tx('Từ chối', 'Decline')}</button>
+            ` : ''}
+            ${(i.status === 'invited' || i.status === 'accepted') ? `
+              <button type="button" onclick="updateCollabStatus('${safe(i.id)}','revoked')" class="px-2.5 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/40 text-rose-300 text-[11px] font-bold cursor-pointer">⊘ ${tx('Thu hồi quyền (Revoke)', 'Revoke Access')}</button>
+            ` : ''}
+          </div>
+          <details class="text-[11px] text-zinc-400 pt-1 border-t border-zinc-800/80">
+            <summary class="cursor-pointer text-zinc-400 hover:text-white font-semibold">${tx(`Nhật ký kiểm soát (${(i.auditLog || []).length} sự kiện)`, `Audit log (${(i.auditLog || []).length} events)`)}</summary>
+            <ul class="mt-1.5 space-y-1 pl-3 border-l border-zinc-700">
+              ${(i.auditLog || []).map(lg => `<li><span class="text-zinc-500">[${safe(lg.at)}]</span> <strong class="text-zinc-300">${safe(lg.actor)}:</strong> ${safe(lg.action)}</li>`).join('')}
+            </ul>
+          </details>
+        </div>
+      `).join('');
+    targets.forEach(el=>el.innerHTML=html);
+  }
+
+  // Add explicit AI Orchestration Tier Badges (Live AI / Demo AI / Planned) across UI
+  function applyAIStatusBadges() {
+    const vi = (typeof currentLang !== 'undefined' ? currentLang : 'vi') !== 'en';
+    const studioHeader = document.querySelector('#pc-coach-tools p.text-\[\#d4ff00\]');
+    if (studioHeader && !studioHeader.dataset.v5Badge) {
+      studioHeader.dataset.v5Badge = "1";
+      studioHeader.innerHTML = `COACH AI STUDIO <span class="ml-1.5 px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[9px] font-bold">LIVE AI (/api/ai + Offline Fallback)</span>`;
+    }
+    const aiPanel = document.getElementById('eco-panel-intelligence');
+    if (aiPanel && !aiPanel.dataset.v5Matrix) {
+      aiPanel.dataset.v5Matrix = "1";
+      const box = aiPanel.querySelector('.panel');
+      if (box) {
+        box.insertAdjacentHTML('beforeend', `
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 pt-2 border-t border-zinc-800 text-xs">
+            <div class="p-3 rounded-xl bg-[#0a0a0c] border border-emerald-500/30">
+              <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">LIVE AI (/api/ai)</span>
+              <p class="text-zinc-300 mt-1.5">${vi ? 'Đổi món Việt, Scan ảnh bữa ăn, Tóm tắt Check-in & Coach AI Draft Studio (có fallback cục bộ khi offline).' : 'Vietnamese Meal Swap, Meal Photo Scan, Check-in Summary & Coach AI Draft Studio.'}</p>
+            </div>
+            <div class="p-3 rounded-xl bg-[#0a0a0c] border border-amber-500/30">
+              <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[10px] font-bold">DEMO AI (Local Logic)</span>
+              <p class="text-zinc-300 mt-1.5">${vi ? 'Gợi ý thông minh trên Home Dashboard và đổi bài tập tương đương.' : 'Smart Home Dashboard tips and equivalent exercise swaps.'}</p>
+            </div>
+            <div class="p-3 rounded-xl bg-[#0a0a0c] border border-zinc-700">
+              <span class="px-2 py-0.5 rounded bg-zinc-800 text-zinc-300 text-[10px] font-bold">PLANNED (Roadmap)</span>
+              <p class="text-zinc-300 mt-1.5">${vi ? 'Tự động tổng hợp hồ sơ đa chuyên gia trong Collaboration Case (luôn cần người duyệt).' : 'Automated multi-specialist case synthesis (human-approved).'}</p>
+            </div>
+          </div>
+        `);
+      }
+    }
+  }
+
+  function refreshTranslations(){
+    document.querySelectorAll('#ecosystem-section [data-vi][data-en], #pane-ecosystem [data-vi][data-en], #sub-ecosystem[data-vi][data-en]').forEach(el=>{
+      const lang=(typeof currentLang !== 'undefined' ? currentLang : 'vi');
+      el.innerHTML=el.getAttribute(`data-${lang}`)||el.getAttribute('data-vi');
+    });
+    renderExpertNetwork();
+    applyAIStatusBadges();
+  }
   const oldSetLanguage=window.setLanguage;
   if(typeof oldSetLanguage==='function')window.setLanguage=function(lang){const out=oldSetLanguage.apply(this,arguments);setTimeout(refreshTranslations,0);return out;};
   const oldSync=window.syncCoachesFromCloud;
   if(typeof oldSync==='function')window.syncCoachesFromCloud=async function(){const out=await oldSync.apply(this,arguments);renderExpertNetwork();return out;};
   const oldRender=window.renderCoachMarketplace;
   if(typeof oldRender==='function')window.renderCoachMarketplace=function(){const out=oldRender.apply(this,arguments);renderExpertNetwork();return out;};
+  const oldRenderWs=window.renderWorkspace;
+  if(typeof oldRenderWs==='function')window.renderWorkspace=function(){const out=oldRenderWs.apply(this,arguments);applyAIStatusBadges();return out;};
   document.addEventListener('DOMContentLoaded',()=>{refreshTranslations();});
   setTimeout(refreshTranslations,300);
+})();
+</script>
+
+
+<script>
+/* ProCoachMatch AI v5.1 — Interactive Demo Experience 2.0 (Unified Shared Demo Store, 1-Click Role Switcher, Live Rest Timer & PR Badges, Auto Grocery List, Trial Tracker, Rich 3-Client Coach OS, Visual AI Studio Preview & Specialist Scoped View) */
+(() => {
+  const DEMO_STORE_KEY = "procoachmatch_demo_store_v5_1";
+  let demoRoleView = "client"; // "client" | "coach" | "specialist"
+  let demoSimulatedDaysOffset = 0;
+  let restTimerInterval = null;
+  let restTimerRemaining = 0;
+  let restTimerLabel = "";
+  let groceryChecklistState = {};
+
+  function getFutureDateKey(daysOffset = 0) {
+    const d = new Date(Date.now() + daysOffset * 86400000);
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  }
+
+  function createInitialDemoStore() {
+    const mkPrograms = (benchW, squatW, latW, rpeBase) => {
+      const p = {};
+      (MUSCLE_GROUPS || []).forEach(g => p[g] = []);
+      const s = (w, pw, r, rpe, tempo, d) => ({ weight: w, prevWeight: pw, reps: r, rpe, tempo, done: d });
+      const mk = (name, arr) => ({ name, setsLog: arr.map((x, i) => ({ setNo: i + 1, ...x })) });
+      p["NGỰC (v1)"] = [
+        mk("Bench Press", [
+          s(String(benchW), String(benchW - 2.5), "10", rpeBase, "3-1-1", true),
+          s(String(benchW + 5), String(benchW + 2.5), "8", rpeBase + 0.5, "3-1-1", false),
+          s(String(benchW + 7.5), String(benchW + 5), "6", rpeBase + 1, "2-1-1", false)
+        ]),
+        mk("Incline Dumbbell Press", [
+          s("22", "20", "10", rpeBase, "3-1-1", true),
+          s("24", "22", "8", rpeBase + 0.5, "2-1-1", false)
+        ])
+      ];
+      p["LƯNG"] = [
+        mk("Lat Pulldown", [
+          s(String(latW), String(latW - 2.5), "12", rpeBase, "2-1-2", true),
+          s(String(latW + 5), String(latW + 2.5), "10", rpeBase + 0.5, "2-1-2", false)
+        ])
+      ];
+      p["ĐÙI TRƯỚC"] = [
+        mk("Back Squat", [
+          s(String(squatW), String(squatW - 5), "8", rpeBase, "3-1-1", true),
+          s(String(squatW + 5), String(squatW), "6", rpeBase + 0.5, "3-1-1", false)
+        ])
+      ];
+      return p;
+    };
+
+    const today = todayKey();
+    return {
+      activeClientId: "demo-client-1",
+      daysOffset: 0,
+      specialistScopes: { workout: false, meals: true, checkin: true },
+      specialistName: "Phạm Gia Bảo (Phục hồi & Dinh dưỡng)",
+      clients: [
+        {
+          id: "demo-client-1",
+          full_name: "Minh Anh (Tuần tập thử)",
+          email: "minhanh.client@demo.local",
+          coach_email: "tranminh.nasm@gmail.com",
+          training_months: 1,
+          goal: "Giảm mỡ & Tăng cơ nền tảng (Người mới)",
+          planBadge: "Tuần tập thử 7 ngày (299.000đ) • Ngày 4/7",
+          trialDay: 4,
+          lastUpdateDaysAgo: 2,
+          programs: mkPrograms(50, 60, 40, 7.0),
+          meals: [
+            { slot: "Bữa 1 (07:30)", food: "150g ức gà áp chảo + 180g cơm trắng + 100g bông cải xanh", p: 42, c: 55, f: 5, doneDates: [today] },
+            { slot: "Bữa 2 (12:30)", food: "Cơm tấm sườn nướng bỏ mỡ (150g cơm + 130g sườn nạc + dưa leo)", p: 36, c: 52, f: 11, doneDates: [] },
+            { slot: "Bữa 3 (19:00)", food: "150g thịt bò nạc + 200g khoai lang luộc + salad dầu giấm", p: 38, c: 48, f: 8, doneDates: [] }
+          ],
+          supps: [
+            { name: "Whey Protein Isolate", dose: "1 scoop (30g)", timing: "Ngay sau tập", note: "Chỉ dùng bổ sung nếu bữa ăn thiếu đạm", doneDates: [today] },
+            { name: "Creatine Monohydrate", dose: "5g", timing: "Bất kỳ lúc nào trong ngày", note: "Uống đủ 2.5–3L nước/ngày", doneDates: [] }
+          ],
+          checkins: [
+            { id: "ci_ma_2", date: today, weight: 64.2, waist: 73.5, energy: 8, note: "Ngủ 7.5h, đã quen kỹ thuật Bench Press và Squat, không còn đau mỏi lưng.", photoUrl: "" },
+            { id: "ci_ma_1", date: getFutureDateKey(-7), weight: 65.1, waist: 74.5, energy: 7, note: "Ngày đầu tuần tập thử, Coach chỉnh tư thế rất kỹ.", photoUrl: "" }
+          ],
+          messages: [
+            { sender_name: "Coach Trần Minh", message_type: "program_update", content: "Chào Minh Anh! Hôm nay ngày 4/7 tuần tập thử, em hoàn thành bài Bench Press rồi bấm Check-in nhé. Nếu trưa nay ăn ngoài văn phòng thì bấm '✨ Đổi món' trên thực đơn!" },
+            { sender_name: "Minh Anh", message_type: "form_check", content: "[Video Form-Check: bench_press_set2.mp4] Em gửi clip set 2 nhờ anh kiểm tra góc khuỷu tay giúp em ạ!" }
+          ]
+        },
+        {
+          id: "demo-client-2",
+          full_name: "Quang Huy (Cảnh báo giữ chân)",
+          email: "quanghuy.client@demo.local",
+          coach_email: "hoanghaidang.ifbbpro@gmail.com",
+          training_months: 8,
+          goal: "Tăng cơ thẩm mỹ (Hypertrophy)",
+          planBadge: "Gói đồng hành 1-1 Tháng thứ 3 (2.800.000đ/tháng)",
+          trialDay: null,
+          lastUpdateDaysAgo: 12,
+          programs: mkPrograms(75, 100, 65, 8.0),
+          meals: [
+            { slot: "Bữa 1 (08:00)", food: "4 quả trứng gà + 2 lát bánh mì nguyên cám + 1 hộp sữa chua Hy Lạp", p: 36, c: 45, f: 14, doneDates: [] },
+            { slot: "Bữa 2 (13:00)", food: "200g ức gà + 220g cơm trắng + rau củ luộc", p: 52, c: 68, f: 6, doneDates: [] },
+            { slot: "Bữa 3 (19:30)", food: "180g cá hồi áp chảo + 200g khoai lang + măng tây", p: 42, c: 48, f: 15, doneDates: [] }
+          ],
+          supps: [
+            { name: "Whey Protein + Creatine", dose: "35g + 5g", timing: "Sau tập", note: "Duy trì đều hằng ngày", doneDates: [] }
+          ],
+          checkins: [
+            { id: "ci_qh_1", date: getFutureDateKey(-12), weight: 74.8, waist: 80.0, energy: 6, note: "Tuần này tăng ca hơi nhiều nên bỏ lỡ 1 buổi chân.", photoUrl: "" }
+          ],
+          messages: [
+            { sender_name: "Quang Huy", message_type: "general", content: "Dạ tuần vừa rồi công ty em chạy dự án nên em chưa kịp cập nhật cân nặng ạ." }
+          ]
+        },
+        {
+          id: "demo-client-3",
+          full_name: "Hoàng Nam (Thi đấu Men's Physique)",
+          email: "hoangnam.pro@demo.local",
+          coach_email: "liemluu.pro@gmail.com",
+          training_months: 36,
+          goal: "Contest Prep • Siết mỡ giữ cơ",
+          planBadge: "Gói Chuyên sâu Thi đấu (3.800.000đ/tháng)",
+          trialDay: null,
+          lastUpdateDaysAgo: 1,
+          programs: mkPrograms(105, 140, 85, 9.0),
+          meals: [
+            { slot: "Bữa 1 (06:30)", food: "200g lòng trắng trứng + 50g yến mạch + 1 quả chuối", p: 34, c: 52, f: 3, doneDates: [today] },
+            { slot: "Bữa 2 (11:30)", food: "200g ức gà hấp + 150g cơm gạo lứt + 150g bông cải", p: 50, c: 45, f: 4, doneDates: [today] },
+            { slot: "Bữa 3 (16:30)", food: "200g cá diêu hồng hấp + 150g khoai lang trắng", p: 44, c: 38, f: 5, doneDates: [] },
+            { slot: "Bữa 4 (20:30)", food: "180g thăn nội bò + 200g rau xanh", p: 46, c: 12, f: 9, doneDates: [] }
+          ],
+          supps: [
+            { name: "ISO100 Hydrolyzed Whey", dose: "1.5 scoop", timing: "Sau tập", note: "Giai đoạn siết 4 tuần cuối", doneDates: [today] },
+            { name: "Omega-3 + Magnesium", dose: "2 viên", timing: "Trước ngủ", note: "Hỗ trợ phục hồi hệ thần kinh", doneDates: [] }
+          ],
+          checkins: [
+            { id: "ci_hn_2", date: today, weight: 78.4, waist: 73.0, energy: 8, note: "Độ nét lưng và vai giữa lên rõ, giữ sức mạnh Bench 105kg.", photoUrl: "" },
+            { id: "ci_hn_1", date: getFutureDateKey(-7), weight: 79.3, waist: 74.2, energy: 8, note: "Giảm đều 0.9kg/tuần đúng lộ trình Peak Week.", photoUrl: "" }
+          ],
+          messages: [
+            { sender_name: "Coach Liêm Lưu", message_type: "program_update", content: "Tiến độ siết rất nét! Giữ nguyên lượng carb tuần này và gửi clip Front Double Biceps sau buổi ngực nhé." },
+            { sender_name: "Hoàng Nam", message_type: "form_check", content: "[Video Form-Check: incline_press_95kg.mp4] Em gửi clip bài Incline Press 95kg x 6 reps RPE 9 ạ!" }
+          ]
+        }
+      ]
+    };
+  }
+
+  function loadDemoStore() {
+    try {
+      const raw = localStorage.getItem(DEMO_STORE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.clients) && parsed.clients.length) return parsed;
+      }
+    } catch (_) {}
+    const fresh = createInitialDemoStore();
+    saveDemoStore(fresh);
+    return fresh;
+  }
+
+  function saveDemoStore(store) {
+    try { localStorage.setItem(DEMO_STORE_KEY, JSON.stringify(store)); } catch (_) {}
+  }
+
+  function syncActiveWorkspaceBackToStore() {
+    if (selectedClientId !== null) return; // only for demo mode
+    const store = loadDemoStore();
+    const c = store.clients.find(x => x.id === store.activeClientId);
+    if (!c) return;
+    c.programs = activeWorkspace.programs;
+    c.meals = activeWorkspace.meals;
+    c.supps = activeWorkspace.supps;
+    c.checkins = activeWorkspace.checkins;
+    c.messages = chatMessages;
+    saveDemoStore(store);
+  }
+
+  function applyDemoStoreToWorkspace(roleMode = demoRoleView) {
+    demoRoleView = roleMode;
+    const store = loadDemoStore();
+    demoSimulatedDaysOffset = store.daysOffset || 0;
+    const activeClient = store.clients.find(x => x.id === store.activeClientId) || store.clients[0];
+    store.activeClientId = activeClient.id;
+    saveDemoStore(store);
+
+    currentUser = null;
+    selectedClientId = null;
+
+    if (roleMode === "coach") {
+      currentProfile = { id: null, role: "coach", full_name: "Coach Demo (Coach OS)", email: "coach.demo@procoachmatch.ai", coach_email: "" };
+      window.pcIsDemoCoach = () => true;
+      window.pcGetRoster = () => loadDemoStore().clients;
+      document.getElementById("user-email-label").textContent = "Coach OS Demo • Đồng bộ chéo với Client";
+      const badge = document.getElementById("role-badge");
+      badge.textContent = "COACH DEMO";
+      badge.className = "px-2.5 py-0.5 rounded text-[10px] font-bold uppercase bg-[#d4ff00]/15 text-[#d4ff00]";
+      document.getElementById("coach-sidebar")?.classList.remove("hidden");
+      document.getElementById("main-workspace-col").className = "lg:col-span-8 space-y-5";
+      document.getElementById("coach-own-email-copy").textContent = "coach.demo@procoachmatch.ai";
+      document.getElementById("coach-client-count").textContent = String(store.clients.length);
+      document.getElementById("coach-no-client-empty")?.classList.add("hidden");
+      document.getElementById("active-workspace-body")?.classList.remove("hidden");
+      renderDemoCoachSidebar(store);
+    } else if (roleMode === "specialist") {
+      currentProfile = { id: null, role: "specialist", full_name: store.specialistName, email: "giabao.rehab@gmail.com", coach_email: "" };
+      window.pcIsDemoCoach = () => false;
+      document.getElementById("user-email-label").textContent = "Specialist View • Phạm vi được cấp quyền";
+      const badge = document.getElementById("role-badge");
+      badge.textContent = "SPECIALIST VIEW";
+      badge.className = "px-2.5 py-0.5 rounded text-[10px] font-bold uppercase bg-sky-500/20 text-sky-300";
+      document.getElementById("coach-sidebar")?.classList.add("hidden");
+      document.getElementById("main-workspace-col").className = "lg:col-span-12 space-y-5";
+    } else {
+      currentProfile = { id: null, role: "client", full_name: activeClient.full_name, email: activeClient.email, coach_email: activeClient.coach_email };
+      window.pcIsDemoCoach = () => false;
+      document.getElementById("user-email-label").textContent = "Client 1-1 Demo • " + activeClient.full_name;
+      const badge = document.getElementById("role-badge");
+      badge.textContent = "CLIENT DEMO";
+      badge.className = "px-2.5 py-0.5 rounded text-[10px] font-bold uppercase bg-emerald-500/20 text-emerald-300";
+      document.getElementById("coach-sidebar")?.classList.add("hidden");
+      document.getElementById("main-workspace-col").className = "lg:col-span-12 space-y-5";
+    }
+
+    activeWorkspace = {
+      clientProfile: activeClient,
+      programs: activeClient.programs,
+      meals: activeClient.meals,
+      supps: activeClient.supps,
+      checkins: activeClient.checkins
+    };
+    chatMessages = activeClient.messages || [];
+
+    document.getElementById("marketplace-landing")?.classList.add("hidden");
+    document.getElementById("auth-screen")?.classList.add("hidden");
+    document.getElementById("app-shell")?.classList.remove("hidden");
+
+    renderDemoControlBar(store);
+    applyScopedSpecialistTabs(store);
+    renderWorkspace();
+    renderChatFeed();
+  }
+
+  function renderDemoCoachSidebar(store) {
+    const el = document.getElementById("coach-roster-list");
+    if (!el) return;
+    el.innerHTML = store.clients.map(c => {
+      const selected = c.id === store.activeClientId;
+      const isAlert = (c.lastUpdateDaysAgo + (store.daysOffset || 0)) >= 10;
+      const daysVal = c.lastUpdateDaysAgo + (store.daysOffset || 0);
+      return `
+        <div onclick="selectDemoClientInStore('${c.id}')" class="p-3 rounded-xl border cursor-pointer transition space-y-1.5 ${selected ? "bg-[#18181d] border-[#d4ff00]" : "bg-[#0a0a0c] border-zinc-800 hover:border-zinc-700"}">
+          <div class="flex items-center justify-between gap-1">
+            <span class="text-xs font-bold text-white">${esc(c.full_name)}</span>
+            <span class="px-2 py-0.5 rounded text-[9px] font-bold ${isAlert ? "bg-amber-500/20 text-amber-300" : "bg-emerald-500/20 text-emerald-300"}">
+              ${isAlert ? `⚠ ${daysVal}d` : `✓ ${daysVal}d`}
+            </span>
+          </div>
+          <p class="text-[11px] text-zinc-400">${c.training_months} tháng • ${esc(c.goal)}</p>
+          ${isAlert ? `<button type="button" onclick="event.stopPropagation();sendOneClickRetentionNudge('${c.id}')" class="w-full py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-200 text-[10px] font-bold cursor-pointer">⚡ Gửi mẫu nhắc check-in 1-click</button>` : ""}
+        </div>
+      `;
+    }).join("");
+    const summary = document.getElementById("pc-roster-summary");
+    if (summary) {
+      const alertCount = store.clients.filter(c => (c.lastUpdateDaysAgo + (store.daysOffset || 0)) >= 10).length;
+      summary.textContent = `${store.clients.length} học viên mẫu • ${alertCount} cảnh báo Retention (+${store.daysOffset || 0} ngày mô phỏng)`;
+    }
+  }
+
+  window.selectDemoClientInStore = function(clientId) {
+    syncActiveWorkspaceBackToStore();
+    const store = loadDemoStore();
+    store.activeClientId = clientId;
+    saveDemoStore(store);
+    applyDemoStoreToWorkspace(demoRoleView);
+    toast("Đã chuyển sang hồ sơ: " + (store.clients.find(x => x.id === clientId)?.full_name || ""));
+  };
+
+  window.sendOneClickRetentionNudge = function(clientId) {
+    const store = loadDemoStore();
+    const c = store.clients.find(x => x.id === clientId);
+    if (!c) return;
+    const msg = {
+      sender_name: "Coach OS (Nhắc tự động đã duyệt)",
+      message_type: "general",
+      content: `Chào ${c.full_name.split("(")[0].trim()}! Mình thấy đã ${c.lastUpdateDaysAgo + (store.daysOffset || 0)} ngày bạn chưa cập nhật check-in. Hôm nay bạn chỉ cần nhập nhanh cân nặng và mức năng lượng để mình điều chỉnh lịch tuần tới nhẹ nhàng hơn nhé!`
+    };
+    c.messages.push(msg);
+    store.activeClientId = clientId;
+    saveDemoStore(store);
+    applyDemoStoreToWorkspace("coach");
+    switchSubTab("chat");
+    toast("Đã gửi tin nhắn nhắc giữ chân tới " + c.full_name + "!");
+  };
+
+  window.simulateDemoWeekAdvance = function() {
+    syncActiveWorkspaceBackToStore();
+    const store = loadDemoStore();
+    store.daysOffset = (store.daysOffset || 0) + 7;
+    const c = store.clients.find(x => x.id === store.activeClientId);
+    if (c && c.checkins?.length) {
+      const lastW = Number(c.checkins[0].weight) || 70;
+      const nextW = +(lastW - 0.5).toFixed(1);
+      c.checkins.unshift({
+        id: "ci_sim_" + Date.now(),
+        date: getFutureDateKey(store.daysOffset),
+        weight: nextW,
+        waist: c.checkins[0].waist ? +(Number(c.checkins[0].waist) - 0.5).toFixed(1) : null,
+        energy: 8,
+        note: `Mô phỏng sau +${store.daysOffset} ngày: tiến độ bám sát mục tiêu.`,
+        photoUrl: ""
+      });
+    }
+    saveDemoStore(store);
+    applyDemoStoreToWorkspace(demoRoleView);
+    toast(`Đã tua nhanh +7 ngày (Tổng +${store.daysOffset} ngày) — cập nhật biểu đồ cân nặng & cảnh báo Retention!`);
+  };
+
+  window.resetDemoExperience = function() {
+    if (restTimerInterval) { clearInterval(restTimerInterval); restTimerInterval = null; }
+    const fresh = createInitialDemoStore();
+    saveDemoStore(fresh);
+    applyDemoStoreToWorkspace(demoRoleView);
+    switchSubTab("home");
+    toast("Đã khôi phục toàn bộ dữ liệu Demo về trạng thái ban đầu!");
+  };
+
+  function applyScopedSpecialistTabs(store) {
+    const isSpec = demoRoleView === "specialist";
+    const scopes = store.specialistScopes || { workout: false, meals: true, checkin: true };
+    const tabLockMap = {
+      workout: isSpec && !scopes.workout,
+      meals: isSpec && !scopes.meals,
+      checkin: isSpec && !scopes.checkin,
+      supps: isSpec && !scopes.meals
+    };
+    Object.entries(tabLockMap).forEach(([tabKey, locked]) => {
+      const btn = document.getElementById("sub-" + tabKey);
+      if (!btn) return;
+      btn.style.opacity = locked ? "0.4" : "1";
+      btn.title = locked ? "Chuyên gia không được Client cấp quyền xem mục này" : "";
+    });
+  }
+
+  function renderDemoControlBar(store) {
+    const mainCol = document.getElementById("main-workspace-col");
+    if (!mainCol || selectedClientId !== null) return;
+    let bar = document.getElementById("pc-demo-control-bar");
+    if (!bar) {
+      bar = document.createElement("div");
+      bar.id = "pc-demo-control-bar";
+      mainCol.insertBefore(bar, mainCol.firstChild);
+    }
+    const activeClient = store.clients.find(x => x.id === store.activeClientId) || store.clients[0];
+    bar.className = "rounded-2xl p-3.5 bg-gradient-to-r from-[#181922] via-[#14151b] to-[#121216] border border-[#d4ff00]/50 flex flex-wrap items-center justify-between gap-3 text-xs shadow-lg";
+    bar.innerHTML = `
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="px-2.5 py-1 rounded-lg bg-[#d4ff00] text-black font-extrabold text-[10px] uppercase">INTERACTIVE DEMO 2.0</span>
+        <div class="flex bg-[#0a0a0c] border border-zinc-700 rounded-xl p-0.5 font-bold text-[11px]">
+          <button type="button" onclick="switchDemoPerspective('client')" class="px-3 py-1.5 rounded-lg cursor-pointer ${demoRoleView === "client" ? "bg-emerald-500 text-black" : "text-zinc-300 hover:text-white"}">🏋️ Client View</button>
+          <button type="button" onclick="switchDemoPerspective('coach')" class="px-3 py-1.5 rounded-lg cursor-pointer ${demoRoleView === "coach" ? "bg-[#d4ff00] text-black" : "text-zinc-300 hover:text-white"}">⚡ Coach OS View</button>
+          <button type="button" onclick="switchDemoPerspective('specialist')" class="px-3 py-1.5 rounded-lg cursor-pointer ${demoRoleView === "specialist" ? "bg-sky-400 text-black" : "text-zinc-300 hover:text-white"}">🩺 Specialist View</button>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="text-[11px] text-zinc-400 hidden xl:inline">Hồ sơ đang mở: <strong class="text-white">${esc(activeClient.full_name)}</strong></span>
+        <button type="button" onclick="simulateDemoWeekAdvance()" class="px-3 py-1.5 rounded-xl bg-[#18181d] hover:bg-zinc-800 border border-[#d4ff00]/40 text-[#d4ff00] font-bold cursor-pointer">⏩ +7 ngày mô phỏng</button>
+        <button type="button" onclick="resetDemoExperience()" class="px-3 py-1.5 rounded-xl bg-[#18181d] hover:bg-zinc-800 border border-zinc-700 text-zinc-300 font-semibold cursor-pointer">↺ Reset Demo</button>
+      </div>
+    `;
+  }
+
+  window.switchDemoPerspective = function(nextRole) {
+    syncActiveWorkspaceBackToStore();
+    applyDemoStoreToWorkspace(nextRole);
+    const store = loadDemoStore();
+    if (nextRole === "specialist") {
+      // Automatically jump to an authorized tab (meals) to demonstrate scoped permission
+      switchSubTab("meals");
+      toast("Đang xem dưới góc nhìn Chuyên gia được mời: chỉ mở khóa Dinh dưỡng & Check-in theo quyền Client cấp!");
+    } else {
+      switchSubTab("home");
+    }
+  };
+
+  // Override openDemoWorkspace & openDemoCoachWorkspace to use the unified interactive demo store
+  window.openDemoWorkspace = function() {
+    const store = loadDemoStore();
+    store.activeClientId = "demo-client-1";
+    saveDemoStore(store);
+    applyDemoStoreToWorkspace("client");
+    switchSubTab("home");
+    toast("Client Demo 2.0: Thử tick Done vào 1 set tạ để bật đồng hồ nghỉ & tính PR, hoặc chuyển sang Coach OS View ở thanh trên!");
+  };
+
+  window.openDemoCoachWorkspace = function() {
+    applyDemoStoreToWorkspace("coach");
+    switchSubTab("home");
+    toast("Coach OS Demo 2.0: Quản lý 3 học viên thực tế, gửi nhắc giữ chân 1-click & xem trước bản nháp AI trực quan!");
+  };
+
+  // Live Rest Timer + Total Session Volume + PR Badge in Tab 1 Workout
+  window.startLiveRestTimer = function(seconds = 90, exName = "") {
+    if (restTimerInterval) clearInterval(restTimerInterval);
+    restTimerRemaining = seconds;
+    restTimerLabel = exName;
+    renderRestTimerBanner();
+    restTimerInterval = setInterval(() => {
+      restTimerRemaining -= 1;
+      if (restTimerRemaining <= 0) {
+        clearInterval(restTimerInterval);
+        restTimerInterval = null;
+        renderRestTimerBanner(true);
+        toast("⏱ Hết giờ nghỉ! Sẵn sàng vào set tiếp theo.");
+      } else {
+        renderRestTimerBanner(false);
+      }
+    }, 1000);
+  };
+
+  window.stopLiveRestTimer = function() {
+    if (restTimerInterval) { clearInterval(restTimerInterval); restTimerInterval = null; }
+    const el = document.getElementById("pc-live-rest-banner");
+    if (el) el.remove();
+  };
+
+  function renderRestTimerBanner(finished = false) {
+    const pane = document.getElementById("pane-workout");
+    if (!pane) return;
+    let banner = document.getElementById("pc-live-rest-banner");
+    if (!banner) {
+      banner = document.createElement("div");
+      banner.id = "pc-live-rest-banner";
+      pane.insertBefore(banner, pane.firstChild);
+    }
+    const mins = Math.floor(Math.max(0, restTimerRemaining) / 60);
+    const secs = String(Math.max(0, restTimerRemaining) % 60).padStart(2, "0");
+    banner.className = "rounded-xl p-3 bg-[#d4ff00]/15 border border-[#d4ff00] flex flex-wrap items-center justify-between gap-2 text-xs";
+    banner.innerHTML = `
+      <div class="flex items-center gap-2.5">
+        <span class="text-base">⏱</span>
+        <div>
+          <strong class="text-[#d4ff00]">${finished ? "Đã nghỉ đủ thời gian!" : `Đồng hồ nghỉ giữa hiệp: ${mins}:${secs}`}</strong>
+          <span class="block text-[11px] text-zinc-300">${esc(restTimerLabel || "Nghỉ phục hồi ATP trước set tiếp theo")}</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <button type="button" onclick="startLiveRestTimer(60, '${esc(restTimerLabel)}')" class="px-2.5 py-1 rounded bg-[#18181d] border border-zinc-700 text-zinc-200 font-bold cursor-pointer">60s</button>
+        <button type="button" onclick="startLiveRestTimer(90, '${esc(restTimerLabel)}')" class="px-2.5 py-1 rounded bg-[#18181d] border border-zinc-700 text-zinc-200 font-bold cursor-pointer">90s</button>
+        <button type="button" onclick="startLiveRestTimer(120, '${esc(restTimerLabel)}')" class="px-2.5 py-1 rounded bg-[#18181d] border border-zinc-700 text-zinc-200 font-bold cursor-pointer">120s</button>
+        <button type="button" onclick="stopLiveRestTimer()" class="px-2.5 py-1 rounded bg-rose-500/20 text-rose-300 font-bold cursor-pointer">Tắt</button>
+      </div>
+    `;
+  }
+
+  // Auto Grocery List Generator in Tab 2 Meals
+  window.toggleAutoGroceryList = function() {
+    const pane = document.getElementById("pane-meals");
+    if (!pane) return;
+    let box = document.getElementById("pc-grocery-list-box");
+    if (box) { box.remove(); return; }
+
+    const items = [];
+    (activeWorkspace.meals || []).forEach(m => {
+      String(m.food || "").split("+").forEach(part => {
+        const clean = part.trim();
+        if (clean && !items.includes(clean)) items.push(clean);
+      });
+    });
+
+    box = document.createElement("div");
+    box.id = "pc-grocery-list-box";
+    box.className = "rounded-xl p-4 bg-[#0a0a0c] border border-[#d4ff00]/40 space-y-2.5 text-xs";
+    box.innerHTML = `
+      <div class="flex items-center justify-between">
+        <strong class="text-[#d4ff00]">🛒 Danh sách nguyên liệu đi chợ tự động (từ thực đơn hiện tại)</strong>
+        <button type="button" onclick="document.getElementById('pc-grocery-list-box')?.remove()" class="text-zinc-400 hover:text-white cursor-pointer">Đóng ×</button>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        ${items.map((it, idx) => `
+          <label class="flex items-center gap-2 p-2 rounded-lg bg-[#121216] border border-zinc-800 cursor-pointer">
+            <input type="checkbox" ${groceryChecklistState[it] ? "checked" : ""} onchange="groceryChecklistState['${esc(it)}']=this.checked" class="accent-[#d4ff00]" />
+            <span class="text-zinc-200">${esc(it)}</span>
+          </label>
+        `).join("")}
+      </div>
+    `;
+    pane.appendChild(box);
+  };
+
+  // Visual Preview Cards for Coach AI Studio (Human-in-the-loop)
+  function renderVisualDraftPreview() {
+    const outEl = document.getElementById("pc-draft-output");
+    const studio = document.getElementById("pc-coach-tools");
+    if (!outEl || !studio) return;
+    let previewBox = document.getElementById("pc-draft-visual-preview");
+    if (!previewBox) {
+      previewBox = document.createElement("div");
+      previewBox.id = "pc-draft-visual-preview";
+      outEl.parentElement.insertBefore(previewBox, outEl);
+    }
+    let parsed = null;
+    try { parsed = JSON.parse(outEl.value); } catch (_) {}
+    if (!parsed) { previewBox.innerHTML = ""; return; }
+
+    let cardsHtml = "";
+    if (parsed.exercises && Array.isArray(parsed.exercises)) {
+      cardsHtml = `
+        <div class="text-[11px] font-bold text-[#d4ff00] mb-1.5">Xem trước giáo án nhóm cơ: ${esc(parsed.muscleGroup || "")} (${parsed.exercises.length} bài tập)</div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-2">
+          ${parsed.exercises.map(ex => `
+            <div class="p-2.5 rounded-lg bg-[#121216] border border-zinc-800">
+              <strong class="text-white text-xs block">${esc(ex.name)}</strong>
+              <span class="text-[11px] text-zinc-400">${(ex.setsLog || []).length} sets • Reps: ${esc(ex.setsLog?.[0]?.reps || "8-10")} • RPE ${esc(ex.setsLog?.[0]?.rpe || 8)}</span>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    } else if (Array.isArray(parsed) && parsed[0]?.food !== undefined) {
+      cardsHtml = `
+        <div class="text-[11px] font-bold text-[#d4ff00] mb-1.5">Xem trước thực đơn AI soạn (${parsed.length} bữa)</div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+          ${parsed.map(m => `
+            <div class="p-2.5 rounded-lg bg-[#121216] border border-zinc-800">
+              <strong class="text-white text-xs">${esc(m.slot)}</strong>
+              <p class="text-[11px] text-zinc-300 mt-0.5">${esc(m.food)}</p>
+              <span class="text-[10px] text-[#d4ff00]">P: ${m.p}g • C: ${m.c}g • F: ${m.f}g</span>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    } else if (Array.isArray(parsed) && parsed[0]?.dose !== undefined) {
+      cardsHtml = `
+        <div class="text-[11px] font-bold text-[#d4ff00] mb-1.5">Xem trước lịch Supplements (${parsed.length} món)</div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-2">
+          ${parsed.map(s => `
+            <div class="p-2.5 rounded-lg bg-[#121216] border border-zinc-800">
+              <strong class="text-white text-xs">${esc(s.name)}</strong>
+              <span class="block text-[11px] text-[#d4ff00]">${esc(s.dose)} • ${esc(s.timing)}</span>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    if (!cardsHtml) { previewBox.innerHTML = ""; return; }
+    previewBox.className = "p-3 rounded-xl bg-[#0a0a0c] border border-[#d4ff00]/40 space-y-2";
+    previewBox.innerHTML = `
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-800 pb-2">
+        <span class="px-2 py-0.5 rounded bg-[#d4ff00]/15 text-[#d4ff00] text-[10px] font-bold">⚡ Tiết kiệm ~40 phút soạn thủ công • Chờ Coach duyệt</span>
+        <span class="text-[10px] text-zinc-400">Có thể chỉnh sửa trực tiếp JSON bên dưới trước khi áp dụng</span>
+      </div>
+      ${cardsHtml}
+    `;
+  }
+
+  // Hook into updateSetLog to trigger Live Rest Timer when marking Done & sync store
+  const _prevUpdateSetLog = window.updateSetLog;
+  window.updateSetLog = function(exIdx, setIdx, field, val) {
+    _prevUpdateSetLog(exIdx, setIdx, field, val);
+    if (field === "done" && val === true) {
+      const ex = activeWorkspace.programs[selectedMuscle]?.[exIdx];
+      const rpe = Number(ex?.setsLog?.[setIdx]?.rpe) || 8;
+      const restSec = rpe >= 8.5 ? 120 : 90;
+      startLiveRestTimer(restSec, ex?.name || "");
+    }
+    renderWorkspace();
+    syncActiveWorkspaceBackToStore();
+  };
+
+  // Hook into generateCoachDraft & applyCoachDraft for visual preview & cross-demo sync
+  const _prevGenDraft = window.generateCoachDraft;
+  window.generateCoachDraft = async function() {
+    await _prevGenDraft();
+    renderVisualDraftPreview();
+  };
+
+  const _prevApplyDraft = window.applyCoachDraft;
+  window.applyCoachDraft = function() {
+    _prevApplyDraft();
+    syncActiveWorkspaceBackToStore();
+    if (selectedClientId === null) {
+      toast("Đã áp dụng bản nháp! Bấm '🏋️ Client View' trên thanh Demo để xem ngay dưới góc nhìn học viên.");
+    }
+  };
+
+  // Enhance renderWorkspace with Session Volume + PR Badges + Trial Tracker Banner + Grocery List Button
+  const _prevRenderWorkspaceV51 = window.renderWorkspace;
+  window.renderWorkspace = function() {
+    _prevRenderWorkspaceV51();
+
+    // 1. Add Session Volume & PR summary bar in Workout pane
+    const workoutPane = document.getElementById("pane-workout");
+    if (workoutPane) {
+      const list = activeWorkspace.programs[selectedMuscle] || [];
+      let totalSets = 0, doneSets = 0, totalVol = 0, prCount = 0;
+      list.forEach(ex => {
+        (ex.setsLog || []).forEach(s => {
+          totalSets += 1;
+          if (s.done) doneSets += 1;
+          const w = parseFloat(s.weight) || 0;
+          const r = parseInt(String(s.reps || "0").split("-")[0], 10) || 0;
+          if (s.done && w > 0 && r > 0) totalVol += w * r;
+          const pw = parseFloat(s.prevWeight) || 0;
+          if (w > 0 && pw > 0 && w > pw) prCount += 1;
+        });
+      });
+      let volBar = document.getElementById("pc-session-volume-bar");
+      if (!volBar) {
+        volBar = document.createElement("div");
+        volBar.id = "pc-session-volume-bar";
+        workoutPane.insertBefore(volBar, document.getElementById("workout-cards-list"));
+      }
+      volBar.className = "grid grid-cols-3 gap-2 p-3 rounded-xl bg-[#0a0a0c] border border-zinc-800 text-center text-xs";
+      volBar.innerHTML = `
+        <div><span class="text-[10px] text-zinc-400 block">Tiến độ buổi tập</span><strong class="text-white text-sm">${doneSets}/${totalSets} sets</strong></div>
+        <div><span class="text-[10px] text-zinc-400 block">Tổng khối lượng (Volume)</span><strong class="text-[#d4ff00] text-sm">${totalVol.toLocaleString("vi-VN")} kg</strong></div>
+        <div><span class="text-[10px] text-zinc-400 block">Kỷ lục mới (PR)</span><strong class="text-emerald-300 text-sm">${prCount > 0 ? prCount + " NEW PR 🔥" : "Đang theo dõi"}</strong></div>
+      `;
+    }
+
+    // 2. Add Auto Grocery List button in Meals pane
+    const mealsPane = document.getElementById("pane-meals");
+    if (mealsPane && !document.getElementById("btn-auto-grocery")) {
+      const btnRow = mealsPane.querySelector(".flex.flex-wrap.items-center.gap-2");
+      if (btnRow) {
+        btnRow.insertAdjacentHTML("afterbegin", `<button type="button" id="btn-auto-grocery" onclick="toggleAutoGroceryList()" class="px-3 py-1.5 rounded-lg bg-[#18181d] hover:bg-zinc-800 border border-emerald-500/40 text-emerald-300 text-xs font-bold cursor-pointer">🛒 Danh sách đi chợ</button>`);
+      }
+    }
+
+    // 3. Add Trial Progress Tracker card on Home pane when in Client Demo
+    const homePane = document.getElementById("pane-home");
+    if (homePane && selectedClientId === null && demoRoleView === "client" && !document.getElementById("pc-trial-tracker-card")) {
+      const c = activeWorkspace.clientProfile || {};
+      if (c.trialDay) {
+        homePane.insertAdjacentHTML("afterbegin", `
+          <div id="pc-trial-tracker-card" class="rounded-2xl p-4 bg-gradient-to-r from-emerald-500/15 via-[#121216] to-[#121216] border border-emerald-500/40 flex flex-wrap items-center justify-between gap-3 text-xs">
+            <div class="space-y-1">
+              <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-bold uppercase">GÓI ĐANG KÍCH HOẠT • NGÀY ${c.trialDay}/7 TUẦN TẬP THỬ (299.000Đ)</span>
+              <p class="text-white font-bold text-sm">Quyền lợi tuần thử: ✓ Giáo án cá nhân • ✓ Chat 1-1 • ✓ 1 phiên rà Form/Thực đơn</p>
+              <p class="text-zinc-400">Hoàn 100% nếu Coach không phản hồi trong 24h. Sau ngày 7 có thể nâng cấp gói tháng (1.600.000đ/tháng).</p>
+            </div>
+            <button type="button" onclick="toast('Đã gửi yêu cầu nâng cấp lên Gói đồng hành 1-1 tháng tới Coach!')" class="px-4 py-2 rounded-xl btn-volt cursor-pointer">Nâng cấp gói tháng →</button>
+          </div>
+        `);
+      }
+    }
+
+    syncActiveWorkspaceBackToStore();
+  };
 })();
 </script>
 
