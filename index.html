@@ -44,7 +44,7 @@
       #workout-cards-list input[type=checkbox], #meals-tbody input[type=checkbox] { width: 24px; height: 24px; }
       #pane-meals table { min-width: 560px; }
       #app-shell main { padding-bottom: 96px; }
-      #sub-tabs-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 45; display: grid !important; grid-template-columns: repeat(5, 1fr); gap: 4px; border-radius: 0 !important; border-width: 1px 0 0 0 !important; background: #0e0e12 !important; padding: 8px 6px calc(8px + env(safe-area-inset-bottom)) !important; }
+      #sub-tabs-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 45; display: grid !important; grid-template-columns: repeat(6, 1fr); gap: 4px; border-radius: 0 !important; border-width: 1px 0 0 0 !important; background: #0e0e12 !important; padding: 8px 6px calc(8px + env(safe-area-inset-bottom)) !important; }
       #sub-tabs-bar button { padding: 12px 4px !important; font-size: 13px !important; text-align: center; border-radius: 10px !important; }
       #toast-banner { left: 12px; right: 12px; bottom: 100px; max-width: none; }
     }
@@ -87,6 +87,7 @@
     <main class="max-w-7xl w-full mx-auto px-4 py-7 space-y-8 flex-1">
       <!-- HERO -->
       <section class="panel rounded-2xl p-6 md:p-8 bg-gradient-to-br from-[#15161b] to-[#0d0d11] space-y-4">
+        <div class="flex items-center gap-3 pb-1"><img data-pc-logo alt="ProCoachMatch AI" class="pc-logo-hero" /><div class="leading-tight"><div class="font-display text-2xl font-extrabold uppercase text-white">ProCoachMatch <span class="text-[#d4ff00]">AI</span></div><div class="text-[11px] text-zinc-400" data-vi="Sảnh Coach &amp; hệ điều hành 1-1" data-en="Coach marketplace &amp; 1-1 coaching OS"></div></div></div>
         <div class="flex flex-wrap items-center gap-2">
           <span id="hero-pill" class="px-3 py-1 rounded-full bg-[#d4ff00]/15 border border-[#d4ff00]/40 text-[#d4ff00] text-xs font-bold">
             Chứng chỉ kiểm duyệt • Tuần tập thử 299.000đ • Nhật ký từng Set • Cảnh báo giữ chân
@@ -110,6 +111,16 @@
       </section>
 
       <!-- INTAKE -->
+      <section id="portal-section" class="space-y-4">
+        <div><span class="text-[11px] font-bold uppercase text-[#d4ff00]" data-vi="Cổng vào" data-en="Entry portals"></span>
+        <h2 class="font-display text-3xl font-extrabold uppercase text-white mt-0.5" data-vi="Chọn cổng của bạn" data-en="Choose your portal"></h2></div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <button type="button" onclick="openAuthModal('signup','client')" class="pc-portal text-left"><span class="pc-portal-ic">🏋️</span><span class="pc-portal-t" data-vi="Học viên" data-en="Client"></span><span class="pc-portal-d" data-vi="Tìm Coach, tập thử 1 tuần, ghi nhật ký từng set và nhắn tin trực tiếp với Coach." data-en="Find a coach, start a 1-week trial, log every set and chat directly with your coach."></span><span class="pc-portal-go" data-vi="Đăng ký học viên →" data-en="Join as client →"></span></button>
+          <button type="button" onclick="openAuthModal('signup','coach')" class="pc-portal text-left"><span class="pc-portal-ic">⚡</span><span class="pc-portal-t" data-vi="Coach" data-en="Coach"></span><span class="pc-portal-d" data-vi="Đăng chứng chỉ, nhận học viên, quản lý giáo án, thực đơn và cảnh báo giữ chân." data-en="Upload credentials, accept clients, manage programs, meals and retention alerts."></span><span class="pc-portal-go" data-vi="Đăng ký Coach →" data-en="Join as coach →"></span></button>
+          <button type="button" onclick="openAuthModal('login')" class="pc-portal text-left"><span class="pc-portal-ic">🛡️</span><span class="pc-portal-t" data-vi="Quản trị" data-en="Admin"></span><span class="pc-portal-d" data-vi="Duyệt chứng chỉ Coach, kiểm soát chất lượng và nhật ký kiểm duyệt." data-en="Review coach credentials, quality control and audit log."></span><span class="pc-portal-go" data-vi="Đăng nhập →" data-en="Sign in →"></span></button>
+        </div>
+      </section>
+
       <section id="intake-section" class="panel rounded-2xl p-5 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-800 pb-3">
           <div>
@@ -277,7 +288,7 @@
     <footer class="bg-[#0b0b0e] border-t border-zinc-800 mt-10">
       <div class="max-w-7xl mx-auto px-4 py-6 text-xs text-zinc-400 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-3">
-          <div><strong class="text-white">ProCoachMatch AI</strong> • support@procoachmatch.ai • Cầu Giấy, Hanoi, Vietnam</div>
+          <div class="flex items-center gap-2"><img data-pc-logo alt="" class="h-6 w-6 rounded" /><span><strong class="text-white">ProCoachMatch AI</strong> • support@procoachmatch.ai • Cầu Giấy, Hanoi, Vietnam</span></div>
           <div class="flex flex-wrap gap-4 text-[#d4ff00]">
             <button type="button" id="ft-terms" onclick="openLegalModal('terms')" class="hover:underline cursor-pointer">Điều khoản sử dụng</button>
             <button type="button" id="ft-privacy" onclick="openLegalModal('privacy')" class="hover:underline cursor-pointer">Chính sách dữ liệu (Nghị định 13/2023)</button>
@@ -379,6 +390,7 @@
 
   <div id="auth-screen" class="hidden min-h-screen flex items-center justify-center p-4">
     <div class="max-w-md w-full panel rounded-2xl p-6 space-y-5 shadow-2xl">
+      <div class="flex justify-center"><img data-pc-logo alt="ProCoachMatch AI" class="pc-logo-auth" /></div>
       <div class="flex items-center justify-between">
         <button type="button" onclick="closeAuthModal()" class="text-xs text-zinc-400 hover:text-white cursor-pointer">← Back</button>
         <span id="selected-coach-pill" class="hidden px-2 py-0.5 rounded bg-[#d4ff00]/15 text-[#d4ff00] text-[10px] font-bold"></span>
@@ -2224,6 +2236,7 @@
   let pcTeamMessages = [];
   let pcDemoRole = "client";
   let pcDemoClients = [];
+  window.pcGetRoster=()=>pcDemoRole==="coach"?pcDemoClients:managedClients; window.pcIsDemoCoach=()=>pcDemoRole==="coach";
   let pcDraftKind = "workout";
 
   const pcEsc = (v) => typeof esc === "function" ? esc(v ?? "") : String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -2368,7 +2381,7 @@
     if (error) { console.warn("Coach roster:", error.message); return; }
     managedClients = clients || [];
     const ids = managedClients.map(c => c.id);
-    let checkinByClient = {};
+    let checkinByClient = window.pcCheckinByClient = {};
     if (ids.length) {
       const { data: wsRows } = await supabaseClient.from("client_workspaces").select("client_id,checkins").in("client_id", ids);
       (wsRows || []).forEach(row => {
@@ -3095,5 +3108,358 @@
 })();
 </script>
 
+<style id="pc-ws-css">
+.pc-logo-hero{height:64px;width:64px;border-radius:16px;box-shadow:0 0 0 1px #3f3f46,0 0 32px rgba(212,255,0,.25)}
+.pc-logo-auth{height:64px;width:64px;border-radius:16px;box-shadow:0 0 0 1px #3f3f46,0 0 28px rgba(212,255,0,.22)}
+.pc-portal{display:flex;flex-direction:column;gap:8px;padding:20px;border-radius:16px;background:linear-gradient(160deg,#17181e,#0d0d11);border:1px solid #27272a;transition:.2s;cursor:pointer}
+.pc-portal:hover{border-color:#d4ff00;transform:translateY(-2px);box-shadow:0 12px 30px -12px rgba(212,255,0,.25)}
+.pc-portal-ic{font-size:26px;width:48px;height:48px;display:grid;place-items:center;border-radius:12px;background:rgba(212,255,0,.12)}
+.pc-portal-t{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:26px;text-transform:uppercase;color:#fff;line-height:1}
+.pc-portal-d{font-size:12px;color:#a1a1aa;line-height:1.55;flex:1}
+.pc-portal-go{font-size:12px;font-weight:700;color:#d4ff00}
+/* workspace */
+#app-shell header img{height:40px;width:40px;border-radius:10px}
+#sub-tabs-bar{gap:4px}
+.pc-tab{display:flex;align-items:center;gap:6px;padding:8px 12px;border-radius:10px;color:#a1a1aa;font-weight:700;font-size:12px;cursor:pointer;transition:.15s;white-space:nowrap}
+.pc-tab:hover{color:#fff;background:#18181d}
+.pc-tab.active{background:#d4ff00;color:#09090b}
+.pc-tab .pc-ti{font-size:14px}
+.pc-home{display:flex;flex-direction:column;gap:16px}
+.pc-hero{position:relative;overflow:hidden;border-radius:20px;padding:22px;background:radial-gradient(120% 140% at 100% 0%,rgba(212,255,0,.16),transparent 55%),linear-gradient(135deg,#1a1b22,#0d0d11);border:1px solid #2a2b33}
+.pc-hero:before{content:"";position:absolute;right:-40px;top:-40px;width:220px;height:220px;border-radius:50%;background:var(--pc-logo) center/cover;opacity:.07;filter:grayscale(1)}
+.pc-hello{font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase;font-size:34px;line-height:1;color:#fff}
+.pc-hello b{color:#d4ff00}
+.pc-sub{font-size:12px;color:#a1a1aa;margin-top:6px}
+.pc-btn{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:12px;font-size:12px;font-weight:700;cursor:pointer;border:1px solid #3f3f46;background:#18181d;color:#fff;transition:.15s}
+.pc-btn:hover{border-color:#d4ff00;color:#d4ff00}
+.pc-btn.primary{background:#d4ff00;color:#09090b;border-color:#d4ff00}
+.pc-btn.primary:hover{background:#e2ff4d;color:#09090b}
+.pc-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:768px){.pc-stats{grid-template-columns:repeat(4,1fr)}}
+.pc-stat{padding:14px;border-radius:16px;background:#121216;border:1px solid #27272a;position:relative;overflow:hidden}
+.pc-stat .k{font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#71717a}
+.pc-stat .v{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:34px;line-height:1.05;color:#fff;margin-top:4px}
+.pc-stat .v small{font-size:13px;color:#a1a1aa;font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;margin-left:3px}
+.pc-stat .d{font-size:11px;margin-top:2px;color:#a1a1aa}
+.pc-stat.hot{border-color:rgba(251,191,36,.5)}
+.pc-up{color:#6ee7b7!important}.pc-down{color:#fda4af!important}.pc-warn{color:#fcd34d!important}
+.pc-grid2{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:1024px){.pc-grid2{grid-template-columns:1.15fr 1fr}}
+.pc-card{border-radius:16px;background:#121216;border:1px solid #27272a;padding:16px}
+.pc-card h3{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#d4ff00;margin-bottom:10px}
+.pc-task{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:11px 12px;border-radius:12px;background:#0a0a0c;border:1px solid #27272a;cursor:pointer;transition:.15s;margin-bottom:8px}
+.pc-task:hover{border-color:#d4ff00}
+.pc-task .ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:#18181d;font-size:17px;flex:none}
+.pc-task .tt{font-size:13px;font-weight:700;color:#fff}.pc-task .ds{font-size:11px;color:#a1a1aa}
+.pc-task .bar{height:5px;border-radius:99px;background:#27272a;margin-top:6px;overflow:hidden}.pc-task .bar i{display:block;height:100%;background:#d4ff00;border-radius:99px}
+.pc-task.done .ic{background:rgba(110,231,183,.15)}.pc-task.done .bar i{background:#6ee7b7}
+.pc-chip{display:inline-block;padding:2px 8px;border-radius:99px;font-size:10px;font-weight:700}
+.pc-chip.ok{background:rgba(110,231,183,.15);color:#6ee7b7}.pc-chip.warn{background:rgba(251,191,36,.15);color:#fcd34d}.pc-chip.vol{background:rgba(212,255,0,.14);color:#d4ff00}
+.pc-ai{border-radius:16px;padding:16px;background:linear-gradient(135deg,rgba(212,255,0,.12),rgba(212,255,0,.03));border:1px solid rgba(212,255,0,.4)}
+.pc-ai h3{color:#d4ff00;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.pc-ai p{font-size:13px;color:#e4e4e7;line-height:1.6;margin-top:6px}
+.pc-client{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px;border-radius:14px;background:#0a0a0c;border:1px solid #27272a;cursor:pointer;margin-bottom:8px;transition:.15s}
+.pc-client:hover,.pc-client.sel{border-color:#d4ff00}
+.pc-av{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:800;color:#09090b;background:linear-gradient(135deg,#d4ff00,#8bd100);flex:none}
+.pc-ring{position:relative;width:112px;height:112px;flex:none}
+.pc-ring span{position:absolute;inset:0;display:grid;place-items:center;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:30px;color:#fff}
+.pc-hero-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;position:relative}
+.pc-macro{margin-bottom:8px}.pc-macro .r{display:flex;justify-content:space-between;font-size:11px;color:#a1a1aa;margin-bottom:3px}
+.pc-macro .b{height:6px;border-radius:99px;background:#27272a;overflow:hidden}.pc-macro .b i{display:block;height:100%;border-radius:99px}
+@media(max-width:767px){
+ #app-shell header .font-display{font-size:18px!important}
+ #sub-tabs-bar .pc-tab{flex-direction:column;gap:2px;padding:8px 0!important;font-size:10px!important;justify-content:center;border-radius:10px!important}
+ #sub-tabs-bar .pc-tab .pc-cnt{display:none}
+ .pc-tab .pc-ti{font-size:18px}
+ .pc-hello{font-size:28px}
+}
+</style>
+<script id="pc-ws-js">
+/* ProCoachMatch AI — Workspace v3: role-based Home (Client / Coach), tab bar, logo, VI/EN hooks */
+(() => {
+  const $ = id => document.getElementById(id);
+  const E = v => (typeof esc === "function" ? esc(v ?? "") : String(v ?? ""));
+  const TABS = ["home", "workout", "meals", "checkin", "supps", "chat"];
+  const TAB_META = {
+    home: ["🏠", "Trang chủ", "Home"], workout: ["🏋️", "Giáo án", "Workout"], meals: ["🍽️", "Dinh dưỡng", "Meals"],
+    checkin: ["📈", "Check-in", "Check-in"], supps: ["💊", "Bổ sung", "Supps"], chat: ["💬", "Chat", "Chat"]
+  };
+  const isCoach = () => currentProfile?.role === "coach" || (window.pcIsDemoCoach && window.pcIsDemoCoach());
+  const kcal = m => (+m.p || 0) * 4 + (+m.c || 0) * 4 + (+m.f || 0) * 9;
+  const isDoneToday = x => (x.doneDates || []).includes(todayKey());
+  const daysSince = d => { if (!d) return null; const t = new Date(d); if (isNaN(t)) return null; return Math.floor((Date.now() - t.getTime()) / 86400000); };
+  const firstName = n => ((n || "").replace(/\(.*?\)/g, "").trim().split(/\s+/).pop()) || "";
+  const dateLabel = () => new Date().toLocaleDateString(currentLang === "en" ? "en-GB" : "vi-VN", { weekday: "long", day: "numeric", month: "long" });
+  const greet = () => { const h = new Date().getHours(); return currentLang === "en" ? (h < 12 ? "Good morning" : h < 18 ? "Good afternoon" : "Good evening") : (h < 12 ? "Chào buổi sáng" : h < 18 ? "Chào buổi chiều" : "Chào buổi tối"); };
+
+  /* ---------- logo ---------- */
+  function applyLogo() {
+    const src = document.querySelector("#marketplace-landing header img")?.src;
+    if (!src) return;
+    document.querySelectorAll("img[data-pc-logo]").forEach(i => { if (!i.src || i.src === location.href) i.src = src; });
+    document.documentElement.style.setProperty("--pc-logo", `url("${src}")`);
+  }
+  /* ---------- static bilingual text ---------- */
+  function applyLang() {
+    document.querySelectorAll("[data-vi][data-en]").forEach(el => { el.textContent = currentLang === "en" ? el.dataset.en : el.dataset.vi; });
+  }
+
+  /* ---------- tab bar ---------- */
+  function buildTabs() {
+    const bar = $("sub-tabs-bar"); if (!bar || bar.dataset.pc) return;
+    bar.dataset.pc = "1";
+    bar.className = "flex flex-wrap gap-1 bg-[#0a0a0c] p-1 rounded-xl border border-zinc-800";
+    bar.innerHTML = TABS.map(k => {
+      const m = TAB_META[k];
+      const cnt = k === "checkin" ? ` <span class="pc-cnt">(<span id="checkin-count-pill">0</span>)</span>` : k === "chat" ? ` <span class="pc-cnt">(<span id="chat-count-pill">0</span>)</span>` : "";
+      return `<button type="button" id="sub-${k}" onclick="switchSubTab('${k}')" class="pc-tab"><span class="pc-ti">${m[0]}</span><span><span data-vi="${m[1]}" data-en="${m[2]}">${m[1]}</span>${cnt}</span></button>`;
+    }).join("");
+    if (!$("pane-home")) {
+      const sec = document.createElement("section");
+      sec.id = "pane-home"; sec.className = "pc-home";
+      $("pane-workout")?.parentElement.insertBefore(sec, $("pane-workout"));
+    }
+    applyLang();
+  }
+
+  window.switchSubTab = function (tab) {
+    TABS.forEach(k => {
+      $("pane-" + k)?.classList.toggle("hidden", k !== tab);
+      $("sub-" + k)?.classList.toggle("active", k === tab);
+    });
+    const tools = $("pc-coach-tools");
+    if (tools) tools.classList.toggle("hidden", !(isCoach() && ["workout", "meals", "supps"].includes(tab)));
+    if (tab === "home") renderHome();
+    if (tab === "chat") { try { renderChatFeed(); } catch (e) {} }
+  };
+
+  /* ---------- helpers: stats ---------- */
+  function wsStats() {
+    const ws = activeWorkspace || {};
+    const list = (ws.programs || {})[selectedMuscle] || [];
+    const sets = list.flatMap(ex => ex.setsLog || []);
+    const setsDone = sets.filter(s => s.done).length;
+    const meals = ws.meals || [], supps = ws.supps || [];
+    const mDone = meals.filter(isDoneToday), sDone = supps.filter(isDoneToday);
+    const sum = (arr, f) => arr.reduce((a, x) => a + (+x[f] || 0), 0);
+    const ci = (ws.checkins || []).filter(x => x.weight).slice().sort((a, b) => (a.date || "").localeCompare(b.date || ""));
+    const total = sets.length + meals.length + supps.length;
+    const done = setsDone + mDone.length + sDone.length;
+    return {
+      list, sets: sets.length, setsDone, meals: meals.length, mealsDone: mDone.length, supps: supps.length, suppsDone: sDone.length,
+      kcalT: meals.reduce((a, m) => a + kcal(m), 0), kcalE: mDone.reduce((a, m) => a + kcal(m), 0),
+      pT: sum(meals, "p"), pE: sum(mDone, "p"), cT: sum(meals, "c"), cE: sum(mDone, "c"), fT: sum(meals, "f"), fE: sum(mDone, "f"),
+      checkins: ci, lastCi: ci[ci.length - 1], firstCi: ci[0], ciAge: daysSince(ci[ci.length - 1]?.date),
+      pct: total ? Math.round(done / total * 100) : 0, total
+    };
+  }
+  function ring(pct, label) {
+    const r = 48, c = 2 * Math.PI * r;
+    return `<div class="pc-ring"><svg viewBox="0 0 112 112" width="112" height="112"><circle cx="56" cy="56" r="${r}" stroke="#27272a" stroke-width="9" fill="none"/><circle cx="56" cy="56" r="${r}" stroke="#d4ff00" stroke-width="9" fill="none" stroke-linecap="round" stroke-dasharray="${(c * pct / 100).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 56 56)"/></svg><span>${pct}%</span></div>`;
+  }
+  function spark(vals) {
+    if (vals.length < 2) return `<p class="text-xs text-zinc-500 py-6 text-center">${tr("Cần ít nhất 2 lần check-in để vẽ biểu đồ.", "Add at least 2 check-ins to see the trend.")}</p>`;
+    const w = 300, h = 80, p = 6, mn = Math.min(...vals), mx = Math.max(...vals), rg = (mx - mn) || 1;
+    const pts = vals.map((v, i) => [p + i * (w - 2 * p) / (vals.length - 1), h - p - (v - mn) / rg * (h - 2 * p)]);
+    const line = pts.map(q => q.map(n => n.toFixed(1)).join(",")).join(" ");
+    const last = pts[pts.length - 1];
+    return `<svg viewBox="0 0 ${w} ${h}" class="w-full" style="height:90px"><defs><linearGradient id="pcg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d4ff00" stop-opacity=".35"/><stop offset="1" stop-color="#d4ff00" stop-opacity="0"/></linearGradient></defs><polygon points="${p},${h} ${line} ${w - p},${h}" fill="url(#pcg)"/><polyline points="${line}" fill="none" stroke="#d4ff00" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${last[0]}" cy="${last[1]}" r="4.5" fill="#d4ff00"/></svg>`;
+  }
+  const macro = (label, e, t, color) => `<div class="pc-macro"><div class="r"><span>${label}</span><span>${Math.round(e)} / ${Math.round(t)} g</span></div><div class="b"><i style="width:${t ? Math.min(100, e / t * 100) : 0}%;background:${color}"></i></div></div>`;
+  const task = (tab, ic, title, desc, done, total) => {
+    const pct = total ? Math.round(done / total * 100) : 0;
+    return `<button type="button" class="pc-task ${total && done >= total ? "done" : ""}" onclick="switchSubTab('${tab}')"><span class="ic">${total && done >= total ? "✅" : ic}</span><span class="flex-1 min-w-0"><span class="block tt">${title}</span><span class="block ds">${desc}</span><span class="bar block"><i style="width:${pct}%"></i></span></span><span class="text-xs font-bold text-zinc-400">${total ? done + "/" + total : "—"}</span></button>`;
+  };
+
+  /* ---------- CLIENT HOME ---------- */
+  function clientHome() {
+    const st = wsStats(), prof = (activeWorkspace || {}).clientProfile || currentProfile || {};
+    const coach = (typeof COACH_DIRECTORY !== "undefined" ? COACH_DIRECTORY : []).find(c => (c.email || "").toLowerCase() === (prof.coach_email || "").toLowerCase());
+    const coachName = coach?.name || (prof.coach_email ? prof.coach_email : tr("Chưa ghép Coach", "No coach yet"));
+    const dW = st.lastCi && st.firstCi && st.lastCi !== st.firstCi ? +(st.lastCi.weight - st.firstCi.weight).toFixed(1) : null;
+    const msgs = (typeof chatMessages !== "undefined" ? chatMessages : []) || [];
+    const lastMsg = msgs.length ? msgs[msgs.length - 1] : null;
+    // simulated AI tip
+    let tip;
+    if (st.ciAge === null || st.ciAge >= 7) tip = tr("Đã hơn một tuần chưa check-in. Cập nhật cân nặng, vòng eo và giấc ngủ để Coach điều chỉnh kịp thời.", "It's been over a week since your last check-in. Log weight, waist and sleep so your coach can adjust in time.");
+    else if (st.mealsDone > 0 && st.pT && st.pE / st.pT < 0.6) tip = tr("Đạm hôm nay mới đạt " + Math.round(st.pE / st.pT * 100) + "% mục tiêu. Bữa tới ưu tiên 30–40g đạm: ức gà, cá, trứng hoặc sữa chua Hy Lạp.", "Protein is at " + Math.round(st.pE / st.pT * 100) + "% of target. Make your next meal 30–40g protein: chicken, fish, eggs or Greek yogurt.");
+    else if (st.sets && st.setsDone === st.sets) tip = tr("Bạn đã hoàn thành toàn bộ set hôm nay. Ưu tiên ngủ 7–8 giờ và uống đủ nước để phục hồi.", "All sets done today. Prioritise 7–8h sleep and enough water to recover.");
+    else if (!st.sets) tip = tr("Chưa có giáo án cho nhóm cơ này. Nhắn Coach hoặc dùng AI để xin bản nháp đầu tiên.", "No program yet for this muscle group. Message your coach or use AI for a first draft.");
+    else tip = tr("Giữ nhịp đều: hoàn thành từng set, ghi lại mức tạ và RPE. Tiến bộ nhỏ mỗi tuần là cách nhanh nhất.", "Keep a steady rhythm: finish each set and log weight and RPE. Small weekly progress wins.");
+    return `
+    <div class="pc-hero"><div class="pc-hero-row">
+      <div class="min-w-0">
+        <div class="text-[11px] font-bold uppercase tracking-wider text-zinc-400">${E(dateLabel())}</div>
+        <div class="pc-hello mt-1">${greet()}, <b>${E(firstName(prof.full_name) || tr("bạn", "there"))}</b> 👋</div>
+        <div class="pc-sub">${tr("Coach của bạn", "Your coach")}: <b class="text-white">${E(coachName)}</b> · ${tr("Mục tiêu hôm nay", "Today's goal")}: ${tr("hoàn thành 100% kế hoạch", "complete 100% of the plan")}</div>
+        <div class="flex flex-wrap gap-2 mt-4">
+          <button class="pc-btn primary" onclick="switchSubTab('workout')">🏋️ ${tr("Bắt đầu buổi tập", "Start workout")}</button>
+          <button class="pc-btn" onclick="switchSubTab('checkin')">📈 ${tr("Check-in tuần", "Weekly check-in")}</button>
+          <button class="pc-btn" onclick="switchSubTab('chat')">💬 ${tr("Nhắn Coach", "Message coach")}</button>
+        </div>
+      </div>
+      <div class="flex items-center gap-3">${ring(st.pct)}<div class="text-xs text-zinc-400 leading-snug"><b class="text-white text-sm block">${tr("Hôm nay", "Today")}</b>${st.total ? tr("hoàn thành kế hoạch", "of plan completed") : tr("chưa có kế hoạch", "no plan yet")}</div></div>
+    </div></div>
+
+    <div class="pc-stats">
+      <div class="pc-stat"><div class="k">${tr("Cân nặng", "Weight")}</div><div class="v">${st.lastCi ? st.lastCi.weight : "—"}<small>kg</small></div><div class="d ${dW === null ? "" : dW <= 0 ? "pc-up" : "pc-warn"}">${dW === null ? tr("Chưa đủ dữ liệu", "Not enough data") : (dW > 0 ? "+" : "") + dW + " kg " + tr("từ đầu", "since start")}</div></div>
+      <div class="pc-stat"><div class="k">${tr("Calo đã nạp", "Calories eaten")}</div><div class="v">${Math.round(st.kcalE)}<small>/ ${Math.round(st.kcalT)}</small></div><div class="d">${st.mealsDone}/${st.meals} ${tr("bữa hoàn thành", "meals done")}</div></div>
+      <div class="pc-stat"><div class="k">${tr("Đạm hôm nay", "Protein today")}</div><div class="v">${Math.round(st.pE)}<small>/ ${Math.round(st.pT)} g</small></div><div class="d">${st.pT ? Math.round(st.pE / st.pT * 100) : 0}% ${tr("mục tiêu", "of target")}</div></div>
+      <div class="pc-stat"><div class="k">${tr("Set hoàn thành", "Sets done")}</div><div class="v">${st.setsDone}<small>/ ${st.sets}</small></div><div class="d">${E(String(selectedMuscle || "").replace(/\s*\(v\d+\)/, ""))}</div></div>
+    </div>
+
+    <div class="pc-grid2">
+      <div class="pc-card"><h3>${tr("Việc cần làm hôm nay", "Today's to-do")}</h3>
+        ${task("workout", "🏋️", tr("Buổi tập", "Workout"), E(String(selectedMuscle || "").replace(/\s*\(v\d+\)/, "")) + " · " + st.list.length + " " + tr("bài", "exercises"), st.setsDone, st.sets)}
+        ${task("meals", "🍽️", tr("Bữa ăn", "Meals"), Math.round(st.kcalE) + " / " + Math.round(st.kcalT) + " kcal", st.mealsDone, st.meals)}
+        ${task("supps", "💊", tr("Thực phẩm bổ sung", "Supplements"), tr("Đánh dấu khi đã dùng", "Tick when taken"), st.suppsDone, st.supps)}
+        ${task("checkin", "📈", tr("Check-in tuần", "Weekly check-in"), st.ciAge === null ? tr("Chưa có check-in nào", "No check-ins yet") : tr("Lần gần nhất " + st.ciAge + " ngày trước", st.ciAge + " day(s) ago"), st.ciAge !== null && st.ciAge < 7 ? 1 : 0, 1)}
+      </div>
+      <div class="space-y-4">
+        <div class="pc-card"><h3>${tr("Xu hướng cân nặng", "Weight trend")}</h3>${spark(st.checkins.map(c => +c.weight))}</div>
+        <div class="pc-card"><h3>Macros</h3>${macro("Protein", st.pE, st.pT, "#d4ff00")}${macro("Carbs", st.cE, st.cT, "#38bdf8")}${macro("Fat", st.fE, st.fT, "#fb923c")}</div>
+      </div>
+    </div>
+
+    <div class="pc-grid2">
+      <div class="pc-ai"><h3>✨ ${tr("AI gợi ý cho bạn", "AI tip for you")} <span class="pc-chip vol ml-1">${tr("mô phỏng", "simulated")}</span></h3><p>${tip}</p>
+        <div class="flex flex-wrap gap-2 mt-3"><button class="pc-btn" onclick="switchSubTab('checkin');summarizeCheckinsWithAI&&summarizeCheckinsWithAI()">✨ ${tr("AI tóm tắt tiến độ", "AI progress summary")}</button><button class="pc-btn" onclick="switchSubTab('meals')">📷 ${tr("Quét ảnh món ăn", "Scan a meal photo")}</button></div></div>
+      <div class="pc-card"><h3>${tr("Tin nhắn từ Coach", "From your coach")}</h3>
+        ${lastMsg ? `<div class="p-3 rounded-xl bg-[#0a0a0c] border border-zinc-800"><div class="text-[11px] font-bold text-[#d4ff00]">${E(lastMsg.sender_name || "")}</div><div class="text-sm text-zinc-200 mt-1">${E(lastMsg.content || "")}</div></div>` : `<p class="text-xs text-zinc-500">${tr("Chưa có tin nhắn.", "No messages yet.")}</p>`}
+        <button class="pc-btn mt-3" onclick="switchSubTab('chat')">💬 ${tr("Mở chat", "Open chat")}</button></div>
+    </div>`;
+  }
+
+  /* ---------- COACH HOME ---------- */
+  function coachHome() {
+    const roster = (window.pcGetRoster && window.pcGetRoster()) || [];
+    const demo = window.pcIsDemoCoach && window.pcIsDemoCoach();
+    const map = window.pcCheckinByClient || {};
+    const info = roster.map((c, i) => {
+      const age = demo ? [2, 12, 4][i % 3] : daysSince(map[c.id] || c.last_checkin_at || c.updated_at || c.created_at);
+      return { c, age, alert: age !== null && age >= 10 };
+    });
+    const n = info.length, alerts = info.filter(x => x.alert), active = info.filter(x => x.age !== null && x.age <= 7).length;
+    const retention = n ? Math.round((n - alerts.length) / n * 100) : 0;
+    const st = wsStats(), sel = (activeWorkspace || {}).clientProfile || {};
+    const months = Number(sel.training_months ?? sel.experience_months ?? 0);
+    const advice = months < 3 ? tr("Người mới: ưu tiên kỹ thuật, 2–3 buổi/tuần, bổ sung không bắt buộc.", "Beginner: focus on technique, 2–3 sessions/week, supplements optional.")
+      : months <= 12 ? tr("Trung cấp: tiến triển tạ/reps theo tuần, RPE 7–9, theo dõi volume.", "Intermediate: weekly load/rep progression, RPE 7–9, monitor volume.")
+      : tr("Nâng cao: chu kỳ hoá volume, deload định kỳ, theo dõi phục hồi sát.", "Advanced: periodised volume, scheduled deloads, close recovery tracking.");
+    const nm = firstName(currentProfile?.full_name) || "Coach";
+    return `
+    <div class="pc-hero"><div class="pc-hero-row">
+      <div class="min-w-0">
+        <div class="text-[11px] font-bold uppercase tracking-wider text-zinc-400">${E(dateLabel())} · Coach OS</div>
+        <div class="pc-hello mt-1">${greet()}, <b>${E(nm)}</b> ⚡</div>
+        <div class="pc-sub">${n ? tr(`Bạn đang đồng hành cùng ${n} học viên, ${alerts.length} người cần chú ý hôm nay.`, `You're coaching ${n} client(s); ${alerts.length} need attention today.`) : tr("Chưa có học viên nào được ghép. Hoàn thiện hồ sơ để thu hút học viên.", "No clients linked yet. Complete your profile to attract clients.")}</div>
+        <div class="flex flex-wrap gap-2 mt-4">
+          <button class="pc-btn primary" onclick="switchSubTab('workout');setTimeout(()=>document.getElementById('pc-coach-tools')?.scrollIntoView({behavior:'smooth',block:'center'}),80)">✨ ${tr("AI soạn giáo án nháp", "AI draft a program")}</button>
+          <button class="pc-btn" onclick="switchSubTab('chat')">💬 ${tr("Chat học viên", "Chat clients")}</button>
+          <button class="pc-btn" onclick="openOwnCoachProfileEditor&&openOwnCoachProfileEditor()">🪪 ${tr("Sửa hồ sơ Coach", "Edit coach profile")}</button>
+        </div>
+      </div>
+      <div class="flex items-center gap-3">${ring(retention)}<div class="text-xs text-zinc-400 leading-snug"><b class="text-white text-sm block">${tr("Giữ chân", "Retention")}</b>${tr("học viên hoạt động", "clients on track")}</div></div>
+    </div></div>
+
+    <div class="pc-stats">
+      <div class="pc-stat"><div class="k">${tr("Học viên", "Clients")}</div><div class="v">${n}</div><div class="d">${tr("đang kèm 1-1", "in 1-1 coaching")}</div></div>
+      <div class="pc-stat ${alerts.length ? "hot" : ""}"><div class="k">${tr("Cần chú ý", "Need attention")}</div><div class="v ${alerts.length ? "pc-warn" : ""}">${alerts.length}</div><div class="d">${tr("≥10 ngày chưa cập nhật", "no update in 10+ days")}</div></div>
+      <div class="pc-stat"><div class="k">${tr("Hoạt động tuần", "Active this week")}</div><div class="v">${active}<small>/ ${n}</small></div><div class="d">${tr("có check-in ≤7 ngày", "checked in ≤7 days")}</div></div>
+      <div class="pc-stat"><div class="k">${tr("Tuân thủ HV đang mở", "Open client adherence")}</div><div class="v">${st.pct}<small>%</small></div><div class="d">${E(sel.full_name || "—")}</div></div>
+    </div>
+
+    <div class="pc-grid2">
+      <div class="pc-card"><h3>⚠ ${tr("Cần chú ý hôm nay", "Needs attention today")}</h3>
+        ${alerts.length ? alerts.map(x => `<div class="pc-client"><span class="pc-av">${E((x.c.full_name || "?").trim().split(/\s+/).pop()[0] || "?").toUpperCase()}</span><span class="flex-1 min-w-0"><span class="block text-sm font-bold text-white truncate">${E(x.c.full_name)}</span><span class="block text-[11px] text-amber-300">${tr(x.age + " ngày chưa cập nhật", x.age + " days without update")}</span></span><button class="pc-btn" onclick="pcOpenClient('${E(x.c.id)}','chat')">💬 ${tr("Nhắc", "Nudge")}</button></div>`).join("")
+        : `<p class="text-sm text-emerald-300">✅ ${tr("Tất cả học viên đều đang cập nhật đều đặn.", "All clients are updating on schedule.")}</p>`}
+      </div>
+      <div class="pc-ai"><h3>✨ ${tr("Trợ lý AI cho Coach", "AI coach assistant")} <span class="pc-chip vol ml-1">${tr("mô phỏng", "simulated")}</span></h3>
+        <p><b>${E(sel.full_name || tr("Học viên đang mở", "Open client"))}</b>${months ? " · " + months + " " + tr("tháng tập", "months training") : ""}<br>${advice}</p>
+        <div class="flex flex-wrap gap-2 mt-3"><button class="pc-btn" onclick="switchSubTab('workout');setTimeout(()=>document.getElementById('pc-coach-tools')?.scrollIntoView({behavior:'smooth',block:'center'}),80)">✨ ${tr("Soạn nháp", "Draft")}</button><button class="pc-btn" onclick="switchSubTab('checkin');summarizeCheckinsWithAI&&summarizeCheckinsWithAI()">📈 ${tr("Tóm tắt check-in", "Summarise check-ins")}</button></div></div>
+    </div>
+
+    <div class="pc-card"><h3>${tr("Danh sách học viên", "Your clients")}</h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-x-3">
+      ${info.length ? info.map(x => `<button type="button" class="pc-client ${x.c.id === selectedClientId ? "sel" : ""}" onclick="pcOpenClient('${E(x.c.id)}','home')"><span class="pc-av">${E((x.c.full_name || "?").trim().split(/\s+/).pop()[0] || "?").toUpperCase()}</span><span class="flex-1 min-w-0"><span class="block text-sm font-bold text-white truncate">${E(x.c.full_name)}</span><span class="block text-[11px] text-zinc-400 truncate">${E(x.c.goal || x.c.email || "")}${x.c.training_months != null ? " · " + x.c.training_months + tr(" tháng", " mo") : ""}</span></span><span class="pc-chip ${x.alert ? "warn" : "ok"}">${x.alert ? tr("Cần chú ý", "Attention") : tr("Ổn định", "On track")}</span></button>`).join("") : `<p class="text-xs text-zinc-500">${tr("Chưa có học viên.", "No clients yet.")}</p>`}
+      </div>
+    </div>
+
+    <div class="pc-grid2">
+      <div class="pc-card"><h3>${tr("Xu hướng cân nặng", "Weight trend")} · ${E(sel.full_name || "")}</h3>${spark(st.checkins.map(c => +c.weight))}</div>
+      <div class="pc-card"><h3>${tr("Kế hoạch hôm nay của học viên", "Client's plan today")}</h3>
+        ${task("workout", "🏋️", tr("Buổi tập", "Workout"), st.list.length + " " + tr("bài", "exercises"), st.setsDone, st.sets)}
+        ${task("meals", "🍽️", tr("Bữa ăn", "Meals"), Math.round(st.kcalE) + " / " + Math.round(st.kcalT) + " kcal", st.mealsDone, st.meals)}
+      </div>
+    </div>`;
+  }
+
+  window.pcOpenClient = async function (id, tab) {
+    try { await window.pcSelectClient(id); } catch (e) { console.warn(e); }
+    switchSubTab(tab || "home");
+  };
+
+  function renderHome() {
+    const pane = $("pane-home"); if (!pane) return;
+    pane.innerHTML = isCoach() ? coachHome() : clientHome();
+  }
+
+  /* ---------- hooks ---------- */
+  const _render = window.renderWorkspace;
+  window.renderWorkspace = function () {
+    buildTabs();
+    _render.apply(this, arguments);
+    if (!$("pane-home")?.classList.contains("hidden")) renderHome();
+  };
+  const _setLang = window.setLanguage;
+  window.setLanguage = function (lang) {
+    _setLang.apply(this, arguments);
+    applyLang(); applyLogo();
+    if (!$("app-shell")?.classList.contains("hidden")) renderHome();
+  };
+  ["enterWorkspaceWithProfile", "openDemoWorkspace", "openDemoCoachWorkspace", "switchDemoRole"].forEach(name => {
+    const orig = window[name]; if (typeof orig !== "function") return;
+    window[name] = async function () {
+      const r = await orig.apply(this, arguments);
+      buildTabs(); switchSubTab("home");
+      return r;
+    };
+  });
+  buildTabs(); applyLogo(); applyLang();
+  window.addEventListener("load", () => { applyLogo(); applyLang(); });
+})();
+
+/* ---------- Marketplace filter chips + search ---------- */
+(() => {
+  let fTier = "all", fQ = "";
+  const chips = [["all", "Tất cả", "All"], ["t1", "Tầng 1 · IFBB Pro", "Tier 1 · IFBB Pro"], ["t2", "Tầng 2 · PT", "Tier 2 · PT"], ["open", "Đang nhận học viên", "Accepting clients"]];
+  const match = c => {
+    if (fTier === "t1" && c.tier !== "competitor") return false;
+    if (fTier === "t2" && c.tier === "competitor") return false;
+    if (fTier === "open" && !(c.slotsLeft > 0)) return false;
+    if (fQ && !(c.name + " " + JSON.stringify(c.achievements || "") + " " + JSON.stringify(c.tierLabel || "")).toLowerCase().includes(fQ)) return false;
+    return true;
+  };
+  function bar() {
+    const grid = document.getElementById("coach-marketplace-grid"); if (!grid) return;
+    let el = document.getElementById("pc-filter-bar");
+    if (!el) { el = document.createElement("div"); el.id = "pc-filter-bar"; el.className = "flex flex-wrap items-center gap-2"; grid.parentElement.insertBefore(el, grid); }
+    el.innerHTML = chips.map(([k, vi, en]) => `<button type="button" onclick="pcSetTier('${k}')" class="px-3 py-1.5 rounded-full text-xs font-bold border cursor-pointer ${fTier === k ? "bg-[#d4ff00] text-black border-[#d4ff00]" : "bg-[#18181d] text-zinc-300 border-zinc-700 hover:border-[#d4ff00]/60"}">${currentLang === "en" ? en : vi}</button>`).join("")
+      + `<input id="pc-q" value="${fQ.replace(/"/g, "")}" oninput="pcSetQ(this.value)" placeholder="${currentLang === "en" ? "Search coach…" : "Tìm Coach…"}" class="input-box rounded-full px-4 py-1.5 text-xs text-white ml-auto min-w-[160px]" />`;
+  }
+  const _rcm = window.renderCoachMarketplace;
+  window.renderCoachMarketplace = function () {
+    const full = COACH_DIRECTORY.slice(), shown = full.filter(match);
+    COACH_DIRECTORY.splice(0, COACH_DIRECTORY.length, ...shown);
+    try { _rcm.apply(this, arguments); } finally { COACH_DIRECTORY.splice(0, COACH_DIRECTORY.length, ...full); }
+    const g = document.getElementById("coach-marketplace-grid");
+    if (g && !shown.length) g.innerHTML = `<p class="col-span-full text-sm text-zinc-400 py-8 text-center">${currentLang === "en" ? "No coach matches this filter." : "Không có Coach phù hợp bộ lọc."}</p>`;
+    if (!document.activeElement || document.activeElement.id !== "pc-q") bar();
+  };
+  window.pcSetTier = k => { fTier = k; renderCoachMarketplace(); bar(); };
+  window.pcSetQ = v => { fQ = v.trim().toLowerCase(); renderCoachMarketplace(); };
+  try { renderCoachMarketplace(); } catch (e) { console.warn(e); }
+})();
+</script>
 </body>
 </html>
