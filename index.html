@@ -843,7 +843,7 @@
     const CERT_LOG_TABLE = "cert_reviews";
     const COACH_TABLE = "coach_directory";
     const MUSCLE_GROUPS = ["NGỰC (v1)", "NGỰC (v2)", "LƯNG", "VAI", "TAY", "BỤNG", "ĐÙI TRƯỚC", "ĐÙI SAU", "CARDIO"];
-    const COACH_STORAGE_KEY = "procoachmatch_coaches_v2";
+    const COACH_STORAGE_KEY = "procoachmatch_coaches_v4_2";
     const LANG_STORAGE_KEY = "procoachmatch_lang";
     const MAX_CERT_BYTES = 5 * 1024 * 1024;
 
@@ -1009,7 +1009,7 @@
         avatarUrl: "",
         tier: "competitor",
         goals: ["physique", "hypertrophy"],
-        priceText: { vi: "2.800.000đ / tháng", en: "2,800,000đ / mo" },
+        priceText: { vi: "3.800.000đ / tháng", en: "3,800,000đ / mo" },
         trialText: { vi: "Tuần tập thử: 299.000đ", en: "Trial Week: 299,000đ" },
         budgetBand: "high",
         slotsLeft: 2,
@@ -1084,7 +1084,7 @@
         avatarUrl: "",
         tier: "competitor",
         goals: ["physique", "hypertrophy"],
-        priceText: { vi: "2.800.000đ / tháng", en: "2,800,000đ / mo" },
+        priceText: { vi: "3.800.000đ / tháng", en: "3,800,000đ / mo" },
         trialText: { vi: "Tuần tập thử: 299.000đ", en: "Trial Week: 299,000đ" },
         budgetBand: "high",
         slotsLeft: 2,
@@ -1298,9 +1298,13 @@
       if (item.tier) c.tier = item.tier;
       if (item.tier_label || item.tierLabel) c.tierLabel = item.tier_label || item.tierLabel;
       if (item.price_num || item.priceNum) {
-        c.priceNum = Number(item.price_num || item.priceNum);
-        c.budgetBand = deriveBudgetBand(c.priceNum);
-        c.priceText = { vi: c.priceNum.toLocaleString("vi-VN") + "đ / tháng", en: c.priceNum.toLocaleString("en-US") + "đ / mo" };
+        const incomingPrice = Number(item.price_num || item.priceNum);
+        const legacyDefaults = [4500000, 4200000, 4000000, 3800000, 2200000];
+        if (!legacyDefaults.includes(incomingPrice)) {
+          c.priceNum = incomingPrice;
+          c.budgetBand = deriveBudgetBand(c.priceNum);
+          c.priceText = { vi: c.priceNum.toLocaleString("vi-VN") + "đ / tháng", en: c.priceNum.toLocaleString("en-US") + "đ / mo" };
+        }
       }
       if (typeof item.slots_left === "number" || typeof item.slotsLeft === "number") c.slotsLeft = item.slots_left ?? item.slotsLeft;
       if (item.response_time || item.responseTime) c.responseTime = item.response_time || item.responseTime;
