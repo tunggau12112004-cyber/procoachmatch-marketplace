@@ -73,6 +73,7 @@
           </div>
 
           <div id="nav-links" class="hidden md:contents" onclick="if(event.target.closest('button'))this.classList.remove('open')"><button type="button" id="nav-reload" onclick="syncCoachesFromCloud(true)" class="px-3 py-1.5 rounded-lg bg-[#18181d] hover:bg-zinc-800 border border-zinc-700 text-zinc-200 font-semibold cursor-pointer">Tải lại dữ liệu Coach</button>
+          <button type="button" id="nav-ecosystem" onclick="scrollToSection('pc-ecosystem-section')" class="px-3 py-1.5 rounded-lg bg-[#18181d] hover:bg-zinc-800 border border-[#d4ff00]/40 text-[#d4ff00] font-semibold cursor-pointer">Hệ sinh thái</button>
           <button type="button" id="nav-find" onclick="scrollToSection('coach-directory-section')" class="px-3 py-1.5 rounded-lg bg-[#18181d] hover:bg-zinc-800 border border-zinc-700 text-zinc-200 font-semibold cursor-pointer">Tìm & So sánh Coach</button>
           <button type="button" id="nav-intake" onclick="scrollToSection('intake-section')" class="px-3 py-1.5 rounded-lg bg-[#18181d] hover:bg-zinc-800 border border-zinc-700 text-zinc-200 font-semibold cursor-pointer">Hồ sơ Học viên</button>
           <button type="button" id="nav-pricing" onclick="scrollToSection('pricing-section')" class="px-3 py-1.5 rounded-lg bg-[#18181d] hover:bg-zinc-800 border border-zinc-700 text-zinc-200 font-semibold cursor-pointer">Bảng giá</button>
@@ -216,6 +217,69 @@
         </div>
 
         <div id="coach-marketplace-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </section>
+
+      <!-- HUMAN-CENTERED ECOSYSTEM: investor-facing concept layer -->
+      <section id="pc-ecosystem-section" class="panel rounded-2xl p-5 md:p-7 space-y-5 border border-[#d4ff00]/25 bg-gradient-to-br from-[#15161b] via-[#101014] to-[#0b0b0e]">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div class="max-w-3xl space-y-2">
+            <span class="text-[10px] uppercase tracking-[.22em] font-extrabold text-[#d4ff00]" data-vi="Tầm nhìn hệ sinh thái" data-en="Ecosystem vision">Tầm nhìn hệ sinh thái</span>
+            <h2 class="font-display text-2xl md:text-3xl font-extrabold uppercase text-white" data-vi="Con người là trung tâm. AI mở rộng khả năng." data-en="People at the center. AI expands what they can do.">Con người là trung tâm. AI mở rộng khả năng.</h2>
+            <p class="text-sm text-zinc-300 leading-relaxed" data-vi="ProCoachMatch khởi đầu từ Fitness và từng bước kết nối các chuyên gia liên ngành. AI hỗ trợ phân tích, phối hợp và giảm tải công việc; chuyên môn, sự đồng cảm và quyết định cuối cùng vẫn thuộc về con người." data-en="ProCoachMatch starts with Fitness and progressively connects interdisciplinary professionals. AI helps analyze, coordinate and reduce repetitive work; expertise, empathy and final decisions remain with people.">ProCoachMatch khởi đầu từ Fitness và từng bước kết nối các chuyên gia liên ngành. AI hỗ trợ phân tích, phối hợp và giảm tải công việc; chuyên môn, sự đồng cảm và quyết định cuối cùng vẫn thuộc về con người.</p>
+          </div>
+          <span class="px-3 py-1.5 rounded-full border border-[#d4ff00]/30 bg-[#d4ff00]/10 text-[#d4ff00] text-[10px] font-bold uppercase" data-vi="Định hướng sản phẩm" data-en="Product direction">Định hướng sản phẩm</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-5 gap-2" aria-label="Ecosystem participants">
+          <button type="button" onclick="pcEcosystemSelect('coach')" id="pc-eco-role-coach" class="pc-eco-role text-left rounded-xl border border-[#d4ff00]/50 bg-[#d4ff00]/10 p-3 transition hover:border-[#d4ff00]">
+            <span class="text-2xl">🏋️</span><span class="block text-sm font-bold text-white mt-2" data-vi="Huấn luyện viên" data-en="Coach">Huấn luyện viên</span><span class="block text-[11px] text-zinc-400 mt-1" data-vi="Dẫn dắt chuyên môn" data-en="Leads coaching">Dẫn dắt chuyên môn</span>
+          </button>
+          <button type="button" onclick="pcEcosystemSelect('client')" id="pc-eco-role-client" class="pc-eco-role text-left rounded-xl border border-zinc-800 bg-[#0a0a0c] p-3 transition hover:border-zinc-500">
+            <span class="text-2xl">🙋</span><span class="block text-sm font-bold text-white mt-2" data-vi="Học viên" data-en="Client">Học viên</span><span class="block text-[11px] text-zinc-400 mt-1" data-vi="Chủ động mục tiêu" data-en="Owns the goals">Chủ động mục tiêu</span>
+          </button>
+          <button type="button" onclick="pcEcosystemSelect('nutrition')" id="pc-eco-role-nutrition" class="pc-eco-role text-left rounded-xl border border-zinc-800 bg-[#0a0a0c] p-3 transition hover:border-zinc-500">
+            <span class="text-2xl">🥗</span><span class="block text-sm font-bold text-white mt-2" data-vi="Chuyên gia dinh dưỡng" data-en="Nutrition expert">Chuyên gia dinh dưỡng</span><span class="block text-[11px] text-zinc-400 mt-1" data-vi="Hỗ trợ dinh dưỡng" data-en="Nutrition guidance">Hỗ trợ dinh dưỡng</span>
+          </button>
+          <button type="button" onclick="pcEcosystemSelect('recovery')" id="pc-eco-role-recovery" class="pc-eco-role text-left rounded-xl border border-zinc-800 bg-[#0a0a0c] p-3 transition hover:border-zinc-500">
+            <span class="text-2xl">🧘</span><span class="block text-sm font-bold text-white mt-2" data-vi="Chuyên gia phục hồi" data-en="Recovery specialist">Chuyên gia phục hồi</span><span class="block text-[11px] text-zinc-400 mt-1" data-vi="Phối hợp khi cần" data-en="Collaborates when needed">Phối hợp khi cần</span>
+          </button>
+          <div class="rounded-xl border border-violet-400/30 bg-violet-500/10 p-3">
+            <span class="text-2xl">✦</span><span class="block text-sm font-bold text-violet-200 mt-2">AI Assistant</span><span class="block text-[11px] text-violet-200/70 mt-1" data-vi="Lớp hỗ trợ xuyên suốt" data-en="Cross-platform support layer">Lớp hỗ trợ xuyên suốt</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-[1.05fr_.95fr] gap-3">
+          <div class="rounded-xl border border-zinc-800 bg-[#0a0a0c] p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2"><h3 class="text-sm font-bold text-white" data-vi="Vai trò trong hệ sinh thái" data-en="Role in the ecosystem">Vai trò trong hệ sinh thái</h3><span class="text-[10px] text-zinc-500" data-vi="Chọn một vai trò" data-en="Select a role">Chọn một vai trò</span></div>
+            <div id="pc-eco-role-detail" class="min-h-[100px] space-y-2" aria-live="polite">
+              <div class="text-[#d4ff00] text-xs font-bold" data-vi="HUẤN LUYỆN VIÊN" data-en="COACH">HUẤN LUYỆN VIÊN</div>
+              <p class="text-sm text-zinc-300 leading-relaxed" data-vi="Là người dẫn dắt quá trình coaching, thiết kế chương trình và chịu trách nhiệm chuyên môn trong phạm vi năng lực. AI hỗ trợ tổng hợp dữ liệu và chuẩn bị gợi ý để Coach xem xét." data-en="Leads the coaching journey, designs programs and owns professional decisions within their scope. AI summarizes data and prepares suggestions for the coach to review.">Là người dẫn dắt quá trình coaching, thiết kế chương trình và chịu trách nhiệm chuyên môn trong phạm vi năng lực. AI hỗ trợ tổng hợp dữ liệu và chuẩn bị gợi ý để Coach xem xét.</p>
+            </div>
+            <div class="border-t border-zinc-800 pt-3 flex flex-wrap gap-2">
+              <span class="text-[10px] rounded-full px-2.5 py-1 bg-zinc-800 text-zinc-300" data-vi="Chuyên môn do con người đảm nhiệm" data-en="Human-owned expertise">Chuyên môn do con người đảm nhiệm</span>
+              <span class="text-[10px] rounded-full px-2.5 py-1 bg-violet-500/10 text-violet-200" data-vi="AI hỗ trợ, không tự quyết định" data-en="AI assists, never decides alone">AI hỗ trợ, không tự quyết định</span>
+            </div>
+          </div>
+          <div class="rounded-xl border border-zinc-800 bg-[#0a0a0c] p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2"><h3 class="text-sm font-bold text-white" data-vi="Ví dụ phối hợp liên ngành" data-en="Example of interdisciplinary collaboration">Ví dụ phối hợp liên ngành</h3><span class="text-[10px] text-[#d4ff00] font-bold uppercase" data-vi="Luồng minh họa" data-en="Illustrative flow">Luồng minh họa</span></div>
+            <div class="space-y-2 text-xs">
+              <div class="flex items-center gap-2"><span class="w-7 h-7 shrink-0 rounded-lg bg-zinc-800 grid place-items-center">🙋</span><div><b class="text-white" data-vi="Học viên" data-en="Client">Học viên</b><p class="text-zinc-500" data-vi="Chia sẻ mục tiêu và tiến độ" data-en="Shares goals and progress">Chia sẻ mục tiêu và tiến độ</p></div></div>
+              <div class="ml-3 border-l border-dashed border-zinc-700 h-3"></div>
+              <div class="flex items-center gap-2"><span class="w-7 h-7 shrink-0 rounded-lg bg-zinc-800 grid place-items-center">🏋️</span><div><b class="text-white" data-vi="Coach điều phối" data-en="Coach coordinates">Coach điều phối</b><p class="text-zinc-500" data-vi="Xác định nhu cầu cần phối hợp" data-en="Identifies where collaboration is needed">Xác định nhu cầu cần phối hợp</p></div></div>
+              <div class="ml-3 border-l border-dashed border-zinc-700 h-3"></div>
+              <div class="flex items-center gap-2"><span class="w-7 h-7 shrink-0 rounded-lg bg-zinc-800 grid place-items-center">🥗</span><div><b class="text-white" data-vi="Chuyên gia liên quan" data-en="Relevant specialist">Chuyên gia liên quan</b><p class="text-zinc-500" data-vi="Đóng góp trong phạm vi chuyên môn" data-en="Contributes within their expertise">Đóng góp trong phạm vi chuyên môn</p></div></div>
+              <div class="ml-3 border-l border-dashed border-violet-400/50 h-3"></div>
+              <div class="flex items-center gap-2"><span class="w-7 h-7 shrink-0 rounded-lg bg-violet-500/15 grid place-items-center">✦</span><div><b class="text-violet-200">AI Assistant</b><p class="text-zinc-500" data-vi="Tổng hợp thông tin, gợi ý bước tiếp theo" data-en="Summarizes context and suggests next steps">Tổng hợp thông tin, gợi ý bước tiếp theo</p></div></div>
+              <div class="ml-3 border-l border-dashed border-zinc-700 h-3"></div>
+              <div class="flex items-center gap-2"><span class="w-7 h-7 shrink-0 rounded-lg bg-emerald-500/10 grid place-items-center">✓</span><div><b class="text-emerald-300" data-vi="Con người xác nhận kế hoạch" data-en="People approve the plan">Con người xác nhận kế hoạch</b><p class="text-zinc-500" data-vi="Các bên thống nhất trước khi áp dụng" data-en="Stakeholders agree before implementation">Các bên thống nhất trước khi áp dụng</p></div></div>
+            </div>
+            <p class="text-[10px] text-zinc-500 border-t border-zinc-800 pt-2" data-vi="Luồng mô phỏng định hướng sản phẩm; chưa hàm ý các chuyên gia đã được kết nối hoặc dữ liệu đã được chia sẻ tự động." data-en="Concept flow only; it does not imply specialists are already connected or data is automatically shared.">Luồng mô phỏng định hướng sản phẩm; chưa hàm ý các chuyên gia đã được kết nối hoặc dữ liệu đã được chia sẻ tự động.</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-3 border-t border-zinc-800 pt-4">
+          <p class="text-xs text-zinc-400 max-w-2xl" data-vi="Lộ trình: củng cố Fitness Core → mở rộng mạng lưới chuyên gia → phát triển nền tảng liên ngành lấy con người làm trung tâm." data-en="Roadmap: strengthen the Fitness Core → expand the specialist network → evolve into a human-centered interdisciplinary platform.">Lộ trình: củng cố Fitness Core → mở rộng mạng lưới chuyên gia → phát triển nền tảng liên ngành lấy con người làm trung tâm.</p>
+          <button type="button" onclick="scrollToSection('coach-directory-section')" class="px-4 py-2 rounded-lg btn-volt text-xs font-bold" data-vi="Khám phá nền tảng Fitness hiện tại →" data-en="Explore the current Fitness platform →">Khám phá nền tảng Fitness hiện tại →</button>
+        </div>
       </section>
 
       <!-- PRICING -->
@@ -1081,6 +1145,7 @@
       renderCoachMarketplace();
       renderCompareTable();
       applyStaticTranslations();
+      if (window.pcRefreshEcosystemLanguage) window.pcRefreshEcosystemLanguage();
     }
 
     const UI_VI = {
@@ -1493,7 +1558,7 @@
     }
 
 
-    const APP_VERSION = "2.5.0";
+    const APP_VERSION = "2.6.0";
     const APP_SEEN_VERSION_KEY = "procoachmatch_seen_version";
     let autoSaveTimer = null;
     let swRegistration = null;
@@ -1592,13 +1657,15 @@
       document.getElementById("upd-btn-reload").textContent = vi ? "Tải lại bản mới nhất" : "Reload Latest App";
       document.getElementById("upd-btn-ok").textContent = vi ? "Đã hiểu" : "Got it";
       const items = vi ? [
-        "1. Cập nhật hồ sơ & bảng giá Coach trực tiếp: Coach đăng nhập có thể tự chỉnh học phí/tháng, slot trống, thời gian phản hồi, thành tích và mô tả ngay trên thẻ Coach và đồng bộ Cloud.",
+        "1. Tầm nhìn Hệ sinh thái lấy con người làm trung tâm & Thị trường Coach kiểu Binance: Bổ sung mục tương tác 5 vai trò liên ngành, bảng tìm kiếm/lọc Coach 5 chiều và ngăn kéo Hồ sơ Coach chi tiết.",
+        "2. Cập nhật hồ sơ & bảng giá Coach trực tiếp: Coach đăng nhập có thể tự chỉnh học phí/tháng, slot trống, thời gian phản hồi, thành tích và mô tả ngay trên thẻ Coach và đồng bộ Cloud.",
         "2. Check-in thể trạng hằng tuần & Lịch Supplements: Theo dõi cân nặng, vòng eo, mức năng lượng, ảnh tiến độ và checklist thực phẩm bổ sung ngay trong không gian 1-1.",
         "3. Coach OS: Coach Demo riêng, danh sách học viên, phân tầng theo kinh nghiệm và cảnh báo retention.",
         "4. AI Draft Studio: tạo nháp Workout, Meals, Supplement theo style imprint; Coach chỉnh sửa và duyệt trước khi áp dụng.",
         "5. Workspace SQL: bổ sung RPE, Tempo, Form-check, cập nhật giáo án và Group Team Chat; đồng bộ các bảng kế hoạch riêng."
       ] : [
-        "1. Live Coach Profile & Pricing Editor: Logged-in coaches can edit monthly tuition, open slots, response time, achievements, and bio directly from their card and sync to Cloud.",
+        "1. Human-Centered Ecosystem Vision & Binance-Style Coach Market: Added interactive 5-role interdisciplinary flow, 5-way market filter list, and detailed Coach profile drawer.",
+        "2. Live Coach Profile & Pricing Editor: Logged-in coaches can edit monthly tuition, open slots, response time, achievements, and bio directly from their card and sync to Cloud.",
         "2. Weekly Check-ins & Supplement Tracker: Track weight, waist, energy score, progress photos, and daily supplement checklists inside the 1-1 workspace.",
         "3. Coach OS: dedicated Coach Demo, client roster, experience-based matching priority, and retention alerts.",
         "4. AI Draft Studio: create Workout, Meals, and Supplement drafts using a saved style imprint; Coach edits and approves before applying.",
@@ -4066,5 +4133,45 @@
   try { renderCoachMarketplace(); } catch (e) { console.warn(e); }
 })();
 </script>
+
+<script id="pc-ecosystem-interactions">
+(function () {
+  const copy = {
+    vi: {
+      coach: ['HUẤN LUYỆN VIÊN','Là người dẫn dắt quá trình coaching, thiết kế chương trình và chịu trách nhiệm chuyên môn trong phạm vi năng lực. AI hỗ trợ tổng hợp dữ liệu và chuẩn bị gợi ý để Coach xem xét.'],
+      client: ['HỌC VIÊN','Là trung tâm của trải nghiệm: đặt mục tiêu, chủ động chia sẻ tiến độ, phản hồi và quyết định những gì phù hợp với bản thân. Học viên kiểm soát việc chia sẻ dữ liệu với từng chuyên gia.'],
+      nutrition: ['CHUYÊN GIA DINH DƯỠNG','Đóng góp góc nhìn chuyên môn về dinh dưỡng khi học viên có nhu cầu. Thông tin được chia sẻ có chọn lọc và chỉ trong phạm vi được cho phép.'],
+      recovery: ['CHUYÊN GIA PHỤC HỒI','Hỗ trợ những nhu cầu liên quan đến vận động, phục hồi hoặc kỹ thuật trong phạm vi chuyên môn. Các vấn đề y khoa cần được chuyển đến nhân viên y tế phù hợp.']
+    },
+    en: {
+      coach: ['COACH','Leads the coaching journey, designs programs and owns professional decisions within their scope. AI summarizes data and prepares suggestions for the coach to review.'],
+      client: ['CLIENT','Sits at the center of the experience: sets goals, shares progress, gives feedback and decides what works for them. Clients control what information is shared with each specialist.'],
+      nutrition: ['NUTRITION EXPERT','Contributes nutrition expertise when the client needs it. Information is shared selectively and only within the permissions granted.'],
+      recovery: ['RECOVERY SPECIALIST','Supports movement, recovery or technique-related needs within their scope. Medical concerns should be referred to an appropriate healthcare professional.']
+    }
+  };
+  let selected = 'coach';
+  window.pcEcosystemSelect = function (role) {
+    if (!copy.vi[role]) return;
+    selected = role;
+    const lang = document.documentElement.lang === 'en' ? 'en' : 'vi';
+    const detail = document.getElementById('pc-eco-role-detail');
+    if (detail) {
+      const data = copy[lang][role];
+      detail.innerHTML = '<div class="text-[#d4ff00] text-xs font-bold"></div><p class="text-sm text-zinc-300 leading-relaxed"></p>';
+      detail.children[0].textContent = data[0];
+      detail.children[1].textContent = data[1];
+    }
+    document.querySelectorAll('.pc-eco-role').forEach(el => {
+      const active = el.id === 'pc-eco-role-' + role;
+      el.className = 'pc-eco-role text-left rounded-xl border p-3 transition hover:border-zinc-500 ' + (active ? 'border-[#d4ff00]/50 bg-[#d4ff00]/10' : 'border-zinc-800 bg-[#0a0a0c]');
+      el.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+  };
+  window.pcRefreshEcosystemLanguage = function () { window.pcEcosystemSelect(selected); };
+  window.pcEcosystemSelect('coach');
+})();
+</script>
+
 </body>
 </html>
