@@ -122,6 +122,7 @@
           <div>
             <label id="lbl-exp" class="block text-zinc-400 mb-1 font-semibold">Trình độ hiện tại</label>
             <select id="intake-exp" onchange="renderCoachMarketplace();renderCompareTable();" class="w-full input-box rounded-lg px-3 py-2 text-white">
+              <option value="never">Chưa từng tập (Con số 0)</option>
               <option value="beginner">0–3 tháng (Mới tập)</option>
               <option value="intermediate" selected>3–18 tháng (Trung cấp)</option>
               <option value="competitor">18+ tháng / Thi đấu</option>
@@ -134,6 +135,7 @@
           <div>
             <label id="lbl-goal" class="block text-zinc-400 mb-1 font-semibold">Mục tiêu chính</label>
             <select id="intake-goal" onchange="renderCoachMarketplace();renderCompareTable();" class="w-full input-box rounded-lg px-3 py-2 text-white">
+              <option value="general_health">Giảm cân / Săn chắc cơ bản &amp; Hết đau mỏi</option>
               <option value="hypertrophy" selected>Tăng cơ thẩm mỹ</option>
               <option value="recomp">Giảm mỡ & Giữ cơ</option>
               <option value="physique">Classic / Men's Physique</option>
@@ -142,6 +144,7 @@
           <div>
             <label id="lbl-budget" class="block text-zinc-400 mb-1 font-semibold">Ngân sách / tháng</label>
             <select id="intake-budget" onchange="renderCoachMarketplace();renderCompareTable();" class="w-full input-box rounded-lg px-3 py-2 text-white">
+              <option value="self">Dưới 1 triệu / Tự tập trước (89k/tháng)</option>
               <option value="low">2.2 – 2.5 triệu</option>
               <option value="mid" selected>2.5 – 4.0 triệu</option>
               <option value="high">Trên 4.0 triệu</option>
@@ -158,6 +161,17 @@
           <div>
             <label id="lbl-injury" class="block text-zinc-400 mb-1 font-semibold">Chấn thương / Lưu ý</label>
             <input id="intake-injury" type="text" value="Không có" class="w-full input-box rounded-lg px-3 py-2 text-white" />
+          </div>
+        </div>
+        <div id="beginner-funnel-banner" class="hidden rounded-xl p-4 bg-gradient-to-r from-[#d4ff00]/10 via-[#18181d] to-[#121216] border border-[#d4ff00]/40 flex flex-wrap items-center justify-between gap-3 text-xs">
+          <div class="space-y-1 max-w-2xl">
+            <span class="px-2 py-0.5 rounded bg-[#d4ff00]/20 text-[#d4ff00] text-[10px] font-bold uppercase">Gợi ý lộ trình cho người mới bắt đầu</span>
+            <p class="text-white font-bold text-sm">Chưa cần mua gói tháng ngay — Bắt đầu nhẹ nhàng không áp lực</p>
+            <p class="text-zinc-300 leading-relaxed">Bạn có thể dùng <strong>Gói Tự tập nâng cao (89.000đ/tháng)</strong> để ghi log từng buổi và AI đổi món Việt, hoặc đăng ký <strong>Tuần tập thử 7 ngày (299.000đ)</strong> với Coach chuyên kèm người mới từ con số 0.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="openDemoWorkspace()" class="px-3.5 py-2 rounded-lg bg-[#18181d] hover:bg-zinc-800 border border-[#d4ff00]/50 text-[#d4ff00] font-bold cursor-pointer">Dùng thử Tự tập (89k)</button>
+            <button type="button" onclick="selectCoachForMatching('tranminh.nasm@gmail.com', 'Trần Minh', true)" class="px-3.5 py-2 rounded-lg btn-volt cursor-pointer">Học thử 7 ngày (299k)</button>
           </div>
         </div>
       </section>
@@ -595,7 +609,10 @@
             <div id="pane-meals" class="hidden panel rounded-xl p-4 space-y-4">
               <div class="flex items-center justify-between">
                 <p id="macro-summary-line" class="text-xs text-zinc-400"></p>
-                <button onclick="addMealRow()" class="px-3 py-1.5 rounded-lg btn-volt text-xs cursor-pointer">+ Add Meal</button>
+                <div class="flex flex-wrap items-center gap-2">
+                  <button type="button" onclick="triggerMealPhotoScan()" class="px-3 py-1.5 rounded-lg bg-[#18181d] hover:bg-zinc-800 border border-[#d4ff00]/50 text-[#d4ff00] text-xs font-bold cursor-pointer">📷 AI Scan ảnh món Việt</button>
+                  <button onclick="addMealRow()" class="px-3 py-1.5 rounded-lg btn-volt text-xs cursor-pointer">+ Add Meal</button>
+                </div>
               </div>
               <div class="overflow-x-auto rounded-lg border border-zinc-800">
                 <table class="w-full border-collapse text-left">
@@ -608,6 +625,7 @@
                       <th class="excel-cell w-20 text-center">C</th>
                       <th class="excel-cell w-20 text-center">F</th>
                       <th class="excel-cell w-24 text-center">Kcal</th>
+                      <th class="excel-cell w-28 text-center">AI Đổi món</th>
                     </tr>
                   </thead>
                   <tbody id="meals-tbody" class="divide-y divide-zinc-800"></tbody>
@@ -620,7 +638,10 @@
                   <h3 id="ci-heading" class="text-sm font-bold text-white">Check-in thể trạng hằng tuần</h3>
                   <p id="ci-sub" class="text-[11px] text-zinc-400">Ghi nhận cân nặng, vòng eo, mức năng lượng/giấc ngủ và ảnh tiến độ để Coach điều chỉnh kịp thời.</p>
                 </div>
+                <button type="button" id="btn-ai-checkin-summary" onclick="summarizeCheckinsWithAI()" class="px-3 py-1.5 rounded-lg bg-[#18181d] hover:bg-zinc-800 border border-[#d4ff00]/50 text-[#d4ff00] text-xs font-bold cursor-pointer">✨ AI Tóm tắt &amp; Gợi ý điều chỉnh</button>
               </div>
+              <div id="ci-ai-summary-box" class="hidden p-3.5 rounded-xl bg-[#d4ff00]/10 border border-[#d4ff00]/40 space-y-1.5 text-xs"></div>
+              <div id="ci-before-after-box" class="hidden p-3.5 rounded-xl bg-[#0a0a0c] border border-zinc-800 space-y-2 text-xs"></div>
               <form onsubmit="submitWeeklyCheckin(event)" class="grid grid-cols-1 md:grid-cols-6 gap-2.5 bg-[#0a0a0c] p-3.5 rounded-xl border border-zinc-800">
                 <div>
                   <label id="ci-lbl-weight" class="block text-zinc-400 mb-1 font-semibold">Cân nặng (kg)</label>
@@ -653,6 +674,7 @@
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <h3 id="supp-heading" class="text-sm font-bold text-white">Lịch thực phẩm bổ sung (Supplements)</h3>
+                  <p class="text-[11px] text-amber-300/90 mt-1">💡 Lưu ý cho người mới (0–3 tháng): Thực phẩm bổ sung không bắt buộc — hãy ưu tiên tập đều và ăn đủ đạm từ bữa ăn chính trước.</p>
                   <p id="supp-sub" class="text-[11px] text-zinc-400">Quản lý liều dùng, thời điểm uống và đánh dấu hoàn thành hằng ngày.</p>
                 </div>
                 <button type="button" onclick="addSuppRow()" id="supp-btn-add" class="px-3 py-1.5 rounded-lg btn-volt text-xs cursor-pointer">+ Thêm Supplement</button>
@@ -1459,7 +1481,7 @@
     }
 
 
-    const APP_VERSION = "2.4.0";
+    const APP_VERSION = "2.5.0";
     const APP_SEEN_VERSION_KEY = "procoachmatch_seen_version";
     let autoSaveTimer = null;
     let swRegistration = null;
@@ -1996,13 +2018,16 @@
       const list = activeWorkspace.programs[selectedMuscle] || [];
       document.getElementById("workout-cards-list").innerHTML = list.map((ex, exIdx) => `
         <div class="p-4 rounded-xl bg-[#0a0a0c] border border-zinc-800 space-y-3">
-          <div class="flex items-center justify-between">
-            <input value="${esc(ex.name)}" onchange="editWorkoutMeta(${exIdx},'name',this.value)" class="bg-transparent font-bold text-sm text-white" />
-            <button type="button" onclick="addSetToExercise(${exIdx})" class="px-2.5 py-1 rounded bg-[#18181d] border border-zinc-700 text-[11px] text-[#d4ff00] cursor-pointer">+ Set</button>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <input value="${esc(ex.name)}" onchange="editWorkoutMeta(${exIdx},'name',this.value)" class="bg-transparent font-bold text-sm text-white flex-1 min-w-[180px]" />
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="swapWorkoutExercise(${exIdx})" class="px-2.5 py-1 rounded bg-[#18181d] hover:bg-zinc-800 border border-zinc-700 text-[11px] text-zinc-200 cursor-pointer">⇄ Đổi bài tương đương</button>
+              <button type="button" onclick="addSetToExercise(${exIdx})" class="px-2.5 py-1 rounded bg-[#18181d] border border-zinc-700 text-[11px] text-[#d4ff00] cursor-pointer">+ Set</button>
+            </div>
           </div>
           <table class="w-full border-collapse text-xs">
             <thead><tr class="excel-header"><th class="excel-cell">Set</th><th class="excel-cell">Kg</th><th class="excel-cell">Reps</th><th class="excel-cell">Done</th></tr></thead>
-            <tbody>${(ex.setsLog || []).map((s, sIdx) => `<tr><td class="excel-cell text-center">Set ${s.setNo}</td><td class="excel-cell text-center"><input type="number" value="${esc(s.weight)}" onchange="updateSetLog(${exIdx},${sIdx},'weight',this.value)" class="w-16 input-box rounded px-2 py-1 text-center text-[#d4ff00]" /></td><td class="excel-cell text-center"><input type="text" value="${esc(s.reps)}" onchange="updateSetLog(${exIdx},${sIdx},'reps',this.value)" class="w-14 input-box rounded px-2 py-1 text-center text-white" /></td><td class="excel-cell text-center"><input type="checkbox" ${s.done ? "checked" : ""} onchange="updateSetLog(${exIdx},${sIdx},'done',this.checked)" class="accent-[#d4ff00]" /></td></tr>`).join("")}</tbody>
+            <tbody>${(ex.setsLog || []).map((s, sIdx) => `<tr><td class="excel-cell text-center">Set ${s.setNo}</td><td class="excel-cell text-center"><input type="number" value="${esc(s.weight)}" placeholder="${esc(s.prevWeight ? s.prevWeight + 'kg' : 'kg')}" title="${s.prevWeight ? 'Tuần trước: ' + esc(s.prevWeight) + 'kg' : ''}" onchange="updateSetLog(${exIdx},${sIdx},'weight',this.value)" class="w-16 input-box rounded px-2 py-1 text-center text-[#d4ff00]" />${s.prevWeight ? `<span class="block text-[9px] text-zinc-500 mt-0.5">PR: ${esc(s.prevWeight)}kg</span>` : ""}</td><td class="excel-cell text-center"><input type="text" value="${esc(s.reps)}" onchange="updateSetLog(${exIdx},${sIdx},'reps',this.value)" class="w-14 input-box rounded px-2 py-1 text-center text-white" /></td><td class="excel-cell text-center"><input type="checkbox" ${s.done ? "checked" : ""} onchange="updateSetLog(${exIdx},${sIdx},'done',this.checked)" class="accent-[#d4ff00]" /></td></tr>`).join("")}</tbody>
           </table>
         </div>
       `).join("");
@@ -2011,7 +2036,7 @@
       const today = todayKey();
       document.getElementById("meals-tbody").innerHTML = activeWorkspace.meals.map((m, i) => {
         const kcal = Math.round((m.p * 4) + (m.c * 4) + (m.f * 9)); totKcal += kcal;
-        return `<tr><td class="excel-cell text-center"><input type="checkbox" ${m.doneDates?.includes(today) ? "checked" : ""} onchange="toggleMealDone(${i})" /></td><td class="excel-cell"><input value="${esc(m.slot)}" onchange="editMeal(${i},'slot',this.value)" class="w-full bg-transparent text-white" /></td><td class="excel-cell"><input value="${esc(m.food)}" onchange="editMeal(${i},'food',this.value)" class="w-full bg-transparent text-zinc-200" /></td><td class="excel-cell"><input type="number" value="${m.p}" onchange="editMeal(${i},'p',this.value)" class="w-full bg-transparent text-center text-white" /></td><td class="excel-cell"><input type="number" value="${m.c}" onchange="editMeal(${i},'c',this.value)" class="w-full bg-transparent text-center text-zinc-300" /></td><td class="excel-cell"><input type="number" value="${m.f}" onchange="editMeal(${i},'f',this.value)" class="w-full bg-transparent text-center text-zinc-400" /></td><td class="excel-cell text-center text-[#d4ff00] font-bold">${kcal}</td></tr>`;
+        return `<tr><td class="excel-cell text-center"><input type="checkbox" ${m.doneDates?.includes(today) ? "checked" : ""} onchange="toggleMealDone(${i})" /></td><td class="excel-cell"><input value="${esc(m.slot)}" onchange="editMeal(${i},'slot',this.value)" class="w-full bg-transparent text-white" /></td><td class="excel-cell"><input value="${esc(m.food)}" onchange="editMeal(${i},'food',this.value)" class="w-full bg-transparent text-zinc-200" /></td><td class="excel-cell"><input type="number" value="${m.p}" onchange="editMeal(${i},'p',this.value)" class="w-full bg-transparent text-center text-white" /></td><td class="excel-cell"><input type="number" value="${m.c}" onchange="editMeal(${i},'c',this.value)" class="w-full bg-transparent text-center text-zinc-300" /></td><td class="excel-cell"><input type="number" value="${m.f}" onchange="editMeal(${i},'f',this.value)" class="w-full bg-transparent text-center text-zinc-400" /></td><td class="excel-cell text-center text-[#d4ff00] font-bold">${kcal}</td><td class="excel-cell text-center"><button type="button" id="swap-meal-btn-${i}" onclick="swapMealWithAI(${i})" class="px-2 py-1 rounded bg-[#18181d] hover:bg-zinc-800 border border-[#d4ff00]/40 text-[#d4ff00] text-[10px] font-bold cursor-pointer">✨ Đổi món</button></td></tr>`;
       }).join("");
       document.getElementById("macro-summary-line").textContent = (currentLang === "en" ? "Total: " : "Tổng: ") + totKcal + " kcal";
 
@@ -2693,6 +2718,380 @@
   };
   window.addEventListener("load",pcEnsureExtensionUI);
   window.addEventListener("beforeunload",()=>{ if(pcDemoRole==="coach") return; });
+})();
+</script>
+
+
+<script>
+/* ProCoachMatch AI v2.5 — Live /api/ai integration, Beginner Entry Funnel, Vietnamese AI Meal Swap/Scan, Check-in AI Summary & Rich Demos */
+(() => {
+  const EXERCISE_EQUIVALENTS = {
+    "Bench Press": ["Dumbbell Floor Press (Tập tại nhà)", "Push-up / Hít đất chậm 3-1-1", "Machine Chest Press"],
+    "Incline Dumbbell Press": ["Incline Push-up (Tay cao)", "Cable Upper Chest Fly", "Incline Machine Press"],
+    "Lat Pulldown": ["Pull-up trợ lực / Dây kháng lực", "Inverted Row (Tại nhà)", "Single-Arm Cable Pulldown"],
+    "Back Squat": ["Goblet Squat (Tạ đơn)", "Bodyweight Split Squat (Tại nhà)", "Leg Press"],
+    "Romanian Deadlift": ["Dumbbell RDL", "Hip Thrust / Glute Bridge", "Lying Leg Curl"]
+  };
+
+  const LOCAL_VN_MEAL_SWAPS = [
+    { food: "Cơm tấm sườn nướng bỏ mỡ (150g cơm + 130g sườn nạc + dưa leo)", p: 36, c: 52, f: 11 },
+    { food: "Phở bò tái ít bánh (140g thịt bò tái + 150g bánh phở + rau thơm)", p: 38, c: 50, f: 7 },
+    { food: "Bún thịt nướng nạc ít mỡ (130g thịt nướng + 160g bún + rau sống)", p: 34, c: 54, f: 9 },
+    { food: "150g cá hồi áp chảo + 180g khoai lang luộc + rau luộc", p: 35, c: 45, f: 12 },
+    { food: "3 quả trứng ốp la ít dầu + 2 lát bánh mì nguyên cám + 1 hộp sữa chua Hy Lạp", p: 32, c: 42, f: 14 }
+  ];
+
+  async function callProCoachAI(action, payload) {
+    const res = await fetch("/api/ai", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action, payload })
+    });
+    const data = await res.json();
+    if (!res.ok || data.error) throw new Error(data.error || ("HTTP " + res.status));
+    return typeof data.result === "string" ? JSON.parse(data.result) : data.result;
+  }
+
+  // 1. Dynamic Beginner Entry Funnel Banner (Step 1)
+  function updateBeginnerFunnelBanner() {
+    const banner = document.getElementById("beginner-funnel-banner");
+    if (!banner) return;
+    const exp = document.getElementById("intake-exp")?.value || "intermediate";
+    const months = Number(document.getElementById("intake-months")?.value);
+    const budget = document.getElementById("intake-budget")?.value || "mid";
+    const isNew = exp === "never" || exp === "beginner" || (Number.isFinite(months) && months <= 2) || budget === "self";
+    banner.classList.toggle("hidden", !isNew);
+  }
+
+  const _prevRenderMarketplace = window.renderCoachMarketplace;
+  if (typeof _prevRenderMarketplace === "function") {
+    window.renderCoachMarketplace = function() {
+      updateBeginnerFunnelBanner();
+      return _prevRenderMarketplace();
+    };
+  }
+
+  // Upgrade computeMatchScore to handle "never", "general_health", and "self" cleanly
+  const _prevMatchScore = window.computeMatchScore;
+  if (typeof _prevMatchScore === "function") {
+    window.computeMatchScore = function(coach) {
+      const exp = document.getElementById("intake-exp")?.value || "intermediate";
+      const goal = document.getElementById("intake-goal")?.value || "hypertrophy";
+      const budget = document.getElementById("intake-budget")?.value || "mid";
+      if (exp === "never" || goal === "general_health" || budget === "self") {
+        let score = coach.tier === "beginner" ? 95 : (coach.tier === "intermediate" ? 82 : 71);
+        const reasons = coach.tier === "beginner"
+          ? ["Chuyên kèm người mới từ con số 0", "Giáo án dễ theo & an toàn"]
+          : ["Phù hợp khi bạn muốn nâng cấp chuyên sâu hơn"];
+        return { score, reasonText: reasons.join(" • ") };
+      }
+      return _prevMatchScore(coach);
+    };
+  }
+
+  // 2. Swap Equivalent Exercise (Tab 1 Workout)
+  window.swapWorkoutExercise = function(exIdx) {
+    const list = activeWorkspace.programs[selectedMuscle] || [];
+    const ex = list[exIdx];
+    if (!ex) return;
+    const baseKey = Object.keys(EXERCISE_EQUIVALENTS).find(k => ex.name.toLowerCase().includes(k.toLowerCase()));
+    if (baseKey) {
+      const alts = [baseKey, ...EXERCISE_EQUIVALENTS[baseKey]];
+      const curPos = alts.findIndex(a => a.toLowerCase() === ex.name.toLowerCase());
+      ex.name = alts[(curPos + 1) % alts.length];
+    } else {
+      ex.name = ex.name.includes("(Thay thế tại nhà)") ? ex.name.replace(" (Thay thế tại nhà)", "") : (ex.name + " (Thay thế tại nhà)");
+    }
+    renderWorkspace();
+    scheduleWorkspaceAutoSave();
+    toast("Đã đổi sang bài tập tương đương: " + ex.name);
+  };
+
+  // 3. AI Swap Vietnamese Meal (Tab 2 Meals) -> calls /api/ai with graceful fallback
+  window.swapMealWithAI = async function(idx) {
+    const m = activeWorkspace.meals[idx];
+    if (!m) return;
+    const btn = document.getElementById("swap-meal-btn-" + idx);
+    if (btn) { btn.disabled = true; btn.textContent = "Đang đổi..."; }
+    try {
+      const swapped = await callProCoachAI("swap_meal", { food: m.food, p: m.p, c: m.c, f: m.f });
+      if (swapped?.food) {
+        m.food = swapped.food;
+        m.p = Number(swapped.p) || m.p;
+        m.c = Number(swapped.c) || m.c;
+        m.f = Number(swapped.f) || m.f;
+        renderWorkspace();
+        scheduleWorkspaceAutoSave();
+        toast("AI đã đổi món Việt tương đương macro!" + (swapped.reason ? " (" + swapped.reason + ")" : ""));
+        return;
+      }
+    } catch (_) {
+      // Fallback when testing locally without /api/ai or GEMINI_API_KEY
+      const alt = LOCAL_VN_MEAL_SWAPS[Math.floor(Math.random() * LOCAL_VN_MEAL_SWAPS.length)];
+      m.food = alt.food; m.p = alt.p; m.c = alt.c; m.f = alt.f;
+      renderWorkspace();
+      scheduleWorkspaceAutoSave();
+      toast("Đã đổi món Việt mẫu (chế độ cục bộ — kết nối /api/ai trên Vercel để dùng Gemini thật).");
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = "✨ Đổi món"; }
+    }
+  };
+
+  // 4. AI Scan Meal Photo (Tab 2 Meals) -> calls /api/ai (action: scan_meal_photo)
+  window.triggerMealPhotoScan = function() {
+    const input = document.createElement("input");
+    input.type = "file";
+    input.accept = "image/*";
+    input.onchange = async (ev) => {
+      const file = ev.target.files?.[0];
+      if (!file || !file.type.startsWith("image/")) return;
+      toast("AI đang phân tích ảnh bữa ăn Việt...");
+      try {
+        const compressed = await compressImageToBlob(file, 720, 0.78);
+        const base64 = (compressed.dataUrl || "").split(",")[1] || "";
+        const detected = await callProCoachAI("scan_meal_photo", { imageBase64: base64, mimeType: "image/jpeg" });
+        activeWorkspace.meals.push({
+          slot: detected.slot || "Bữa AI Scan",
+          food: detected.food || "Món ăn Việt (AI nhận diện)",
+          p: Number(detected.p) || 30,
+          c: Number(detected.c) || 50,
+          f: Number(detected.f) || 10,
+          doneDates: []
+        });
+        renderWorkspace();
+        scheduleWorkspaceAutoSave();
+        toast("AI đã nhận diện món ăn và tự điền vào bảng Meals!");
+      } catch (_) {
+        const sample = LOCAL_VN_MEAL_SWAPS[0];
+        activeWorkspace.meals.push({ slot: "Bữa AI Scan (Demo)", ...sample, doneDates: [] });
+        renderWorkspace();
+        scheduleWorkspaceAutoSave();
+        toast("Đã thêm bữa ăn mô phỏng từ ảnh (triển khai /api/ai kèm GEMINI_API_KEY để nhận diện ảnh thật).");
+      }
+    };
+    input.click();
+  };
+
+  // 5. AI Summarize Weekly Check-ins + Before/After Photo & Trend Box (Tab 3 Check-in)
+  window.summarizeCheckinsWithAI = async function() {
+    const box = document.getElementById("ci-ai-summary-box");
+    const btn = document.getElementById("btn-ai-checkin-summary");
+    const list = activeWorkspace.checkins || [];
+    if (!list.length) return toast("Cần ít nhất 1 lần Check-in để AI phân tích.");
+    if (btn) { btn.disabled = true; btn.textContent = "Đang phân tích..."; }
+    try {
+      const res = await callProCoachAI("summarize_checkin", {
+        checkins: list.slice(0, 6),
+        clientProfile: activeWorkspace.clientProfile || {}
+      });
+      renderCheckinAISummary(res);
+    } catch (_) {
+      const latest = list[0];
+      const oldest = list[list.length - 1];
+      const deltaW = (latest.weight - oldest.weight).toFixed(1);
+      const lowEnergy = Number(latest.energy) <= 5;
+      renderCheckinAISummary({
+        status: lowEnergy ? "attention" : "good",
+        summary: `Cân nặng hiện tại ${latest.weight} kg (thay đổi ${deltaW > 0 ? "+" + deltaW : deltaW} kg so với mốc đầu). Mức năng lượng: ${latest.energy}/10.`,
+        recommendation: lowEnergy
+          ? "Năng lượng đang thấp — Coach nên cân nhắc giữ nguyên hoặc tăng nhẹ 100–150 kcal carb quanh buổi tập và kiểm tra giấc ngủ."
+          : "Tiến độ ổn định — Coach có thể duyệt giữ nguyên macro hiện tại và tăng nhẹ 2.5kg ở bài tập chính tuần tới."
+      });
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = "✨ AI Tóm tắt & Gợi ý điều chỉnh"; }
+    }
+  };
+
+  function renderCheckinAISummary(res) {
+    const box = document.getElementById("ci-ai-summary-box");
+    if (!box || !res) return;
+    const badgeColor = res.status === "risk" ? "bg-rose-500/20 text-rose-300" : res.status === "attention" ? "bg-amber-500/20 text-amber-300" : "bg-emerald-500/20 text-emerald-300";
+    const badgeLabel = res.status === "risk" ? "Cảnh báo giữ chân" : res.status === "attention" ? "Cần Coach chú ý" : "Tiến độ ổn định";
+    box.innerHTML = `
+      <div class="flex items-center justify-between gap-2">
+        <strong class="text-[#d4ff00]">✨ AI Tóm tắt Check-in (Human-in-the-loop)</strong>
+        <span class="px-2 py-0.5 rounded ${badgeColor} text-[10px] font-bold">${badgeLabel}</span>
+      </div>
+      <p class="text-white">${esc(res.summary || "")}</p>
+      <p class="text-zinc-300"><strong class="text-[#d4ff00]">Gợi ý cho Coach duyệt:</strong> ${esc(res.recommendation || "")}</p>
+    `;
+    box.classList.remove("hidden");
+  }
+
+  function renderBeforeAfterBox() {
+    const box = document.getElementById("ci-before-after-box");
+    if (!box) return;
+    const list = activeWorkspace.checkins || [];
+    if (list.length < 2) { box.classList.add("hidden"); return; }
+    const latest = list[0];
+    const first = list[list.length - 1];
+    const diffW = (latest.weight - first.weight).toFixed(1);
+    const diffWaist = (latest.waist && first.waist) ? (latest.waist - first.waist).toFixed(1) : null;
+    const photos = list.filter(x => x.photoUrl);
+    box.innerHTML = `
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <strong class="text-white">So sánh tiến độ (${esc(first.date)} → ${esc(latest.date)})</strong>
+        <div class="flex flex-wrap gap-2 text-[11px]">
+          <span class="px-2 py-0.5 rounded bg-zinc-800 text-[#d4ff00] font-bold">Cân nặng: ${diffW > 0 ? "+" + diffW : diffW} kg</span>
+          ${diffWaist !== null ? `<span class="px-2 py-0.5 rounded bg-zinc-800 text-emerald-300 font-bold">Vòng eo: ${diffWaist > 0 ? "+" + diffWaist : diffWaist} cm</span>` : ""}
+        </div>
+      </div>
+      ${photos.length >= 2 ? `
+        <div class="grid grid-cols-2 gap-3 pt-1">
+          <div class="space-y-1"><span class="text-[10px] text-zinc-400">Trước (${esc(photos[photos.length - 1].date)})</span><img src="${esc(photos[photos.length - 1].photoUrl)}" class="w-full h-40 object-cover rounded-lg border border-zinc-700" /></div>
+          <div class="space-y-1"><span class="text-[10px] text-[#d4ff00]">Mới nhất (${esc(photos[0].date)})</span><img src="${esc(photos[0].photoUrl)}" class="w-full h-40 object-cover rounded-lg border border-[#d4ff00]/50" /></div>
+        </div>` : `<p class="text-[11px] text-zinc-400">Tải lên từ 2 ảnh tiến độ trở lên để tự động ghép so sánh Trước – Sau tại đây.</p>`}
+    `;
+    box.classList.remove("hidden");
+  }
+
+  const _prevRenderWorkspaceV25 = window.renderWorkspace;
+  window.renderWorkspace = function() {
+    _prevRenderWorkspaceV25();
+    renderBeforeAfterBox();
+    ensureFormCheckVideoControl();
+    updateAIStudioSubtitle();
+  };
+
+  // 6. Connect Coach AI Studio directly to /api/ai (with local fallback)
+  function updateAIStudioSubtitle() {
+    const studio = document.getElementById("pc-coach-tools");
+    if (!studio) return;
+    const p = studio.querySelector("p.text-zinc-400");
+    if (p) p.textContent = "Kết nối trực tiếp /api/ai (Gemini) theo Style Imprint của Coach — có dự phòng cục bộ khi chạy offline. Coach luôn duyệt trước khi gửi học viên (Human-in-the-loop).";
+  }
+
+  const _localFallbackDraft = window.generateCoachDraft;
+  window.generateCoachDraft = async function() {
+    const kind = document.getElementById("pc-draft-kind")?.value || "workout";
+    const styleImprint = document.getElementById("pc-style-imprint")?.value || "";
+    const outEl = document.getElementById("pc-draft-output");
+    if (outEl) outEl.value = "⏳ Đang gọi Gemini AI (/api/ai) soạn bản nháp theo phong cách Coach...";
+    try {
+      const draft = await callProCoachAI("draft_program", {
+        kind,
+        styleImprint,
+        muscleGroup: selectedMuscle || "NGỰC (v1)",
+        clientProfile: activeWorkspace.clientProfile || {}
+      });
+      if (outEl) outEl.value = JSON.stringify(draft, null, 2);
+      toast("Gemini AI đã tạo bản nháp! Coach hãy rà soát rồi bấm Áp dụng.");
+    } catch (_) {
+      if (typeof _localFallbackDraft === "function") _localFallbackDraft();
+      toast("Đang dùng bản nháp cục bộ (deploy kèm GEMINI_API_KEY trên Vercel để chạy Gemini AI trực tiếp).");
+    }
+  };
+
+  // 7. Add Form-check Short Video Attachment (10-15s) to 1-1 Chat
+  function ensureFormCheckVideoControl() {
+    const chatForm = document.querySelector("#pane-chat form");
+    if (!chatForm || document.getElementById("btn-attach-form-video")) return;
+    const typeSel = document.getElementById("pc-message-type");
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.id = "btn-attach-form-video";
+    btn.title = "Gửi clip rà Form (10–15s)";
+    btn.className = "px-2.5 py-2 rounded-lg bg-[#18181d] hover:bg-zinc-800 border border-[#d4ff00]/40 text-[#d4ff00] text-[11px] font-bold cursor-pointer";
+    btn.textContent = "🎥 Form";
+    btn.onclick = () => {
+      const inp = document.createElement("input");
+      inp.type = "file";
+      inp.accept = "video/*";
+      inp.onchange = (ev) => {
+        const f = ev.target.files?.[0];
+        if (!f) return;
+        if (typeSel) typeSel.value = "form_check";
+        const chatInp = document.getElementById("chat-input");
+        if (chatInp) {
+          chatInp.value = `[Video Form-Check: ${f.name} (${(f.size / 1048576).toFixed(1)}MB)] Nhờ Coach xem giúp góc lưng & độ sâu giúp em nhé!`;
+          chatInp.focus();
+        }
+        toast("Đã đính kèm thông tin clip Form-check — bấm Gửi để gửi vào khung Chat 1-1.");
+      };
+      inp.click();
+    };
+    if (typeSel && typeSel.parentNode === chatForm) typeSel.insertAdjacentElement("afterend", btn);
+    else chatForm.prepend(btn);
+  }
+
+  // 8. Restore RICH Client Demo (fixing v2.4 empty override)
+  function buildRichDemoData(profile) {
+    const programs = {};
+    MUSCLE_GROUPS.forEach(g => programs[g] = []);
+    const s = (w, pw, r, rpe, tempo, d) => ({ weight: w, prevWeight: pw, reps: r, rpe, tempo, done: d });
+    const mk = (name, arr) => ({ name, setsLog: arr.map((x, i) => ({ setNo: i + 1, ...x })) });
+    programs["NGỰC (v1)"] = [
+      mk("Bench Press", [s("60", "57.5", "10", 7.5, "3-1-1", true), s("65", "62.5", "8", 8, "3-1-1", true), s("67.5", "65", "6", 8.5, "2-1-1", false)]),
+      mk("Incline Dumbbell Press", [s("22", "20", "10", 8, "3-1-1", true), s("24", "22", "8", 8.5, "2-1-1", false)])
+    ];
+    programs["LƯNG"] = [
+      mk("Lat Pulldown", [s("50", "47.5", "12", 7.5, "2-1-2", true), s("55", "52.5", "10", 8.5, "2-1-2", false)])
+    ];
+    programs["ĐÙI TRƯỚC"] = [
+      mk("Back Squat", [s("80", "75", "8", 8, "3-1-1", true), s("85", "80", "6", 8.5, "3-1-1", false)])
+    ];
+    return {
+      clientProfile: profile,
+      programs,
+      meals: [
+        { slot: "Bữa 1 (07:30)", food: "150g ức gà áp chảo + 180g cơm trắng + 100g bông cải xanh", p: 42, c: 55, f: 5, doneDates: [] },
+        { slot: "Bữa 2 (13:00)", food: "Cơm tấm sườn nướng bỏ mỡ (150g cơm + 130g sườn nạc)", p: 36, c: 52, f: 11, doneDates: [] },
+        { slot: "Bữa 3 (19:00)", food: "150g thịt bò nạc + 200g khoai lang luộc + salad", p: 38, c: 48, f: 8, doneDates: [] }
+      ],
+      supps: [
+        { name: "Whey Protein Isolate", dose: "1 scoop (30g)", timing: "Ngay sau tập", note: "Bổ sung khi bữa ăn chưa đủ đạm", doneDates: [] },
+        { name: "Creatine Monohydrate", dose: "5g", timing: "Bất kỳ lúc nào", note: "Uống đủ 2.5–3L nước/ngày", doneDates: [] }
+      ],
+      checkins: [
+        { id: "ci_demo_2", date: todayKey(), weight: 73.6, waist: 77.5, energy: 8, note: "Ngủ 7.5h, Bench Press lên được 65kg x 8 khá nhẹ.", photoUrl: "" },
+        { id: "ci_demo_1", date: "2026-11-30", weight: 74.4, waist: 78.5, energy: 7, note: "Tuần đầu làm quen giáo án mới, hơi mỏi vai nhẹ.", photoUrl: "" }
+      ]
+    };
+  }
+
+  window.openDemoWorkspace = function() {
+    currentProfile = { id: null, role: "client", full_name: "Minh Anh (Client Demo)", email: "demo@procoachmatch.ai", coach_email: "tranminh.nasm@gmail.com" };
+    currentUser = null; selectedClientId = null; selectedMuscle = "NGỰC (v1)";
+    activeWorkspace = buildRichDemoData(currentProfile);
+    chatMessages = [
+      { sender_name: "Coach Trần Minh", message_type: "program_update", content: "Chào Minh Anh! Tuần này em tăng nhẹ 2.5kg ở bài Bench Press và thử bấm nút 'AI Đổi món' nếu trưa nay ăn cơm văn phòng nhé." },
+      { sender_name: "Minh Anh", message_type: "form_check", content: "[Video Form-Check: squat_set2.mp4] Em gửi clip squat tuần này nhờ anh xem giúp độ sâu ạ!" }
+    ];
+    document.getElementById("marketplace-landing")?.classList.add("hidden");
+    document.getElementById("auth-screen")?.classList.add("hidden");
+    document.getElementById("app-shell")?.classList.remove("hidden");
+    document.getElementById("user-email-label").textContent = "Client Demo • Đầy đủ dữ liệu mẫu";
+    const badge = document.getElementById("role-badge");
+    badge.textContent = "CLIENT DEMO";
+    badge.className = "px-2.5 py-0.5 rounded text-[10px] font-bold uppercase bg-emerald-500/20 text-emerald-300";
+    document.getElementById("coach-sidebar")?.classList.add("hidden");
+    document.getElementById("main-workspace-col").className = "lg:col-span-12 space-y-5";
+    renderWorkspace();
+    renderChatFeed();
+    switchSubTab("workout");
+    toast("Đang ở Client Demo với đầy đủ dữ liệu mẫu (Workout, Meals AI, Check-in, Chat).");
+  };
+
+  // Populate rich data for Coach Demo too
+  const _prevCoachDemo = window.openDemoCoachWorkspace;
+  if (typeof _prevCoachDemo === "function") {
+    window.openDemoCoachWorkspace = function() {
+      _prevCoachDemo();
+      activeWorkspace = buildRichDemoData(activeWorkspace.clientProfile || { full_name: "Học viên mới", email: "new.client@demo.local" });
+      chatMessages = [
+        { sender_name: "Học viên mới", message_type: "form_check", content: "Anh ơi hôm nay phòng đông quá không có ghế Bench Press, em bấm Đổi bài tương đương sang Dumbbell Floor Press nhé!" }
+      ];
+      renderWorkspace();
+      renderChatFeed();
+    };
+  }
+
+  // Trigger initial check on load
+  window.addEventListener("load", () => {
+    updateBeginnerFunnelBanner();
+    updateAIStudioSubtitle();
+    ensureFormCheckVideoControl();
+  });
 })();
 </script>
 
