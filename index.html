@@ -3429,35 +3429,640 @@
   window.addEventListener("load", () => { applyLogo(); applyLang(); });
 })();
 
-/* ---------- Marketplace filter chips + search ---------- */
+/* ---------- Binance-Style Marketplace Table + Card Toggle + Rich Coach Detail Drawer/Modal ---------- */
 (() => {
-  let fTier = "all", fQ = "";
-  const chips = [["all", "Tất cả", "All"], ["t1", "Tầng 1 · IFBB Pro", "Tier 1 · IFBB Pro"], ["t2", "Tầng 2 · PT", "Tier 2 · PT"], ["open", "Đang nhận học viên", "Accepting clients"]];
-  const match = c => {
+  let fTier = "all";
+  let fQ = "";
+  let fExp = "all";
+  let fGoal = "all";
+  let fBudget = "all";
+  let fLoc = "all";
+  let viewMode = "binance"; // "binance" (table list) | "cards" (grid cards)
+  let detailCoachId = null;
+  let detailTab = "overview"; // "overview" | "credentials" | "reviews" | "community"
+
+  // Enrich COACH_DIRECTORY with location, experienceYears, activeClients, deliveryModes, credentialsList, reviewsList, communityPosts, tags
+  const COACH_EXTRA = {
+    coach_liem_luu: {
+      location: "Hà Nội",
+      expYears: 9,
+      activeClients: 18,
+      modes: "Online, Offline",
+      avgReplyText: "< 45 phút",
+      specialties: ["Tăng cơ", "Classic Physique", "Thi đấu IFBB", "Siết mỡ"],
+      bioFull: "Huấn luyện theo dữ liệu: mức tạ, RPE và tempo được theo dõi từng set để điều chỉnh giáo án và dinh dưỡng mỗi tuần. Chuyên chuẩn bị thi đấu IFBB và tái cấu trúc hình thể chuyên sâu.",
+      credentials: [
+        { icon: "🏅", title: "Thẻ IFBB Pro", org: "IFBB Pro League", year: "2023", code: "IFBB-VN-2023-0109", status: "verified" },
+        { icon: "🏆", title: "Vô địch Thể hình Quốc gia, hạng 80kg", org: "Liên đoàn Cử tạ & Thể hình VN", year: "2022", code: "VWF-NAT-2022-08", status: "verified" },
+        { icon: "🛡️", title: "Chứng chỉ Dinh dưỡng Thể thao Quốc tế", org: "ISSN / Sports Nutrition", year: "2021", code: "ISSN-SN-2021-442", status: "verified" }
+      ],
+      reviews: [
+        { user: "Hoàng Nam • 16 tuần", rating: 5, text: "Giáo án phân kỳ rất rõ, mỗi tuần nhìn biểu đồ tạ và cân nặng đều đi đúng hướng, không bị mệt mỏi quá sức." },
+        { user: "Minh Tuấn • Contest Prep", rating: 5, text: "Coach chỉnh từng chi tiết posing và kiểm soát carb tuần cuối cực chuẩn." }
+      ],
+      community: [
+        { date: "2 ngày trước", title: "Checklist 4 chỉ số cần kiểm tra trước khi tăng khối lượng tập (Volume)", likes: 42 },
+        { date: "1 tuần trước", title: "Cách chia đạm cho người đi làm bận rộn ăn cơm văn phòng", likes: 67 }
+      ]
+    },
+    coach_vu_minh_hieu: {
+      location: "Hà Nội",
+      expYears: 7,
+      activeClients: 15,
+      modes: "Online, Offline",
+      avgReplyText: "< 40 phút",
+      specialties: ["Men's Physique", "Tăng cơ thẩm mỹ", "Giảm mỡ", "Tỷ lệ V-Taper"],
+      bioFull: "Tập trung tối ưu tỷ lệ vai – lưng – eo theo tiêu chuẩn Men's Physique. Giáo án cá nhân hóa theo lịch sinh hoạt thực tế, theo dõi sát sao từng set và thực đơn linh hoạt.",
+      credentials: [
+        { icon: "🏅", title: "Thẻ IFBB Pro Men's Physique", org: "IFBB Pro League", year: "2024", code: "IFBB-MP-2024-0318", status: "verified" },
+        { icon: "🏆", title: "Huy chương Vàng Men's Physique Quốc tế", org: "NPC / IFBB Regional", year: "2023", code: "NPC-MP-2023-11", status: "verified" },
+        { icon: "🛡️", title: "Chứng chỉ Huấn luyện Viên Thể hình Chuyên nghiệp", org: "Vietnam Fitness Academy", year: "2020", code: "VFA-CPT-2020-88", status: "verified" }
+      ],
+      reviews: [
+        { user: "Đức Anh • 12 tuần", rating: 5, text: "Vai và lưng trên cải thiện rõ rệt sau 3 tháng, Coach phản hồi clip tập rất nhanh." }
+      ],
+      community: [
+        { date: "3 ngày trước", title: "3 lỗi sai phổ biến khi tập Lateral Raise khiến cầu vai trên bị mỏi thay vì vai giữa", likes: 54 }
+      ]
+    },
+    coach_hoang_hai_dang: {
+      location: "TP.HCM",
+      expYears: 6,
+      activeClients: 16,
+      modes: "Online, Offline",
+      avgReplyText: "< 45 phút",
+      specialties: ["Tăng cơ", "Giảm mỡ & Giữ cơ", "Sửa kỹ thuật"],
+      bioFull: "Đồng hành xây dựng nền tảng sức mạnh và thẩm mỹ bền vững cho người tập trung cấp đến nâng cao. Chú trọng kỹ thuật chuẩn xác và khả năng duy trì quanh năm.",
+      credentials: [
+        { icon: "🏅", title: "VĐV Chuyên nghiệp Men's Physique", org: "IFBB Pro League", year: "2024", code: "IFBB-MP-2024-0522", status: "verified" },
+        { icon: "🛡️", title: "Chứng chỉ HLV Cá nhân & Cơ sinh học", org: "ACE / Fitness Institute", year: "2021", code: "ACE-2021-903", status: "verified" }
+      ],
+      reviews: [
+        { user: "Quốc Bảo • 8 tuần", rating: 5, text: "Thực đơn dễ ăn, toàn món Việt quen thuộc nên mình theo được 100%." }
+      ],
+      community: [
+        { date: "5 ngày trước", title: "Khi nào nên dùng Deload Week để bứt phá mức tạ mới?", likes: 38 }
+      ]
+    },
+    coach_le_trung_chinh: {
+      location: "TP.HCM",
+      expYears: 11,
+      activeClients: 12,
+      modes: "Online, Offline",
+      avgReplyText: "< 50 phút",
+      specialties: ["Thi đấu", "Tăng cơ", "Quản lý phục hồi", "Peak Week"],
+      bioFull: "Kinh nghiệm 7 lần thi đấu chuyên nghiệp và tích lũy điểm vòng loại đỉnh cao. Áp dụng hệ thống kiểm soát mệt mỏi (RPE/RIR) giúp học viên tiến bộ an toàn và đạt điểm rơi phong độ.",
+      credentials: [
+        { icon: "🏅", title: "7x Pro • 10 Điểm vòng loại đỉnh cao", org: "Pro Bodybuilding Board", year: "2022", code: "PRO-INT-2022-7704", status: "verified" },
+        { icon: "🏆", title: "Top 3 Giải Chuyên nghiệp Châu Á", org: "Asian Pro Qualifier", year: "2022", code: "APQ-2022-03", status: "verified" }
+      ],
+      reviews: [
+        { user: "Thành Đạt • 20 tuần", rating: 5, text: "Cách Coach tính toán khối lượng tập giúp mình không bị chấn thương vai như trước nữa." }
+      ],
+      community: [
+        { date: "4 ngày trước", title: "Phân tích chỉ số RPE trong giáo án Hypertrophy", likes: 49 }
+      ]
+    },
+    coach_pham_van_mach: {
+      location: "TP.HCM",
+      expYears: 15,
+      activeClients: 14,
+      modes: "Online, Offline",
+      avgReplyText: "< 60 phút",
+      specialties: ["Sửa kỹ thuật", "Tăng cơ", "Nền tảng thể lực"],
+      bioFull: "Kiện tướng Thể hình Quốc gia & Thế giới với hơn 15 năm kinh nghiệm huấn luyện. Tập trung rèn kỷ luật tập luyện, kiểm soát chuyển động từng rep và xây dựng độ dày cơ bắp.",
+      credentials: [
+        { icon: "🏅", title: "Kiện tướng Thể hình Quốc gia & Thế giới", org: "Liên đoàn Cử tạ & Thể hình VN", year: "2021", code: "VWF-BB-2021-1902", status: "verified" },
+        { icon: "🏆", title: "HCV Giải Vô địch Thể hình Thế giới", org: "WBPF World Championship", year: "2017", code: "WBPF-2017-01", status: "verified" }
+      ],
+      reviews: [
+        { user: "Hữu Phước • 10 tuần", rating: 5, text: "Được thầy sửa kỹ thuật từng bài cơ bản thấy vào cơ khác hẳn." }
+      ],
+      community: [
+        { date: "1 tuần trước", title: "Nguyên tắc vàng giữ cột sống an toàn khi Squat và Deadlift", likes: 91 }
+      ]
+    },
+    coach_tran_minh: {
+      location: "Hà Nội",
+      expYears: 5,
+      activeClients: 22,
+      modes: "Online, Offline",
+      avgReplyText: "< 30 phút",
+      specialties: ["Mới tập", "Giảm mỡ", "Hiệu chỉnh tư thế", "Dân văn phòng"],
+      bioFull: "Chuyên kèm người mới bắt đầu từ con số 0 (0–3 tháng), dân văn phòng đau mỏi cổ vai gáy và người muốn giảm mỡ an toàn không nhịn ăn cực đoan.",
+      credentials: [
+        { icon: "🛡️", title: "Chứng chỉ HLV Cá nhân NASM-CPT", org: "National Academy of Sports Medicine (NASM)", year: "2025", code: "NASM-2025-4419", status: "verified" },
+        { icon: "🩺", title: "Chứng nhận Hiệu chỉnh Vận động (CES)", org: "NASM Corrective Exercise", year: "2025", code: "NASM-CES-2025-112", status: "verified" }
+      ],
+      reviews: [
+        { user: "Thu Hà • Mới tập 8 tuần", rating: 5, text: "Mình chưa từng bước chân vào phòng gym bao giờ, nhờ Coach hướng dẫn từng chút mà giảm được 4.5kg rất nhẹ nhàng." },
+        { user: "Minh Anh • 6 tuần", rating: 5, text: "Hết hẳn đau lưng dưới khi ngồi văn phòng, thực đơn cơm nhà siêu dễ làm." }
+      ],
+      community: [
+        { date: "1 ngày trước", title: "Lộ trình 3 buổi/tuần cho người mới chưa từng cầm tạ", likes: 83 }
+      ]
+    }
+  };
+
+  COACH_DIRECTORY.forEach(c => {
+    const ext = COACH_EXTRA[c.id] || {};
+    c.location = c.location || ext.location || "Hà Nội";
+    c.expYears = c.expYears || ext.expYears || 5;
+    c.activeClients = c.activeClients || ext.activeClients || 12;
+    c.modes = c.modes || ext.modes || "Online, Offline";
+    c.avgReplyText = c.avgReplyText || ext.avgReplyText || "< 45 phút";
+    c.specialties = c.specialties || ext.specialties || ["Tăng cơ", "Giảm mỡ"];
+    c.bioFull = c.bioFull || ext.bioFull || loc(c.desc);
+    c.credentials = c.credentials || ext.credentials || [
+      { icon: "🛡️", title: loc(c.certTitle), org: c.certIssuer || "Certified Body", year: (c.issueDate || "2024").slice(0, 4), code: c.certNumber || "CERT-001", status: c.certStatus || "verified" }
+    ];
+    c.reviews = c.reviews || ext.reviews || [];
+    c.community = c.community || ext.community || [];
+  });
+
+  function formatShortPrice(c) {
+    const num = typeof parsePriceNumFromCoach === "function" ? parsePriceNumFromCoach(c) : 3500000;
+    return num.toLocaleString("vi-VN") + "đ";
+  }
+
+  function goalLabelShort(c) {
+    if (c.tier === "beginner") return currentLang === "en" ? "Beginner" : "Mới tập";
+    if (c.goals?.includes("physique")) return currentLang === "en" ? "Contest / Physique" : "Thi đấu";
+    if (c.goals?.includes("hypertrophy")) return currentLang === "en" ? "Hypertrophy" : "Tăng cơ";
+    return currentLang === "en" ? "Fat Loss" : "Giảm mỡ";
+  }
+
+  function tierBadgeShort(c) {
+    if (c.tier === "competitor") return currentLang === "en" ? "Tier 1, IFBB Pro" : "Tầng 1, IFBB Pro";
+    if (c.tier === "intermediate") return currentLang === "en" ? "Tier 1 / Pro PT" : "Tầng 1, Pro PT";
+    return currentLang === "en" ? "Tier 2, PT" : "Tầng 2, PT";
+  }
+
+  const chips = [
+    ["all", "Tất cả", "All"],
+    ["t1", "Tầng 1, IFBB Pro", "Tier 1, IFBB Pro"],
+    ["t2", "Tầng 2, PT", "Tier 2, PT"],
+    ["open", "Đang nhận học viên", "Accepting clients"]
+  ];
+
+  function matchesFilter(c) {
     if (fTier === "t1" && c.tier !== "competitor") return false;
     if (fTier === "t2" && c.tier === "competitor") return false;
     if (fTier === "open" && !(c.slotsLeft > 0)) return false;
-    if (fQ && !(c.name + " " + JSON.stringify(c.achievements || "") + " " + JSON.stringify(c.tierLabel || "")).toLowerCase().includes(fQ)) return false;
+
+    if (fExp !== "all") {
+      if (fExp === "new" && c.tier !== "beginner") return false;
+      if (fExp === "mid" && c.tier !== "intermediate") return false;
+      if (fExp === "pro" && c.tier !== "competitor") return false;
+    }
+
+    if (fGoal !== "all") {
+      if (fGoal === "beginner" && c.tier !== "beginner") return false;
+      else if (fGoal !== "beginner" && !(c.goals || []).includes(fGoal)) return false;
+    }
+
+    if (fBudget !== "all") {
+      const p = typeof parsePriceNumFromCoach === "function" ? parsePriceNumFromCoach(c) : 3500000;
+      if (fBudget === "under25" && p > 2500000) return false;
+      if (fBudget === "25to40" && (p < 2500000 || p > 4000000)) return false;
+      if (fBudget === "over40" && p <= 4000000) return false;
+    }
+
+    if (fLoc !== "all" && (c.location || "") !== fLoc) return false;
+
+    if (fQ) {
+      const hay = [
+        c.name,
+        c.location,
+        loc(c.achievements),
+        loc(c.tierLabel),
+        (c.specialties || []).join(" ")
+      ].join(" ").toLowerCase();
+      if (!hay.includes(fQ)) return false;
+    }
     return true;
-  };
-  function bar() {
-    const grid = document.getElementById("coach-marketplace-grid"); if (!grid) return;
-    let el = document.getElementById("pc-filter-bar");
-    if (!el) { el = document.createElement("div"); el.id = "pc-filter-bar"; el.className = "flex flex-wrap items-center gap-2"; grid.parentElement.insertBefore(el, grid); }
-    el.innerHTML = chips.map(([k, vi, en]) => `<button type="button" onclick="pcSetTier('${k}')" class="px-3 py-1.5 rounded-full text-xs font-bold border cursor-pointer ${fTier === k ? "bg-[#d4ff00] text-black border-[#d4ff00]" : "bg-[#18181d] text-zinc-300 border-zinc-700 hover:border-[#d4ff00]/60"}">${currentLang === "en" ? en : vi}</button>`).join("")
-      + `<input id="pc-q" value="${fQ.replace(/"/g, "")}" oninput="pcSetQ(this.value)" placeholder="${currentLang === "en" ? "Search coach…" : "Tìm Coach…"}" class="input-box rounded-full px-4 py-1.5 text-xs text-white ml-auto min-w-[160px]" />`;
   }
-  const _rcm = window.renderCoachMarketplace;
-  window.renderCoachMarketplace = function () {
-    const full = COACH_DIRECTORY.slice(), shown = full.filter(match);
-    COACH_DIRECTORY.splice(0, COACH_DIRECTORY.length, ...shown);
-    try { _rcm.apply(this, arguments); } finally { COACH_DIRECTORY.splice(0, COACH_DIRECTORY.length, ...full); }
-    const g = document.getElementById("coach-marketplace-grid");
-    if (g && !shown.length) g.innerHTML = `<p class="col-span-full text-sm text-zinc-400 py-8 text-center">${currentLang === "en" ? "No coach matches this filter." : "Không có Coach phù hợp bộ lọc."}</p>`;
-    if (!document.activeElement || document.activeElement.id !== "pc-q") bar();
+
+  function renderFilterBar() {
+    const grid = document.getElementById("coach-marketplace-grid");
+    if (!grid) return;
+    let el = document.getElementById("pc-filter-bar");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "pc-filter-bar";
+      el.className = "space-y-3";
+      grid.parentElement.insertBefore(el, grid);
+    }
+    const vi = currentLang !== "en";
+    el.innerHTML = `
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-2">
+          ${chips.map(([k, lVi, lEn]) => `
+            <button type="button" onclick="pcSetTier('${k}')"
+              class="px-3.5 py-2 rounded-xl text-xs font-bold border transition cursor-pointer ${fTier === k ? "bg-[#d4ff00] text-black border-[#d4ff00]" : "bg-[#121216] text-zinc-200 border-zinc-800 hover:border-[#d4ff00]/60"}">
+              ${vi ? lVi : lEn}
+            </button>`).join("")}
+        </div>
+        <div class="flex items-center gap-1.5 bg-[#121216] border border-zinc-800 rounded-xl p-1 text-xs font-bold">
+          <button type="button" onclick="pcSetViewMode('binance')" class="px-3 py-1.5 rounded-lg cursor-pointer ${viewMode === "binance" ? "bg-[#d4ff00] text-black" : "text-zinc-400 hover:text-white"}">
+            ☰ ${vi ? "Bảng thị trường" : "Market List"}
+          </button>
+          <button type="button" onclick="pcSetViewMode('cards')" class="px-3 py-1.5 rounded-lg cursor-pointer ${viewMode === "cards" ? "bg-[#d4ff00] text-black" : "text-zinc-400 hover:text-white"}">
+            ⊞ ${vi ? "Thẻ chi tiết" : "Cards"}
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 text-xs">
+        <div class="relative">
+          <input id="pc-q" value="${esc(fQ)}" oninput="pcSetQ(this.value)"
+            placeholder="${vi ? "🔍 Tìm Coach, chứng chỉ, chuyên môn..." : "🔍 Search coach, credential..."}"
+            class="w-full bg-[#121216] border border-zinc-800 focus:border-[#d4ff00] focus:outline-none rounded-xl px-3.5 py-2.5 text-white" />
+        </div>
+        <select onchange="pcSetSelect('exp', this.value)" class="w-full bg-[#121216] border border-zinc-800 focus:border-[#d4ff00] focus:outline-none rounded-xl px-3 py-2.5 text-zinc-200">
+          <option value="all" ${fExp === "all" ? "selected" : ""}>${vi ? "Kinh nghiệm: tất cả" : "Experience: all"}</option>
+          <option value="new" ${fExp === "new" ? "selected" : ""}>${vi ? "Chuyên người mới (0–3 tháng)" : "Beginner friendly"}</option>
+          <option value="mid" ${fExp === "mid" ? "selected" : ""}>${vi ? "Trung cấp (3–18 tháng)" : "Intermediate (3–18m)"}</option>
+          <option value="pro" ${fExp === "pro" ? "selected" : ""}>${vi ? "Chuyên sâu / Thi đấu" : "Advanced / Contest"}</option>
+        </select>
+        <select onchange="pcSetSelect('goal', this.value)" class="w-full bg-[#121216] border border-zinc-800 focus:border-[#d4ff00] focus:outline-none rounded-xl px-3 py-2.5 text-zinc-200">
+          <option value="all" ${fGoal === "all" ? "selected" : ""}>${vi ? "Mục tiêu: tất cả" : "Goal: all"}</option>
+          <option value="beginner" ${fGoal === "beginner" ? "selected" : ""}>${vi ? "Mới tập từ con số 0" : "Beginner"}</option>
+          <option value="hypertrophy" ${fGoal === "hypertrophy" ? "selected" : ""}>${vi ? "Tăng cơ" : "Hypertrophy"}</option>
+          <option value="recomp" ${fGoal === "recomp" ? "selected" : ""}>${vi ? "Giảm mỡ" : "Fat Loss"}</option>
+          <option value="physique" ${fGoal === "physique" ? "selected" : ""}>${vi ? "Thi đấu / Physique" : "Contest / Physique"}</option>
+        </select>
+        <select onchange="pcSetSelect('budget', this.value)" class="w-full bg-[#121216] border border-zinc-800 focus:border-[#d4ff00] focus:outline-none rounded-xl px-3 py-2.5 text-zinc-200">
+          <option value="all" ${fBudget === "all" ? "selected" : ""}>${vi ? "Ngân sách: mọi mức" : "Budget: all"}</option>
+          <option value="under25" ${fBudget === "under25" ? "selected" : ""}>${vi ? "≤ 2.500.000đ / tháng" : "≤ 2.5M / mo"}</option>
+          <option value="25to40" ${fBudget === "25to40" ? "selected" : ""}>${vi ? "2.5M – 4.0M / tháng" : "2.5M – 4.0M / mo"}</option>
+          <option value="over40" ${fBudget === "over40" ? "selected" : ""}>${vi ? "Trên 4.0M / tháng" : "Over 4.0M / mo"}</option>
+        </select>
+        <select onchange="pcSetSelect('loc', this.value)" class="w-full bg-[#121216] border border-zinc-800 focus:border-[#d4ff00] focus:outline-none rounded-xl px-3 py-2.5 text-zinc-200">
+          <option value="all" ${fLoc === "all" ? "selected" : ""}>${vi ? "Khu vực: tất cả" : "Location: all"}</option>
+          <option value="Hà Nội" ${fLoc === "Hà Nội" ? "selected" : ""}>Hà Nội</option>
+          <option value="TP.HCM" ${fLoc === "TP.HCM" ? "selected" : ""}>TP.HCM</option>
+        </select>
+      </div>
+    `;
+  }
+
+  function renderBinanceMarketTable(rankedList) {
+    const grid = document.getElementById("coach-marketplace-grid");
+    if (!grid) return;
+    const vi = currentLang !== "en";
+    grid.className = "block";
+    if (!rankedList.length) {
+      grid.innerHTML = `<div class="panel rounded-2xl p-8 text-center text-sm text-zinc-400">${vi ? "Không có Coach phù hợp bộ lọc hiện tại." : "No coach matches current filters."}</div>`;
+      return;
+    }
+
+    grid.innerHTML = `
+      <div class="rounded-2xl bg-[#121216] border border-zinc-800 overflow-hidden shadow-xl">
+        <div class="overflow-x-auto">
+          <table class="w-full border-collapse text-left">
+            <thead>
+              <tr class="border-b border-zinc-800/90 text-[11px] text-zinc-400 font-semibold bg-[#15161b]">
+                <th class="py-3.5 px-4">Coach</th>
+                <th class="py-3.5 px-3">${vi ? "Phân tầng" : "Tier"}</th>
+                <th class="py-3.5 px-3">${vi ? "Mục tiêu" : "Goal"}</th>
+                <th class="py-3.5 px-3">${vi ? "Khu vực" : "Region"}</th>
+                <th class="py-3.5 px-3">${vi ? "Giá mỗi tháng" : "Monthly Fee"}</th>
+                <th class="py-3.5 px-3">${vi ? "Khớp" : "Match"}</th>
+                <th class="py-3.5 px-4 text-right">${vi ? "Hành động" : "Action"}</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-zinc-800/70 text-xs">
+              ${rankedList.map(c => {
+                const isCompared = compareCoachIds.includes(c.id);
+                const initials = (c.name || "C").trim().split(/\s+/).slice(-2).map(w => w[0]).join("").toUpperCase();
+                return `
+                  <tr onclick="openCoachDetailDrawer('${c.id}')" class="hover:bg-[#181920] transition cursor-pointer group">
+                    <td class="py-3.5 px-4">
+                      <div class="flex items-center gap-3">
+                        ${c.avatarUrl
+                          ? `<img src="${esc(c.avatarUrl)}" alt="${esc(c.name)}" class="w-10 h-10 rounded-xl object-cover border border-zinc-700 flex-none" />`
+                          : `<div class="w-10 h-10 rounded-xl bg-[#1c1d24] border border-zinc-700 group-hover:border-[#d4ff00]/60 flex items-center justify-center font-bold text-[#d4ff00] text-xs flex-none">${esc(initials)}</div>`
+                        }
+                        <div class="min-w-0">
+                          <div class="flex items-center gap-1.5">
+                            <span class="font-bold text-white text-sm group-hover:text-[#d4ff00] transition truncate">${esc(c.name)}</span>
+                            <span class="text-[10px] text-zinc-500 hidden sm:inline">ⓘ</span>
+                          </div>
+                          <span class="block text-[11px] font-semibold ${c.certStatus === "verified" ? "text-emerald-400" : "text-amber-400"}">
+                            ${c.certStatus === "verified" ? (vi ? "Đã xác minh" : "Verified") : (vi ? "Chờ xác minh" : "Pending")}
+                          </span>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="py-3.5 px-3 text-zinc-200 font-medium whitespace-nowrap">${esc(tierBadgeShort(c))}</td>
+                    <td class="py-3.5 px-3 text-zinc-200 whitespace-nowrap">${esc(goalLabelShort(c))}</td>
+                    <td class="py-3.5 px-3 text-zinc-200 whitespace-nowrap">${esc(c.location || "Hà Nội")}</td>
+                    <td class="py-3.5 px-3 font-bold text-white text-sm whitespace-nowrap">${esc(formatShortPrice(c))}</td>
+                    <td class="py-3.5 px-3 font-extrabold text-[#d4ff00] text-sm whitespace-nowrap">${c.match.score}%</td>
+                    <td class="py-3.5 px-4 text-right whitespace-nowrap" onclick="event.stopPropagation()">
+                      <div class="inline-flex items-center gap-1.5">
+                        <button type="button" onclick="openCoachDetailDrawer('${c.id}')"
+                          class="px-3 py-2 rounded-xl bg-[#18181d] hover:bg-zinc-800 border border-zinc-700 text-zinc-200 text-xs font-semibold cursor-pointer">
+                          ${vi ? "Hồ sơ" : "Profile"}
+                        </button>
+                        <button type="button" onclick="toggleCompareCoach('${c.id}')" title="${vi ? "So sánh" : "Compare"}"
+                          class="px-2.5 py-2 rounded-xl border text-xs font-bold cursor-pointer ${isCompared ? "bg-[#d4ff00]/20 border-[#d4ff00] text-[#d4ff00]" : "bg-[#18181d] border-zinc-700 text-zinc-400 hover:text-white"}">
+                          ${isCompared ? "✓" : "+"}
+                        </button>
+                        <button type="button" onclick="selectCoachForMatching('${esc(c.email)}', '${esc(c.name)}', false)"
+                          class="px-4 py-2 rounded-xl btn-volt text-xs cursor-pointer">
+                          ${vi ? "Ghép đôi" : "Match"}
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                `;
+              }).join("")}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+  }
+
+  // Rich Coach Profile Drawer/Modal (matching Screenshot 1)
+  function ensureCoachDetailModal() {
+    if (document.getElementById("pc-coach-detail-modal")) return;
+    document.body.insertAdjacentHTML("beforeend", `
+      <div id="pc-coach-detail-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex justify-end sm:justify-center sm:items-center p-0 sm:p-4" onclick="if(event.target===this)closeCoachDetailDrawer()">
+        <div id="pc-coach-detail-panel" class="w-full sm:max-w-lg h-full sm:h-auto sm:max-h-[92vh] bg-[#0d0d10] border-l sm:border border-zinc-800 sm:rounded-2xl flex flex-col overflow-hidden shadow-2xl"></div>
+      </div>
+    `);
+  }
+
+  window.openCoachDetailDrawer = function(coachId, tab = "overview") {
+    ensureCoachDetailModal();
+    detailCoachId = coachId;
+    detailTab = tab;
+    renderCoachDetailModal();
+    document.getElementById("pc-coach-detail-modal")?.classList.remove("hidden");
   };
-  window.pcSetTier = k => { fTier = k; renderCoachMarketplace(); bar(); };
+
+  window.closeCoachDetailDrawer = function() {
+    document.getElementById("pc-coach-detail-modal")?.classList.add("hidden");
+  };
+
+  window.setCoachDetailTab = function(tab) {
+    detailTab = tab;
+    renderCoachDetailModal();
+  };
+
+  function renderCoachDetailModal() {
+    const panel = document.getElementById("pc-coach-detail-panel");
+    const c = COACH_DIRECTORY.find(x => x.id === detailCoachId);
+    if (!panel || !c) return;
+    const vi = currentLang !== "en";
+    const match = computeMatchScore(c);
+    const isCompared = compareCoachIds.includes(c.id);
+    const tabItems = [
+      ["overview", vi ? "Tổng quan" : "Overview"],
+      ["credentials", vi ? "Danh hiệu" : "Credentials"],
+      ["reviews", vi ? "Đánh giá" : "Reviews"],
+      ["community", vi ? "Cộng đồng" : "Community"]
+    ];
+
+    let tabBodyHtml = "";
+    if (detailTab === "overview") {
+      tabBodyHtml = `
+        <!-- 2x3 Key Metrics Grid -->
+        <div class="grid grid-cols-2 gap-y-4 gap-x-4 py-3 border-y border-zinc-800/80">
+          <div>
+            <span class="block text-[11px] text-zinc-400">${vi ? "Kinh nghiệm" : "Experience"}</span>
+            <strong class="text-white text-base font-bold">${c.expYears} ${vi ? "năm" : "years"}</strong>
+          </div>
+          <div>
+            <span class="block text-[11px] text-zinc-400">${vi ? "Học viên đang theo" : "Active clients"}</span>
+            <strong class="text-white text-base font-bold">${c.activeClients}</strong>
+          </div>
+          <div>
+            <span class="block text-[11px] text-zinc-400">${vi ? "Giá mỗi tháng" : "Monthly price"}</span>
+            <strong class="text-white text-base font-bold">${esc(formatShortPrice(c))}</strong>
+          </div>
+          <div>
+            <span class="block text-[11px] text-zinc-400">${vi ? "Hình thức" : "Format"}</span>
+            <strong class="text-white text-base font-bold">${esc(c.modes)}</strong>
+          </div>
+          <div>
+            <span class="block text-[11px] text-zinc-400">${vi ? "Phản hồi trung bình" : "Avg. response"}</span>
+            <strong class="text-white text-base font-bold">${esc(c.avgReplyText)}</strong>
+          </div>
+          <div>
+            <span class="block text-[11px] text-zinc-400">${vi ? "Chỗ còn trống" : "Open slots"}</span>
+            <strong class="text-[#d4ff00] text-base font-bold">${c.slotsLeft} ${vi ? "học viên" : "clients"}</strong>
+          </div>
+        </div>
+
+        <!-- Danh hiệu và Chứng chỉ -->
+        <div class="space-y-2.5">
+          <h4 class="font-display text-xl font-extrabold uppercase text-white tracking-wide">${vi ? "DANH HIỆU VÀ CHỨNG CHỈ" : "TITLES & CREDENTIALS"}</h4>
+          <div class="space-y-2">
+            ${(c.credentials || []).map(cr => `
+              <div class="p-3 rounded-xl bg-[#14151a] border border-zinc-800/90 flex items-center justify-between gap-3">
+                <div class="flex items-start gap-2.5 min-w-0">
+                  <span class="w-8 h-8 rounded-lg bg-[#d4ff00]/15 text-[#d4ff00] flex items-center justify-center text-sm flex-none mt-0.5">${cr.icon || "🏅"}</span>
+                  <div class="min-w-0">
+                    <p class="font-bold text-white text-xs leading-snug">${esc(cr.title)}</p>
+                    <p class="text-[11px] text-zinc-400 truncate">${esc(cr.org)}, ${esc(cr.year)}</p>
+                    <span class="text-[10px] font-semibold text-emerald-400">${vi ? "Đã xác minh" : "Verified"}</span>
+                  </div>
+                </div>
+                <button type="button" onclick="toast('${esc(cr.title)} • Mã xác thực: ${esc(maskCertNumber(cr.code))}')"
+                  class="px-3 py-1.5 rounded-lg bg-[#1c1d24] hover:bg-zinc-700 border border-zinc-700 text-zinc-200 text-[11px] font-semibold flex-none cursor-pointer">
+                  ${vi ? "Minh chứng" : "Proof"}
+                </button>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+
+        <!-- Giới thiệu -->
+        <div class="space-y-2.5">
+          <h4 class="font-display text-xl font-extrabold uppercase text-white tracking-wide">${vi ? "GIỚI THIỆU" : "ABOUT"}</h4>
+          <p class="text-xs text-zinc-300 leading-relaxed">${esc(c.bioFull)}</p>
+          <div class="flex flex-wrap gap-1.5 pt-1">
+            ${(c.specialties || []).map(sp => `
+              <span class="px-3 py-1 rounded-full bg-[#16171d] border border-zinc-800 text-zinc-200 text-[11px] font-semibold">${esc(sp)}</span>
+            `).join("")}
+          </div>
+          <p class="text-[11px] text-zinc-500 pt-2 leading-relaxed">
+            ${vi
+              ? 'Thông tin do Coach cung cấp, chứng chỉ được Founder xác minh. Nền tảng không thay thế tư vấn y tế. <button type="button" onclick="openLegalModal(\'terms\')" class="underline text-zinc-400 hover:text-white cursor-pointer">Gửi phản hồi</button>'
+              : 'Provided by Coach, credentials verified by Founder. Platform does not replace medical advice.'}
+          </p>
+        </div>
+      `;
+    } else if (detailTab === "credentials") {
+      tabBodyHtml = `
+        <div class="space-y-3">
+          <p class="text-xs text-zinc-400">${vi ? "Toàn bộ bằng cấp và thành tích thi đấu đã qua kiểm duyệt hồ sơ gốc:" : "All credentials and competitive records verified by Founder:"}</p>
+          ${(c.credentials || []).map(cr => `
+            <div class="p-3.5 rounded-xl bg-[#14151a] border border-zinc-800 space-y-1.5">
+              <div class="flex items-center justify-between">
+                <strong class="text-white text-xs">${cr.icon || "🏅"} ${esc(cr.title)}</strong>
+                <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 text-[10px] font-bold">${vi ? "Đã xác minh" : "Verified"}</span>
+              </div>
+              <p class="text-[11px] text-zinc-400">${vi ? "Tổ chức cấp:" : "Issuer:"} <span class="text-zinc-200">${esc(cr.org)}</span> (${esc(cr.year)})</p>
+              <p class="text-[11px] text-zinc-400">${vi ? "Mã lưu trữ:" : "Credential ID:"} <span class="font-mono text-[#d4ff00]">${esc(maskCertNumber(cr.code))}</span></p>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    } else if (detailTab === "reviews") {
+      tabBodyHtml = `
+        <div class="space-y-3">
+          <div class="p-3 rounded-xl bg-[#14151a] border border-zinc-800 flex items-center justify-between">
+            <div>
+              <span class="text-xs text-zinc-400 block">${vi ? "Điểm đánh giá xác thực" : "Verified Rating"}</span>
+              <strong class="text-lg text-[#d4ff00] font-extrabold">${esc(c.rating)} ★</strong>
+            </div>
+            <span class="text-[11px] text-emerald-400 font-semibold">${vi ? "✓ 100% từ học viên đã thanh toán" : "✓ 100% verified clients"}</span>
+          </div>
+          ${(c.reviews || []).map(rv => `
+            <div class="p-3.5 rounded-xl bg-[#14151a] border border-zinc-800 space-y-1">
+              <div class="flex items-center justify-between">
+                <strong class="text-white text-xs">${esc(rv.user)}</strong>
+                <span class="text-[#d4ff00] text-xs">${"★".repeat(rv.rating || 5)}</span>
+              </div>
+              <p class="text-xs text-zinc-300 leading-relaxed">${esc(rv.text)}</p>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    } else {
+      tabBodyHtml = `
+        <div class="space-y-3">
+          <p class="text-xs text-zinc-400">${vi ? "Chia sẻ chuyên môn & hướng dẫn từ Coach:" : "Training notes & posts from Coach:"}</p>
+          ${(c.community || []).map(post => `
+            <div class="p-3.5 rounded-xl bg-[#14151a] border border-zinc-800 space-y-1.5">
+              <span class="text-[10px] text-zinc-500">${esc(post.date)}</span>
+              <p class="text-xs font-bold text-white leading-snug">${esc(post.title)}</p>
+              <span class="inline-block text-[11px] text-[#d4ff00]">♥ ${post.likes} ${vi ? "hữu ích" : "helpful"}</span>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    panel.innerHTML = `
+      <!-- Top Sticky Header -->
+      <div class="px-4 pt-4 pb-2 bg-[#0d0d10] border-b border-zinc-800/90 space-y-3 flex-none">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <button type="button" onclick="closeCoachDetailDrawer()" class="w-8 h-8 rounded-lg bg-[#16171d] hover:bg-zinc-800 text-white flex items-center justify-center cursor-pointer">←</button>
+            <div class="min-w-0">
+              <h3 class="font-display text-xl font-extrabold uppercase text-white leading-none truncate">${esc(c.name)}</h3>
+              <span class="text-[11px] font-semibold text-[#d4ff00]">${vi ? `Khớp ${match.score}% với hồ sơ của bạn` : `${match.score}% match with your profile`}</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button type="button" onclick="toggleCompareCoach('${c.id}');renderCoachDetailModal();"
+              class="px-2.5 py-1.5 rounded-lg border text-xs font-bold cursor-pointer ${isCompared ? "bg-[#d4ff00]/20 border-[#d4ff00] text-[#d4ff00]" : "bg-[#16171d] border-zinc-800 text-zinc-300"}">
+              ${isCompared ? "★" : "☆"}
+            </button>
+            <button type="button" onclick="closeCoachDetailDrawer()" class="w-8 h-8 rounded-lg bg-[#16171d] hover:bg-zinc-800 text-zinc-400 hover:text-white flex items-center justify-center cursor-pointer">×</button>
+          </div>
+        </div>
+
+        <!-- 4 Sub-navigation Tabs -->
+        <div class="grid grid-cols-4 gap-1 text-center text-xs font-bold">
+          ${tabItems.map(([k, label]) => `
+            <button type="button" onclick="setCoachDetailTab('${k}')"
+              class="py-2 border-b-2 transition cursor-pointer ${detailTab === k ? "border-[#d4ff00] text-[#d4ff00]" : "border-transparent text-zinc-400 hover:text-white"}">
+              ${label}
+            </button>
+          `).join("")}
+        </div>
+      </div>
+
+      <!-- Scrollable Body -->
+      <div class="p-4 space-y-4 overflow-y-auto flex-1">
+        <!-- Coach Avatar & Identity Row -->
+        <div class="flex items-center gap-3.5">
+          ${c.avatarUrl
+            ? `<img src="${esc(c.avatarUrl)}" alt="${esc(c.name)}" class="w-16 h-16 rounded-2xl object-cover border border-zinc-700 flex-none" />`
+            : `<div class="w-16 h-16 rounded-2xl bg-[#16171d] border border-zinc-800 flex flex-col items-center justify-center text-zinc-400 flex-none">
+                <span class="text-lg">👤</span>
+                <span class="text-[9px] mt-0.5">${vi ? "Ảnh Coach" : "Photo"}</span>
+              </div>`
+          }
+          <div class="min-w-0 space-y-0.5">
+            <h4 class="text-base font-bold text-white leading-tight">${esc(c.name)}</h4>
+            <p class="text-xs text-zinc-300">${esc(tierBadgeShort(c))}, ${esc(c.location || "Hà Nội")}</p>
+            <p class="text-xs font-semibold text-emerald-400">${vi ? "Đã xác minh chứng chỉ" : "Verified credentials"}</p>
+          </div>
+        </div>
+
+        ${tabBodyHtml}
+      </div>
+
+      <!-- Bottom Action Bar -->
+      <div class="p-3.5 bg-[#0d0d10] border-t border-zinc-800 flex items-center gap-2.5 flex-none">
+        <button type="button" onclick="closeCoachDetailDrawer();selectCoachForMatching('${esc(c.email)}', '${esc(c.name)}', true)"
+          class="flex-1 py-2.5 rounded-xl bg-[#16171d] hover:bg-zinc-800 border border-zinc-700 text-white text-xs font-bold cursor-pointer">
+          ${vi ? "Tuần tập thử (299k)" : "Trial Week (299k)"}
+        </button>
+        <button type="button" onclick="closeCoachDetailDrawer();selectCoachForMatching('${esc(c.email)}', '${esc(c.name)}', false)"
+          class="flex-1 py-2.5 rounded-xl btn-volt text-xs cursor-pointer">
+          ${vi ? "Ghép đôi" : "Match Now"}
+        </button>
+      </div>
+    `;
+  }
+
+  const _rcmOrig = window.renderCoachMarketplace;
+  window.renderCoachMarketplace = function () {
+    const full = COACH_DIRECTORY.slice();
+    const shown = full.filter(matchesFilter);
+    const ranked = shown.map(c => ({ ...c, match: computeMatchScore(c) })).sort((a, b) => b.match.score - a.match.score);
+
+    const headingEl = document.getElementById("match-heading");
+    if (headingEl) {
+      headingEl.textContent = currentLang === "en"
+        ? `COACH MARKETPLACE (${ranked.length} VERIFIED COACHES)`
+        : `THỊ TRƯỜNG COACH (${ranked.length} COACH ĐÃ XÁC MINH)`;
+    }
+
+    if (!document.activeElement || document.activeElement.id !== "pc-q") {
+      renderFilterBar();
+    }
+
+    if (viewMode === "binance") {
+      renderBinanceMarketTable(ranked);
+    } else {
+      const grid = document.getElementById("coach-marketplace-grid");
+      if (grid) grid.className = "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4";
+      COACH_DIRECTORY.splice(0, COACH_DIRECTORY.length, ...shown);
+      try {
+        _rcmOrig.apply(this, arguments);
+      } finally {
+        COACH_DIRECTORY.splice(0, COACH_DIRECTORY.length, ...full);
+      }
+      if (grid && !shown.length) {
+        grid.innerHTML = `<p class="col-span-full text-sm text-zinc-400 py-8 text-center">${currentLang === "en" ? "No coach matches this filter." : "Không có Coach phù hợp bộ lọc."}</p>`;
+      }
+    }
+  };
+
+  window.pcSetTier = k => { fTier = k; renderCoachMarketplace(); };
   window.pcSetQ = v => { fQ = v.trim().toLowerCase(); renderCoachMarketplace(); };
+  window.pcSetSelect = (type, val) => {
+    if (type === "exp") fExp = val;
+    if (type === "goal") fGoal = val;
+    if (type === "budget") fBudget = val;
+    if (type === "loc") fLoc = val;
+    renderCoachMarketplace();
+  };
+  window.pcSetViewMode = mode => {
+    viewMode = mode === "cards" ? "cards" : "binance";
+    renderCoachMarketplace();
+  };
+
   try { renderCoachMarketplace(); } catch (e) { console.warn(e); }
 })();
 </script>
