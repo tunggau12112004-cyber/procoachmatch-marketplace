@@ -175,7 +175,52 @@
             <input id="intake-injury" type="text" value="Không có" class="w-full input-box rounded-lg px-3 py-2 text-white" />
           </div>
         </div>
-        <div id="beginner-funnel-banner" class="hidden rounded-xl p-4 bg-gradient-to-r from-[#d4ff00]/10 via-[#18181d] to-[#121216] border border-[#d4ff00]/40 flex flex-wrap items-center justify-between gap-3 text-xs">
+        <div id="client-assessment" class="mt-5 space-y-4 border-t border-zinc-800 pt-5">
+  <div class="flex flex-wrap items-start justify-between gap-3">
+    <div><span class="text-[11px] uppercase tracking-wider font-extrabold text-[#d4ff00]">CLIENT FITNESS PROFILE</span><h3 class="text-lg font-extrabold text-white mt-1" data-vi="Đánh giá thể trạng & lối sống" data-en="Body & lifestyle assessment">Đánh giá thể trạng & lối sống</h3><p class="text-xs text-zinc-400 mt-1 max-w-2xl" data-vi="Thông tin này giúp ước tính nhu cầu năng lượng và tìm Coach phù hợp với lịch sống thực tế của bạn." data-en="This helps estimate energy needs and match you with a Coach who fits your real-life routine.">Thông tin này giúp ước tính nhu cầu năng lượng và tìm Coach phù hợp với lịch sống thực tế của bạn.</p></div>
+    <span class="text-[10px] px-2 py-1 rounded-full bg-[#d4ff00]/10 border border-[#d4ff00]/30 text-[#d4ff00]" data-vi="Có thể cập nhật bất cứ lúc nào" data-en="You can update this anytime">Có thể cập nhật bất cứ lúc nào</span>
+  </div>
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+    <div><label class="block text-xs text-zinc-400 mb-1" for="client-sex" data-vi="Giới tính sinh học (cho công thức)" data-en="Sex (for formula)">Giới tính sinh học (cho công thức)</label><select id="client-sex" class="input-box w-full rounded-lg px-3 py-2 text-sm text-white"><option value="">Chọn</option><option value="male">Nam / Male</option><option value="female">Nữ / Female</option></select></div>
+    <div><label class="block text-xs text-zinc-400 mb-1" for="client-age" data-vi="Tuổi" data-en="Age">Tuổi</label><input id="client-age" type="number" min="18" max="100" placeholder="Ví dụ: 28" class="input-box w-full rounded-lg px-3 py-2 text-sm text-white"></div>
+    <div><label class="block text-xs text-zinc-400 mb-1" for="client-height" data-vi="Chiều cao (cm)" data-en="Height (cm)">Chiều cao (cm)</label><input id="client-height" type="number" min="120" max="230" placeholder="170" class="input-box w-full rounded-lg px-3 py-2 text-sm text-white"></div>
+    <div><label class="block text-xs text-zinc-400 mb-1" for="client-weight" data-vi="Cân nặng (kg)" data-en="Weight (kg)">Cân nặng (kg)</label><input id="client-weight" type="number" min="30" max="300" step="0.1" placeholder="65" class="input-box w-full rounded-lg px-3 py-2 text-sm text-white"></div>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+    <div><label class="block text-xs text-zinc-400 mb-1" for="client-activity" data-vi="Mức vận động ngoài giờ tập" data-en="Daily activity level">Mức vận động ngoài giờ tập</label><select id="client-activity" class="input-box w-full rounded-lg px-3 py-2 text-sm text-white"><option value="1.2" data-vi="Ít vận động" data-en="Sedentary">Ít vận động</option><option value="1.375" data-vi="Nhẹ (1–3 ngày/tuần)" data-en="Light (1–3 days/week)">Nhẹ (1–3 ngày/tuần)</option><option value="1.55" selected data-vi="Vừa (3–5 ngày/tuần)" data-en="Moderate (3–5 days/week)">Vừa (3–5 ngày/tuần)</option><option value="1.725" data-vi="Cao (6–7 ngày/tuần)" data-en="Very active (6–7 days/week)">Cao (6–7 ngày/tuần)</option><option value="1.9" data-vi="Rất cao / lao động thể lực" data-en="Extra active / physical job">Rất cao / lao động thể lực</option></select></div>
+    <div><label class="block text-xs text-zinc-400 mb-1" for="client-work" data-vi="Tính chất công việc" data-en="Work pattern">Tính chất công việc</label><select id="client-work" class="input-box w-full rounded-lg px-3 py-2 text-sm text-white"><option value="desk" data-vi="Văn phòng / ngồi nhiều" data-en="Desk-based">Văn phòng / ngồi nhiều</option><option value="mixed" data-vi="Di chuyển / đứng xen kẽ" data-en="Mixed sitting and standing">Di chuyển / đứng xen kẽ</option><option value="active" data-vi="Đi lại nhiều / hoạt động" data-en="On feet / active">Đi lại nhiều / hoạt động</option><option value="physical" data-vi="Lao động thể lực" data-en="Physical labour">Lao động thể lực</option><option value="shift" data-vi="Làm ca / giờ không cố định" data-en="Shift / irregular hours">Làm ca / giờ không cố định</option></select></div>
+    <div><label class="block text-xs text-zinc-400 mb-1" for="client-sleep" data-vi="Giấc ngủ trung bình" data-en="Average sleep">Giấc ngủ trung bình</label><select id="client-sleep" class="input-box w-full rounded-lg px-3 py-2 text-sm text-white"><option value="lt6" data-vi="Dưới 6 giờ" data-en="Under 6 hours">Dưới 6 giờ</option><option value="6to7" data-vi="6–7 giờ" data-en="6–7 hours">6–7 giờ</option><option value="7to9" selected data-vi="7–9 giờ" data-en="7–9 hours">7–9 giờ</option><option value="gt9" data-vi="Trên 9 giờ" data-en="Over 9 hours">Trên 9 giờ</option><option value="irregular" data-vi="Không cố định" data-en="Irregular">Không cố định</option></select></div>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+    <div><label class="block text-xs text-zinc-400 mb-1" for="client-steps" data-vi="Số bước/ngày (ước tính)" data-en="Daily steps (estimate)">Số bước/ngày (ước tính)</label><select id="client-steps" class="input-box w-full rounded-lg px-3 py-2 text-sm text-white"><option value="low" data-vi="Dưới 4.000" data-en="Under 4,000">Dưới 4.000</option><option value="mid" selected data-vi="4.000–8.000" data-en="4,000–8,000">4.000–8.000</option><option value="high" data-vi="Trên 8.000" data-en="Over 8,000">Trên 8.000</option><option value="unknown" data-vi="Không rõ" data-en="Not sure">Không rõ</option></select></div>
+    <div><label class="block text-xs text-zinc-400 mb-1" for="client-training-days" data-vi="Số buổi tập hiện tại/tuần" data-en="Current workouts/week">Số buổi tập hiện tại/tuần</label><select id="client-training-days" class="input-box w-full rounded-lg px-3 py-2 text-sm text-white"><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option></select></div>
+    <div><label class="block text-xs text-zinc-400 mb-1" for="client-training-type" data-vi="Hình thức tập yêu thích" data-en="Preferred training">Hình thức tập yêu thích</label><select id="client-training-type" class="input-box w-full rounded-lg px-3 py-2 text-sm text-white"><option value="gym" data-vi="Tạ / Gym" data-en="Weights / Gym">Tạ / Gym</option><option value="home" data-vi="Tập tại nhà" data-en="Home workouts">Tập tại nhà</option><option value="cardio" data-vi="Cardio / Chạy bộ" data-en="Cardio / Running">Cardio / Chạy bộ</option><option value="class" data-vi="Lớp nhóm / thể thao" data-en="Group classes / Sports">Lớp nhóm / thể thao</option><option value="mixed" data-vi="Kết hợp nhiều hình thức" data-en="Mixed training">Kết hợp nhiều hình thức</option><option value="unsure" data-vi="Chưa biết / cần tư vấn" data-en="Not sure yet">Chưa biết / cần tư vấn</option></select></div>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+    <div><label class="block text-xs text-zinc-400 mb-1" for="client-diet" data-vi="Kiểu ăn uống hiện tại" data-en="Current eating pattern">Kiểu ăn uống hiện tại</label><select id="client-diet" class="input-box w-full rounded-lg px-3 py-2 text-sm text-white"><option value="vietnamese" data-vi="Món Việt / ăn cơm nhà" data-en="Vietnamese / home-cooked">Món Việt / ăn cơm nhà</option><option value="eatout" data-vi="Ăn ngoài / đặt đồ ăn thường xuyên" data-en="Eating out / delivery often">Ăn ngoài / đặt đồ ăn thường xuyên</option><option value="highprotein" data-vi="Ưu tiên giàu protein" data-en="High-protein focused">Ưu tiên giàu protein</option><option value="vegetarian" data-vi="Chay / thuần chay" data-en="Vegetarian / vegan">Chay / thuần chay</option><option value="flexible" data-vi="Linh hoạt, không theo chế độ" data-en="Flexible / no specific diet">Linh hoạt, không theo chế độ</option><option value="irregular" data-vi="Ăn uống thất thường" data-en="Irregular meals">Ăn uống thất thường</option></select></div>
+    <div><label class="block text-xs text-zinc-400 mb-1" for="client-meals" data-vi="Số bữa/ngày thường ăn" data-en="Meals per day">Số bữa/ngày thường ăn</label><select id="client-meals" class="input-box w-full rounded-lg px-3 py-2 text-sm text-white"><option value="2">1–2</option><option value="3" selected>3</option><option value="4">4</option><option value="5">5+</option><option value="variable" data-vi="Thay đổi theo ngày" data-en="Varies by day">Thay đổi theo ngày</option></select></div>
+    <div><label class="block text-xs text-zinc-400 mb-1" for="client-cooking" data-vi="Khả năng tự chuẩn bị đồ ăn" data-en="Meal preparation">Khả năng tự chuẩn bị đồ ăn</label><select id="client-cooking" class="input-box w-full rounded-lg px-3 py-2 text-sm text-white"><option value="often" data-vi="Thường xuyên nấu" data-en="Usually cook">Thường xuyên nấu</option><option value="sometimes" selected data-vi="Có thể chuẩn bị một phần" data-en="Can prepare some meals">Có thể chuẩn bị một phần</option><option value="rarely" data-vi="Ít có thời gian nấu" data-en="Rarely have time to cook">Ít có thời gian nấu</option><option value="outside" data-vi="Chủ yếu ăn ngoài" data-en="Mostly eat out">Chủ yếu ăn ngoài</option></select></div>
+    <div><label class="block text-xs text-zinc-400 mb-1" for="client-food-budget" data-vi="Ngân sách ăn uống/ngày" data-en="Daily food budget">Ngân sách ăn uống/ngày</label><select id="client-food-budget" class="input-box w-full rounded-lg px-3 py-2 text-sm text-white"><option value="low" data-vi="Dưới 80.000đ" data-en="Under 80,000đ">Dưới 80.000đ</option><option value="mid" selected data-vi="80.000–150.000đ" data-en="80,000–150,000đ">80.000–150.000đ</option><option value="high" data-vi="Trên 150.000đ" data-en="Over 150,000đ">Trên 150.000đ</option><option value="flexible" data-vi="Linh hoạt" data-en="Flexible">Linh hoạt</option></select></div>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+    <div><label class="block text-xs text-zinc-400 mb-1" for="client-food-likes" data-vi="Món / thực phẩm yêu thích" data-en="Food preferences">Món / thực phẩm yêu thích</label><input id="client-food-likes" class="input-box w-full rounded-lg px-3 py-2 text-sm text-white" placeholder="Ví dụ: cơm, phở, trứng, cá, trái cây..."></div>
+    <div><label class="block text-xs text-zinc-400 mb-1" for="client-food-avoid" data-vi="Món không thích / muốn hạn chế" data-en="Foods disliked / to limit">Món không thích / muốn hạn chế</label><input id="client-food-avoid" class="input-box w-full rounded-lg px-3 py-2 text-sm text-white" placeholder="Ví dụ: sữa, nội tạng, đồ cay..."></div>
+    <div><label class="block text-xs text-zinc-400 mb-1" for="client-allergies" data-vi="Dị ứng / kiêng kỵ thực phẩm" data-en="Food allergies / restrictions">Dị ứng / kiêng kỵ thực phẩm</label><input id="client-allergies" class="input-box w-full rounded-lg px-3 py-2 text-sm text-white" placeholder="Ghi rõ hoặc nhập 'Không có'"></div>
+    <div><label class="block text-xs text-zinc-400 mb-1" for="client-coach-style" data-vi="Phong cách Coach mong muốn" data-en="Preferred coaching style">Phong cách Coach mong muốn</label><select id="client-coach-style" class="input-box w-full rounded-lg px-3 py-2 text-sm text-white"><option value="supportive" data-vi="Động viên, đồng hành nhẹ nhàng" data-en="Supportive and encouraging">Động viên, đồng hành nhẹ nhàng</option><option value="structured" data-vi="Kỷ luật, kế hoạch rõ ràng" data-en="Structured and disciplined">Kỷ luật, kế hoạch rõ ràng</option><option value="data" data-vi="Phân tích số liệu, theo dõi chi tiết" data-en="Data-driven and detailed">Phân tích số liệu, theo dõi chi tiết</option><option value="flexible" data-vi="Linh hoạt theo lịch sống" data-en="Flexible around my lifestyle">Linh hoạt theo lịch sống</option><option value="unsure" data-vi="Chưa rõ, cần Coach tư vấn" data-en="Not sure, need guidance">Chưa rõ, cần Coach tư vấn</option></select></div>
+  </div>
+  <div class="rounded-xl border border-zinc-700 bg-[#0a0a0c] p-4 space-y-3" id="client-metrics-panel">
+    <div class="flex items-center justify-between gap-2"><h4 class="font-extrabold text-white" data-vi="Chỉ số tham khảo" data-en="Estimated metrics">Chỉ số tham khảo</h4><span class="text-[10px] text-zinc-500" data-vi="Tính tự động khi nhập đủ dữ liệu" data-en="Calculated when required fields are entered">Tính tự động khi nhập đủ dữ liệu</span></div>
+    <div class="grid grid-cols-3 gap-2">
+      <div class="rounded-lg bg-[#151a20] p-3"><div class="text-[10px] text-zinc-400">BMI</div><div id="client-bmi-value" class="text-xl sm:text-2xl font-black text-white">—</div><div id="client-bmi-label" class="text-[10px] text-zinc-400">Chưa đủ dữ liệu</div></div>
+      <div class="rounded-lg bg-[#151a20] p-3"><div class="text-[10px] text-zinc-400">BMR</div><div id="client-bmr-value" class="text-xl sm:text-2xl font-black text-white">—</div><div class="text-[10px] text-zinc-400">kcal/ngày</div></div>
+      <div class="rounded-lg bg-[#151a20] p-3"><div class="text-[10px] text-zinc-400">TDEE</div><div id="client-tdee-value" class="text-xl sm:text-2xl font-black text-[#d4ff00]">—</div><div class="text-[10px] text-zinc-400">kcal/ngày · ước tính</div></div>
+    </div>
+    <p id="client-metrics-note" class="text-[11px] text-zinc-500 leading-relaxed" data-vi="BMR ước tính theo công thức Mifflin–St Jeor; TDEE dùng hệ số vận động bạn chọn. BMI không phân biệt cơ và mỡ, đặc biệt hạn chế với người có khối lượng cơ cao. Đây là chỉ số tham khảo, không phải chẩn đoán hay mục tiêu calo bắt buộc." data-en="BMR is estimated with the Mifflin–St Jeor equation; TDEE applies your selected activity factor. BMI does not distinguish muscle from fat and is less informative for muscular people. These are reference estimates, not diagnoses or mandatory calorie targets.">BMR ước tính theo công thức Mifflin–St Jeor; TDEE dùng hệ số vận động bạn chọn. BMI không phân biệt cơ và mỡ, đặc biệt hạn chế với người có khối lượng cơ cao. Đây là chỉ số tham khảo, không phải chẩn đoán hay mục tiêu calo bắt buộc.</p>
+  </div>
+  <label class="flex items-start gap-2 text-[11px] text-zinc-400 leading-relaxed"><input id="client-share-consent" type="checkbox" class="mt-0.5 accent-[#d4ff00]"><span data-vi="Tôi đồng ý dùng thông tin lối sống và ăn uống để cá nhân hóa thứ tự gợi ý Coach. Bản demo chỉ lưu trên thiết bị này, chưa gửi dữ liệu trực tiếp cho Coach." data-en="I agree to use my lifestyle and eating information to personalize Coach ranking. This demo stores it on this device only and does not send it directly to a Coach.">Tôi đồng ý dùng thông tin lối sống và ăn uống để cá nhân hóa thứ tự gợi ý Coach. Bản demo chỉ lưu trên thiết bị này, chưa gửi dữ liệu trực tiếp cho Coach.</span></label>
+  <div class="flex flex-wrap items-center gap-2"><button type="button" onclick="saveClientAssessment(true)" class="btn-volt rounded-lg px-4 py-2.5 text-sm font-extrabold" data-vi="Lưu hồ sơ & cập nhật Coach phù hợp" data-en="Save profile & refresh Coach matches">Lưu hồ sơ & cập nhật Coach phù hợp</button><button type="button" onclick="clearClientAssessment()" class="rounded-lg border border-zinc-700 px-3 py-2.5 text-xs font-bold text-zinc-300" data-vi="Xóa thông tin đã nhập" data-en="Clear entered data">Xóa thông tin đã nhập</button><span id="client-profile-save-status" class="text-[11px] text-zinc-500" aria-live="polite">Dữ liệu được lưu trên thiết bị này trong bản demo.</span></div>
+</div>
+<div id="beginner-funnel-banner" class="hidden rounded-xl p-4 bg-gradient-to-r from-[#d4ff00]/10 via-[#18181d] to-[#121216] border border-[#d4ff00]/40 flex flex-wrap items-center justify-between gap-3 text-xs">
           <div class="space-y-1 max-w-2xl">
             <span class="px-2 py-0.5 rounded bg-[#d4ff00]/20 text-[#d4ff00] text-[10px] font-bold uppercase">Gợi ý lộ trình cho người mới bắt đầu</span>
             <p class="text-white font-bold text-sm">Chưa cần mua gói tháng ngay — Bắt đầu nhẹ nhàng không áp lực</p>
@@ -1117,6 +1162,14 @@
         if (enBtn) enBtn.className = currentLang === "en" ? activeCls : idleCls;
       });
 
+      document.querySelectorAll("[data-vi][data-en]").forEach(el => {
+        if (el.id && ["nav-ecosystem"].includes(el.id)) return;
+        if (el.children.length) return;
+        el.textContent = currentLang === "en" ? el.getAttribute("data-en") : el.getAttribute("data-vi");
+      });
+      document.querySelectorAll("#client-assessment option[data-vi][data-en]").forEach(el => { el.textContent = currentLang === "en" ? el.dataset.en : el.dataset.vi; });
+      if (typeof renderClientMetrics === "function") renderClientMetrics();
+
       const mapText = {
         "lbl-brand-tag": "brandTag", "nav-reload": "navReload", "nav-find": "navFind",
         "nav-intake": "navIntake", "nav-pricing": "navPricing", "nav-cert": "navCert",
@@ -1519,17 +1572,76 @@
       document.getElementById("legal-modal").classList.remove("hidden");
     }
 
+    const CLIENT_ASSESSMENT_KEY = "procoachmatch_client_assessment_v1";
+    const CLIENT_ASSESSMENT_IDS = ["client-sex","client-age","client-height","client-weight","client-activity","client-work","client-sleep","client-steps","client-training-days","client-training-type","client-diet","client-meals","client-cooking","client-food-budget","client-food-likes","client-food-avoid","client-allergies","client-coach-style"];
+    function getClientAssessment() {
+      const out = {};
+      CLIENT_ASSESSMENT_IDS.forEach(id => { const el = document.getElementById(id); if (el) out[id.replace('client-','').replace(/-([a-z])/g,(_,c)=>c.toUpperCase())] = el.value; });
+      out.matchConsent = !!document.getElementById('client-share-consent')?.checked;
+      return out;
+    }
+    function calculateClientMetrics(profile = getClientAssessment()) {
+      const age=Number(profile.age), h=Number(profile.height), w=Number(profile.weight), sex=profile.sex;
+      if (!age || !h || !w || !sex || age<18 || age>100 || h<120 || h>230 || w<30 || w>300) return null;
+      const bmi=w/((h/100)**2);
+      const bmr=10*w+6.25*h-5*age+(sex==='male'?5:-161);
+      const tdee=bmr*(Number(profile.activity)||1.2);
+      return {bmi,bmr,tdee};
+    }
+    function renderClientMetrics() {
+      const p=getClientAssessment(), m=calculateClientMetrics(p);
+      const put=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v;};
+      if(!m){put('client-bmi-value','—');put('client-bmr-value','—');put('client-tdee-value','—');put('client-bmi-label',currentLang==='en'?'Enter sex, age, height and weight':'Nhập giới tính, tuổi, chiều cao, cân nặng');return;}
+      put('client-bmi-value',m.bmi.toFixed(1));
+      put('client-bmr-value',Math.round(m.bmr).toLocaleString(currentLang==='en'?'en-US':'vi-VN'));
+      put('client-tdee-value',Math.round(m.tdee).toLocaleString(currentLang==='en'?'en-US':'vi-VN'));
+      const cat=m.bmi<18.5?(currentLang==='en'?'Below reference range':'Thấp hơn ngưỡng tham chiếu'):m.bmi<25?(currentLang==='en'?'Reference range':'Trong ngưỡng tham chiếu'):m.bmi<30?(currentLang==='en'?'Above reference range':'Cao hơn ngưỡng tham chiếu'):(currentLang==='en'?'High range':'Ngưỡng cao');
+      put('client-bmi-label',cat);
+    }
+    function saveClientAssessment(refresh=false) {
+      const profile=getClientAssessment();
+      try { localStorage.setItem(CLIENT_ASSESSMENT_KEY,JSON.stringify(profile)); } catch(e) {}
+      profile.shareConsent = !!document.getElementById('client-share-consent')?.checked;
+      window.PROCOACH_CLIENT_ASSESSMENT=profile;
+      renderClientMetrics();
+      const status=document.getElementById('client-profile-save-status');
+      if(status) status.textContent=currentLang==='en'?'Profile saved on this device (demo).':'Đã lưu hồ sơ trên thiết bị này (bản demo).';
+      if(refresh){renderCoachMarketplace();renderCompareTable();}
+      return profile;
+    }
+    function clearClientAssessment() {
+      CLIENT_ASSESSMENT_IDS.forEach(id=>{const el=document.getElementById(id);if(el){if(el.tagName==='SELECT')el.selectedIndex=0;else el.value='';}});
+      const consent=document.getElementById('client-share-consent'); if(consent) consent.checked=false;
+      try { localStorage.removeItem(CLIENT_ASSESSMENT_KEY); } catch(e) {}
+      window.PROCOACH_CLIENT_ASSESSMENT=null; renderClientMetrics(); renderCoachMarketplace(); renderCompareTable();
+      const status=document.getElementById('client-profile-save-status'); if(status)status.textContent=currentLang==='en'?'Local assessment data cleared.':'Đã xóa dữ liệu đánh giá trên thiết bị này.';
+    }
+    function loadClientAssessment() {
+      try { const p=JSON.parse(localStorage.getItem(CLIENT_ASSESSMENT_KEY)||'null'); if(p) { CLIENT_ASSESSMENT_IDS.forEach(id=>{const key=id.replace('client-','').replace(/-([a-z])/g,(_,c)=>c.toUpperCase());const el=document.getElementById(id);if(el && p[key]!==undefined)el.value=p[key];}); const consent=document.getElementById('client-share-consent');if(consent)consent.checked=!!p.shareConsent; } } catch(e) {}
+      CLIENT_ASSESSMENT_IDS.forEach(id=>{const el=document.getElementById(id);if(el){el.addEventListener('input',renderClientMetrics);el.addEventListener('change',()=>{renderClientMetrics();saveClientAssessment(false);});}});
+      renderClientMetrics();
+    }
+    document.addEventListener('DOMContentLoaded',loadClientAssessment);
+
     function computeMatchScore(coach) {
       const exp = document.getElementById("intake-exp")?.value || "intermediate";
       const goal = document.getElementById("intake-goal")?.value || "hypertrophy";
       const budget = document.getElementById("intake-budget")?.value || "mid";
-      let score = 74;
+      const profile = getClientAssessment();
+      const useLifestyle = !!profile.matchConsent;
+      let score = 48;
       const reasons = [];
-      if (coach.tier === exp) { score += 13; reasons.push(currentLang === "en" ? "Experience match" : "Khớp trình độ"); }
-      if (coach.goals.includes(goal)) { score += 8; reasons.push(currentLang === "en" ? "Goal match" : "Đúng mục tiêu"); }
-      if (coach.budgetBand === budget) { score += 4; reasons.push(currentLang === "en" ? "Budget fit" : "Vừa ngân sách"); }
-      if (!reasons.length) reasons.push(currentLang === "en" ? "Strong specialization" : "Chuyên môn phù hợp");
-      return { score: Math.min(99, score), reasonText: reasons.join(" • ") };
+      if (coach.tier === exp) { score += 12; reasons.push(currentLang === "en" ? "Experience match" : "Khớp trình độ"); }
+      if ((coach.goals || []).includes(goal)) { score += 14; reasons.push(currentLang === "en" ? "Goal specialization" : "Đúng chuyên môn mục tiêu"); }
+      if (coach.budgetBand === budget) { score += 8; reasons.push(currentLang === "en" ? "Budget fit" : "Vừa ngân sách"); }
+      const text = [coach.desc, coach.proof, coach.achievements, coach.tierLabel].map(v => typeof v === 'object' ? (v.vi || '') + ' ' + (v.en || '') : (v || '')).join(' ').toLowerCase();
+      if (useLifestyle && profile.trainingType && ((profile.trainingType === 'gym' && /gym|tạ|hypertrophy|bodybuilding|thể hình/.test(text)) || (profile.trainingType === 'cardio' && /cardio|running|chạy|conditioning/.test(text)) || (profile.trainingType === 'home' && /home|tại nhà|beginner|nền tảng/.test(text)))) { score += 5; reasons.push(currentLang === 'en' ? 'Training preference fit' : 'Khớp hình thức tập'); }
+      if (useLifestyle && profile.coachStyle === 'structured' && /period|phân kỳ|kỷ luật|structured|plan|kế hoạch/.test(text)) { score += 4; reasons.push(currentLang === 'en' ? 'Structured coaching fit' : 'Khớp phong cách kỷ luật'); }
+      if (useLifestyle && profile.coachStyle === 'supportive' && /beginner|new|người mới|đồng hành|support|nền tảng/.test(text)) { score += 4; reasons.push(currentLang === 'en' ? 'Supportive coaching fit' : 'Khớp phong cách đồng hành'); }
+      if (useLifestyle && profile.work === 'shift' && /flexible|linh hoạt|schedule|lịch/.test(text)) { score += 3; reasons.push(currentLang === 'en' ? 'Schedule flexibility' : 'Phù hợp lịch làm việc'); }
+      if (useLifestyle && profile.diet === 'highprotein' && /nutrition|dinh dưỡng|macro|protein/.test(text)) { score += 3; reasons.push(currentLang === 'en' ? 'Nutrition support fit' : 'Có chuyên môn dinh dưỡng'); }
+      if (!reasons.length) reasons.push(currentLang === "en" ? "Potential fit — review profile details" : "Có thể phù hợp — hãy xem hồ sơ chi tiết");
+      return { score: Math.min(98, score), reasonText: reasons.slice(0,4).join(" • ") };
     }
 
     function toggleCompareCoach(id) {
@@ -1558,7 +1670,7 @@
     }
 
 
-    const APP_VERSION = "4.0.0";
+    const APP_VERSION = "4.1.0";
     const APP_SEEN_VERSION_KEY = "procoachmatch_seen_version";
     let autoSaveTimer = null;
     let swRegistration = null;
@@ -1887,6 +1999,8 @@
     }
 
     function selectCoachForMatching(coachEmail, coachName, isTrial) {
+      const assessment = saveClientAssessment(false);
+      window.PROCOACH_CLIENT_ASSESSMENT = assessment.shareConsent ? assessment : null;
       preselectedCoachEmail = coachEmail;
       openAuthModal("signup", "client");
       const pill = document.getElementById("selected-coach-pill");
