@@ -11,7 +11,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="ProCoachMatch" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black" />
-  <title>ProCoachMatch AI — Coach Marketplace & 1-1 OS</title>
+  <title>ProCoachMatch AI — Unified Fitness Coaching Ecosystem</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -44,15 +44,11 @@
       #workout-cards-list input[type=checkbox], #meals-tbody input[type=checkbox] { width: 24px; height: 24px; }
       #pane-meals table { min-width: 560px; }
       #app-shell main { padding-bottom: 96px; }
-      #sub-tabs-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 45; display: grid !important; grid-template-columns: repeat(6, 1fr); gap: 4px; border-radius: 0 !important; border-width: 1px 0 0 0 !important; background: #0e0e12 !important; padding: 8px 6px calc(8px + env(safe-area-inset-bottom)) !important; }
-      #sub-tabs-bar button { padding: 12px 4px !important; font-size: 13px !important; text-align: center; border-radius: 10px !important; }
+      #sub-tabs-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 45; display: grid !important; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; border-radius: 0 !important; border-width: 1px 0 0 0 !important; background: #0e0e12 !important; padding: 8px 6px calc(8px + env(safe-area-inset-bottom)) !important; }
+      #sub-tabs-bar button { padding: 10px 2px !important; font-size: 11px !important; text-align: center; border-radius: 10px !important; }
       #toast-banner { left: 12px; right: 12px; bottom: 100px; max-width: none; }
     }
-  
-#pcm-v3-shell .v3-lang-switch{display:flex;gap:5px}#pcm-v3-shell .v3-lang-switch .active{border-color:var(--v3-lime);color:var(--v3-lime)}
-#pcm-v3-shell .v3-expert{display:flex;flex-direction:column;align-items:flex-start;gap:9px;min-height:0}#pcm-v3-shell .v3-expert-head{display:flex;align-items:center;gap:11px;width:100%}#pcm-v3-shell .v3-expert-photo{width:58px;height:58px;border-radius:15px;object-fit:cover;border:1px solid #354555;flex:none;background:#1a2732}#pcm-v3-shell .v3-expert .v3-tags{display:flex;flex-wrap:wrap;gap:6px}#pcm-v3-shell .v3-expert .v3-tags span{font-size:10px;padding:4px 7px;border-radius:20px;background:#1b2a35;color:#b9c8d2}#pcm-v3-shell .v3-profile-detail{margin-top:14px;padding:18px;border:1px solid var(--v3-line);border-radius:16px;background:#101923}#pcm-v3-shell .v3-profile-detail[hidden]{display:none}#pcm-v3-shell .v3-profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}#pcm-v3-shell .v3-profile-field{padding:10px;border:1px solid #263443;border-radius:10px;background:#0c141c}#pcm-v3-shell .v3-profile-field small{display:block;color:var(--v3-muted);font-size:10px;margin-bottom:5px}#pcm-v3-shell .v3-profile-field b{font-size:12px;line-height:1.5}#pcm-v3-shell .v3-expert-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}#pcm-v3-shell .v3-status-demo{font-size:10px;color:#e6c77a}
-@media(max-width:620px){#pcm-v3-shell .v3-profile-grid{grid-template-columns:1fr}}
-</style>
+  </style>
 </head>
 <body class="min-h-screen antialiased">
   <div id="toast-banner"></div>
@@ -77,8 +73,8 @@
           </div>
 
           <div id="nav-links" class="hidden md:contents" onclick="if(event.target.closest('button'))this.classList.remove('open')"><button type="button" id="nav-reload" onclick="syncCoachesFromCloud(true)" class="px-3 py-1.5 rounded-lg bg-[#18181d] hover:bg-zinc-800 border border-zinc-700 text-zinc-200 font-semibold cursor-pointer">Tải lại dữ liệu Coach</button>
-          <button type="button" id="nav-ecosystem" onclick="scrollToSection('pc-ecosystem-section')" class="px-3 py-1.5 rounded-lg bg-[#18181d] hover:bg-zinc-800 border border-[#d4ff00]/40 text-[#d4ff00] font-semibold cursor-pointer">Hệ sinh thái</button>
           <button type="button" id="nav-find" onclick="scrollToSection('coach-directory-section')" class="px-3 py-1.5 rounded-lg bg-[#18181d] hover:bg-zinc-800 border border-zinc-700 text-zinc-200 font-semibold cursor-pointer">Tìm & So sánh Coach</button>
+          <button type="button" id="nav-ecosystem" onclick="scrollToSection('ecosystem-section')" class="px-3 py-1.5 rounded-lg bg-[#18181d] hover:bg-zinc-800 border border-[#d4ff00]/40 text-[#d4ff00] font-semibold cursor-pointer" data-vi="Hệ sinh thái chuyên gia" data-en="Expert ecosystem">Hệ sinh thái chuyên gia</button>
           <button type="button" id="nav-intake" onclick="scrollToSection('intake-section')" class="px-3 py-1.5 rounded-lg bg-[#18181d] hover:bg-zinc-800 border border-zinc-700 text-zinc-200 font-semibold cursor-pointer">Hồ sơ Học viên</button>
           <button type="button" id="nav-pricing" onclick="scrollToSection('pricing-section')" class="px-3 py-1.5 rounded-lg bg-[#18181d] hover:bg-zinc-800 border border-zinc-700 text-zinc-200 font-semibold cursor-pointer">Bảng giá</button>
           <button type="button" id="nav-cert" onclick="openCertVerifyModal()" class="px-3 py-1.5 rounded-lg bg-[#18181d] hover:bg-zinc-800 border border-[#d4ff00]/40 text-[#d4ff00] font-semibold cursor-pointer">Nộp & Duyệt chứng chỉ</button>
@@ -112,69 +108,6 @@
           <button type="button" id="hero-cta-coach" onclick="openAuthModal('signup', 'coach')" class="px-5 py-2.5 rounded-xl bg-[#18181d] hover:bg-zinc-800 border border-zinc-700 text-white font-bold cursor-pointer">Đăng ký làm Coach</button>
           <button type="button" onclick="openDemoWorkspace()" class="px-5 py-2.5 rounded-xl bg-[#18181d] hover:bg-zinc-800 border border-[#d4ff00]/50 text-[#d4ff00] font-bold cursor-pointer">Try Client Demo</button>
           <button type="button" onclick="openDemoCoachWorkspace()" class="px-5 py-2.5 rounded-xl bg-[#d4ff00] hover:opacity-90 text-black font-bold cursor-pointer">Try Coach Demo</button>
-        </div>
-      </section>
-
-      <!-- HUMAN-CENTERED ECOSYSTEM: investor-facing concept layer -->
-      <section id="pc-ecosystem-section" class="panel rounded-2xl p-5 md:p-7 space-y-5 border border-[#d4ff00]/25 bg-gradient-to-br from-[#15161b] via-[#101014] to-[#0b0b0e]">
-        <div class="flex flex-wrap items-start justify-between gap-3">
-          <div class="max-w-3xl space-y-2">
-            <span class="text-[10px] uppercase tracking-[.22em] font-extrabold text-[#d4ff00]" data-vi="Tầm nhìn hệ sinh thái" data-en="Ecosystem vision">Tầm nhìn hệ sinh thái</span>
-            <h2 class="font-display text-2xl md:text-3xl font-extrabold uppercase text-white" data-vi="Con người là trung tâm. AI mở rộng khả năng." data-en="People at the center. AI expands what they can do.">Con người là trung tâm. AI mở rộng khả năng.</h2>
-            <p class="text-sm text-zinc-300 leading-relaxed" data-vi="ProCoachMatch khởi đầu từ Fitness và từng bước kết nối các chuyên gia liên ngành. AI hỗ trợ phân tích, phối hợp và giảm tải công việc; chuyên môn, sự đồng cảm và quyết định cuối cùng vẫn thuộc về con người." data-en="ProCoachMatch starts with Fitness and progressively connects interdisciplinary professionals. AI helps analyze, coordinate and reduce repetitive work; expertise, empathy and final decisions remain with people.">ProCoachMatch khởi đầu từ Fitness và từng bước kết nối các chuyên gia liên ngành. AI hỗ trợ phân tích, phối hợp và giảm tải công việc; chuyên môn, sự đồng cảm và quyết định cuối cùng vẫn thuộc về con người.</p>
-          </div>
-          <span class="px-3 py-1.5 rounded-full border border-[#d4ff00]/30 bg-[#d4ff00]/10 text-[#d4ff00] text-[10px] font-bold uppercase" data-vi="Định hướng sản phẩm" data-en="Product direction">Định hướng sản phẩm</span>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-5 gap-2" aria-label="Ecosystem participants">
-          <button type="button" onclick="pcEcosystemSelect('coach')" id="pc-eco-role-coach" class="pc-eco-role text-left rounded-xl border border-[#d4ff00]/50 bg-[#d4ff00]/10 p-3 transition hover:border-[#d4ff00]">
-            <span class="text-2xl">🏋️</span><span class="block text-sm font-bold text-white mt-2" data-vi="Huấn luyện viên" data-en="Coach">Huấn luyện viên</span><span class="block text-[11px] text-zinc-400 mt-1" data-vi="Dẫn dắt chuyên môn" data-en="Leads coaching">Dẫn dắt chuyên môn</span>
-          </button>
-          <button type="button" onclick="pcEcosystemSelect('client')" id="pc-eco-role-client" class="pc-eco-role text-left rounded-xl border border-zinc-800 bg-[#0a0a0c] p-3 transition hover:border-zinc-500">
-            <span class="text-2xl">🙋</span><span class="block text-sm font-bold text-white mt-2" data-vi="Học viên" data-en="Client">Học viên</span><span class="block text-[11px] text-zinc-400 mt-1" data-vi="Chủ động mục tiêu" data-en="Owns the goals">Chủ động mục tiêu</span>
-          </button>
-          <button type="button" onclick="pcEcosystemSelect('nutrition')" id="pc-eco-role-nutrition" class="pc-eco-role text-left rounded-xl border border-zinc-800 bg-[#0a0a0c] p-3 transition hover:border-zinc-500">
-            <span class="text-2xl">🥗</span><span class="block text-sm font-bold text-white mt-2" data-vi="Chuyên gia dinh dưỡng" data-en="Nutrition expert">Chuyên gia dinh dưỡng</span><span class="block text-[11px] text-zinc-400 mt-1" data-vi="Hỗ trợ dinh dưỡng" data-en="Nutrition guidance">Hỗ trợ dinh dưỡng</span>
-          </button>
-          <button type="button" onclick="pcEcosystemSelect('recovery')" id="pc-eco-role-recovery" class="pc-eco-role text-left rounded-xl border border-zinc-800 bg-[#0a0a0c] p-3 transition hover:border-zinc-500">
-            <span class="text-2xl">🧘</span><span class="block text-sm font-bold text-white mt-2" data-vi="Chuyên gia phục hồi" data-en="Recovery specialist">Chuyên gia phục hồi</span><span class="block text-[11px] text-zinc-400 mt-1" data-vi="Phối hợp khi cần" data-en="Collaborates when needed">Phối hợp khi cần</span>
-          </button>
-          <div class="rounded-xl border border-violet-400/30 bg-violet-500/10 p-3">
-            <span class="text-2xl">✦</span><span class="block text-sm font-bold text-violet-200 mt-2">AI Assistant</span><span class="block text-[11px] text-violet-200/70 mt-1" data-vi="Lớp hỗ trợ xuyên suốt" data-en="Cross-platform support layer">Lớp hỗ trợ xuyên suốt</span>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-[1.05fr_.95fr] gap-3">
-          <div class="rounded-xl border border-zinc-800 bg-[#0a0a0c] p-4 space-y-3">
-            <div class="flex items-center justify-between gap-2"><h3 class="text-sm font-bold text-white" data-vi="Vai trò trong hệ sinh thái" data-en="Role in the ecosystem">Vai trò trong hệ sinh thái</h3><span class="text-[10px] text-zinc-500" data-vi="Chọn một vai trò" data-en="Select a role">Chọn một vai trò</span></div>
-            <div id="pc-eco-role-detail" class="min-h-[100px] space-y-2" aria-live="polite">
-              <div class="text-[#d4ff00] text-xs font-bold" data-vi="HUẤN LUYỆN VIÊN" data-en="COACH">HUẤN LUYỆN VIÊN</div>
-              <p class="text-sm text-zinc-300 leading-relaxed" data-vi="Là người dẫn dắt quá trình coaching, thiết kế chương trình và chịu trách nhiệm chuyên môn trong phạm vi năng lực. AI hỗ trợ tổng hợp dữ liệu và chuẩn bị gợi ý để Coach xem xét." data-en="Leads the coaching journey, designs programs and owns professional decisions within their scope. AI summarizes data and prepares suggestions for the coach to review.">Là người dẫn dắt quá trình coaching, thiết kế chương trình và chịu trách nhiệm chuyên môn trong phạm vi năng lực. AI hỗ trợ tổng hợp dữ liệu và chuẩn bị gợi ý để Coach xem xét.</p>
-            </div>
-            <div class="border-t border-zinc-800 pt-3 flex flex-wrap gap-2">
-              <span class="text-[10px] rounded-full px-2.5 py-1 bg-zinc-800 text-zinc-300" data-vi="Chuyên môn do con người đảm nhiệm" data-en="Human-owned expertise">Chuyên môn do con người đảm nhiệm</span>
-              <span class="text-[10px] rounded-full px-2.5 py-1 bg-violet-500/10 text-violet-200" data-vi="AI hỗ trợ, không tự quyết định" data-en="AI assists, never decides alone">AI hỗ trợ, không tự quyết định</span>
-            </div>
-          </div>
-          <div class="rounded-xl border border-zinc-800 bg-[#0a0a0c] p-4 space-y-3">
-            <div class="flex items-center justify-between gap-2"><h3 class="text-sm font-bold text-white" data-vi="Ví dụ phối hợp liên ngành" data-en="Example of interdisciplinary collaboration">Ví dụ phối hợp liên ngành</h3><span class="text-[10px] text-[#d4ff00] font-bold uppercase" data-vi="Luồng minh họa" data-en="Illustrative flow">Luồng minh họa</span></div>
-            <div class="space-y-2 text-xs">
-              <div class="flex items-center gap-2"><span class="w-7 h-7 shrink-0 rounded-lg bg-zinc-800 grid place-items-center">🙋</span><div><b class="text-white" data-vi="Học viên" data-en="Client">Học viên</b><p class="text-zinc-500" data-vi="Chia sẻ mục tiêu và tiến độ" data-en="Shares goals and progress">Chia sẻ mục tiêu và tiến độ</p></div></div>
-              <div class="ml-3 border-l border-dashed border-zinc-700 h-3"></div>
-              <div class="flex items-center gap-2"><span class="w-7 h-7 shrink-0 rounded-lg bg-zinc-800 grid place-items-center">🏋️</span><div><b class="text-white" data-vi="Coach điều phối" data-en="Coach coordinates">Coach điều phối</b><p class="text-zinc-500" data-vi="Xác định nhu cầu cần phối hợp" data-en="Identifies where collaboration is needed">Xác định nhu cầu cần phối hợp</p></div></div>
-              <div class="ml-3 border-l border-dashed border-zinc-700 h-3"></div>
-              <div class="flex items-center gap-2"><span class="w-7 h-7 shrink-0 rounded-lg bg-zinc-800 grid place-items-center">🥗</span><div><b class="text-white" data-vi="Chuyên gia liên quan" data-en="Relevant specialist">Chuyên gia liên quan</b><p class="text-zinc-500" data-vi="Đóng góp trong phạm vi chuyên môn" data-en="Contributes within their expertise">Đóng góp trong phạm vi chuyên môn</p></div></div>
-              <div class="ml-3 border-l border-dashed border-violet-400/50 h-3"></div>
-              <div class="flex items-center gap-2"><span class="w-7 h-7 shrink-0 rounded-lg bg-violet-500/15 grid place-items-center">✦</span><div><b class="text-violet-200">AI Assistant</b><p class="text-zinc-500" data-vi="Tổng hợp thông tin, gợi ý bước tiếp theo" data-en="Summarizes context and suggests next steps">Tổng hợp thông tin, gợi ý bước tiếp theo</p></div></div>
-              <div class="ml-3 border-l border-dashed border-zinc-700 h-3"></div>
-              <div class="flex items-center gap-2"><span class="w-7 h-7 shrink-0 rounded-lg bg-emerald-500/10 grid place-items-center">✓</span><div><b class="text-emerald-300" data-vi="Con người xác nhận kế hoạch" data-en="People approve the plan">Con người xác nhận kế hoạch</b><p class="text-zinc-500" data-vi="Các bên thống nhất trước khi áp dụng" data-en="Stakeholders agree before implementation">Các bên thống nhất trước khi áp dụng</p></div></div>
-            </div>
-            <p class="text-[10px] text-zinc-500 border-t border-zinc-800 pt-2" data-vi="Luồng mô phỏng định hướng sản phẩm; chưa hàm ý các chuyên gia đã được kết nối hoặc dữ liệu đã được chia sẻ tự động." data-en="Concept flow only; it does not imply specialists are already connected or data is automatically shared.">Luồng mô phỏng định hướng sản phẩm; chưa hàm ý các chuyên gia đã được kết nối hoặc dữ liệu đã được chia sẻ tự động.</p>
-          </div>
-        </div>
-        <div class="flex flex-wrap items-center justify-between gap-3 border-t border-zinc-800 pt-4">
-          <p class="text-xs text-zinc-400 max-w-2xl" data-vi="Lộ trình: củng cố Fitness Core → mở rộng mạng lưới chuyên gia → phát triển nền tảng liên ngành lấy con người làm trung tâm." data-en="Roadmap: strengthen the Fitness Core → expand the specialist network → evolve into a human-centered interdisciplinary platform.">Lộ trình: củng cố Fitness Core → mở rộng mạng lưới chuyên gia → phát triển nền tảng liên ngành lấy con người làm trung tâm.</p>
-          <button type="button" onclick="scrollToSection('coach-directory-section')" class="px-4 py-2 rounded-lg btn-volt text-xs font-bold" data-vi="Khám phá nền tảng Fitness hiện tại →" data-en="Explore the current Fitness platform →">Khám phá nền tảng Fitness hiện tại →</button>
         </div>
       </section>
 
@@ -284,6 +217,59 @@
         </div>
 
         <div id="coach-marketplace-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </section>
+
+      <!-- UNIFIED EXPERT ECOSYSTEM: native section inside the existing marketplace app -->
+      <section id="ecosystem-section" class="space-y-5 pt-4 scroll-mt-24">
+        <div class="panel rounded-2xl p-5 md:p-7 space-y-3 bg-gradient-to-br from-[#15161b] to-[#0d0d11]">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <p class="text-[11px] uppercase tracking-[.18em] font-extrabold text-[#d4ff00]" data-vi="HỆ SINH THÁI FITNESS LẤY CON NGƯỜI LÀM TRUNG TÂM" data-en="HUMAN-CENTERED FITNESS ECOSYSTEM">HỆ SINH THÁI FITNESS LẤY CON NGƯỜI LÀM TRUNG TÂM</p>
+              <h2 class="font-display text-3xl md:text-4xl font-extrabold uppercase text-white mt-1" data-vi="Một nền tảng. Kết nối chuyên môn." data-en="One platform. Connected expertise.">Một nền tảng. Kết nối chuyên môn.</h2>
+            </div>
+            <span class="px-3 py-1.5 rounded-full bg-[#d4ff00]/10 border border-[#d4ff00]/30 text-[#d4ff00] text-[11px] font-bold" data-vi="DÙNG CHUNG DỮ LIỆU MARKETPLACE" data-en="SHARED MARKETPLACE DATA">DÙNG CHUNG DỮ LIỆU MARKETPLACE</span>
+          </div>
+          <p class="text-sm md:text-base text-zinc-400 max-w-3xl leading-relaxed" data-vi="Khách hàng, HLV và chuyên gia phối hợp trong cùng một hệ thống. Hồ sơ chuyên môn, ảnh đại diện và thông tin chứng chỉ được lấy từ danh mục Coach hiện có; AI hỗ trợ phân tích, còn quyết định chuyên môn thuộc về con người." data-en="Clients, coaches and specialists collaborate in one system. Professional profiles, photos and credentials come from the existing coach directory; AI supports analysis while people retain professional decision-making.">Khách hàng, HLV và chuyên gia phối hợp trong cùng một hệ thống. Hồ sơ chuyên môn, ảnh đại diện và thông tin chứng chỉ được lấy từ danh mục Coach hiện có; AI hỗ trợ phân tích, còn quyết định chuyên môn thuộc về con người.</p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+            <div class="rounded-xl bg-[#0a0a0c] border border-zinc-800 p-3"><div class="text-xs text-zinc-400" data-vi="HLV trong danh mục" data-en="Coaches in directory">HLV trong danh mục</div><div id="eco-stat-coaches" class="font-display text-3xl text-white font-extrabold">—</div></div>
+            <div class="rounded-xl bg-[#0a0a0c] border border-zinc-800 p-3"><div class="text-xs text-zinc-400" data-vi="Hồ sơ có ảnh" data-en="Profiles with photos">Hồ sơ có ảnh</div><div id="eco-stat-photos" class="font-display text-3xl text-white font-extrabold">—</div></div>
+            <div class="rounded-xl bg-[#0a0a0c] border border-zinc-800 p-3"><div class="text-xs text-zinc-400" data-vi="Chứng chỉ đã xác minh" data-en="Verified credentials">Chứng chỉ đã xác minh</div><div id="eco-stat-verified" class="font-display text-3xl text-white font-extrabold">—</div></div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-2" role="tablist" aria-label="Expert ecosystem sections">
+          <button type="button" class="eco-tab active px-4 py-2 rounded-lg bg-[#d4ff00] text-black font-bold text-sm" data-eco-tab="network" onclick="switchEcosystemTab('network')" data-vi="Mạng lưới chuyên gia" data-en="Expert network">Mạng lưới chuyên gia</button>
+          <button type="button" class="eco-tab px-4 py-2 rounded-lg bg-[#18181d] border border-zinc-800 text-zinc-300 font-bold text-sm" data-eco-tab="collaboration" onclick="switchEcosystemTab('collaboration')" data-vi="Không gian phối hợp" data-en="Collaboration workspace">Không gian phối hợp</button>
+          <button type="button" class="eco-tab px-4 py-2 rounded-lg bg-[#18181d] border border-zinc-800 text-zinc-300 font-bold text-sm" data-eco-tab="intelligence" onclick="switchEcosystemTab('intelligence')" data-vi="AI hỗ trợ chuyên môn" data-en="AI assistance">AI hỗ trợ chuyên môn</button>
+        </div>
+
+        <div id="eco-panel-network" class="eco-panel space-y-4">
+          <div class="flex flex-wrap items-end justify-between gap-3">
+            <div><h3 class="text-xl font-extrabold text-white" data-vi="Những người đứng sau kết quả của khách hàng" data-en="The people behind client progress">Những người đứng sau kết quả của khách hàng</h3><p class="text-sm text-zinc-400 mt-1" data-vi="Hồ sơ được đồng bộ trực tiếp từ Marketplace. Ảnh và thành tích hiện có được giữ nguyên." data-en="Profiles sync directly from the Marketplace. Existing photos and achievements are preserved.">Hồ sơ được đồng bộ trực tiếp từ Marketplace. Ảnh và thành tích hiện có được giữ nguyên.</p></div>
+            <button type="button" onclick="syncCoachesFromCloud(true);" class="px-3 py-2 rounded-lg border border-zinc-700 bg-[#18181d] text-zinc-200 text-xs font-bold" data-vi="↻ Đồng bộ hồ sơ" data-en="↻ Sync profiles">↻ Đồng bộ hồ sơ</button>
+          </div>
+          <div id="eco-expert-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+          <p class="text-[11px] text-zinc-500" data-vi="Lưu ý: trạng thái chứng chỉ hiển thị theo dữ liệu hiện có. Hồ sơ demo không thay thế việc xác minh độc lập trước khi cung cấp dịch vụ." data-en="Note: credential status reflects currently stored data. Demo profiles do not replace independent verification before service delivery.">Lưu ý: trạng thái chứng chỉ hiển thị theo dữ liệu hiện có. Hồ sơ demo không thay thế việc xác minh độc lập trước khi cung cấp dịch vụ.</p>
+        </div>
+
+        <div id="eco-panel-collaboration" class="eco-panel hidden space-y-4">
+          <div class="panel rounded-2xl p-5 space-y-3">
+            <div><h3 class="text-xl font-extrabold text-white" data-vi="Phối hợp quanh một hồ sơ khách hàng" data-en="Coordinate around one client">Phối hợp quanh một hồ sơ khách hàng</h3><p class="text-sm text-zinc-400 mt-1" data-vi="HLV điều phối có thể mời chuyên gia tham gia theo phạm vi dữ liệu được khách hàng cho phép." data-en="The lead coach can invite specialists within the data scope authorized by the client.">HLV điều phối có thể mời chuyên gia tham gia theo phạm vi dữ liệu được khách hàng cho phép.</p></div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div class="rounded-xl bg-[#0a0a0c] border border-zinc-800 p-4"><div class="text-xs text-zinc-500 mb-1" data-vi="Quy trình" data-en="Workflow">Quy trình</div><ol class="text-sm text-zinc-300 space-y-2 list-decimal pl-5"><li data-vi="Khách hàng cấp quyền chia sẻ dữ liệu" data-en="Client grants data-sharing permission">Khách hàng cấp quyền chia sẻ dữ liệu</li><li data-vi="HLV điều phối xác định mục tiêu phối hợp" data-en="Lead coach defines the collaboration goal">HLV điều phối xác định mục tiêu phối hợp</li><li data-vi="Chuyên gia được mời xem đúng phạm vi" data-en="Invited specialist sees only the approved scope">Chuyên gia được mời xem đúng phạm vi</li><li data-vi="Con người rà soát và thống nhất điều chỉnh" data-en="People review and agree on adjustments">Con người rà soát và thống nhất điều chỉnh</li></ol></div>
+              <div class="rounded-xl bg-[#0a0a0c] border border-zinc-800 p-4 space-y-3"><div class="text-xs text-zinc-500" data-vi="Tạo lời mời demo" data-en="Create a demo invitation">Tạo lời mời demo</div><label class="block text-xs text-zinc-300" for="eco-case-select" data-vi="Hồ sơ khách hàng" data-en="Client case">Hồ sơ khách hàng</label><select id="eco-case-select" class="input-box w-full rounded-lg px-3 py-3 text-white"><option value="minh-anh">Minh Anh · Demo case</option><option value="quang-huy">Quang Huy · Demo case</option><option value="hoang-nam">Hoàng Nam · Demo case</option></select><label class="block text-xs text-zinc-300" for="eco-expert-select" data-vi="Chuyên gia được mời" data-en="Invite specialist">Chuyên gia được mời</label><select id="eco-expert-select" class="input-box w-full rounded-lg px-3 py-3 text-white"></select><div class="space-y-2 text-xs text-zinc-300"><label class="flex gap-2 items-center"><input type="checkbox" checked id="eco-scope-progress" class="accent-[#d4ff00]"/><span data-vi="Tiến độ tập luyện" data-en="Training progress">Tiến độ tập luyện</span></label><label class="flex gap-2 items-center"><input type="checkbox" id="eco-scope-nutrition" class="accent-[#d4ff00]"/><span data-vi="Dinh dưỡng" data-en="Nutrition">Dinh dưỡng</span></label><label class="flex gap-2 items-center"><input type="checkbox" id="eco-scope-checkin" class="accent-[#d4ff00]"/><span data-vi="Check-in và phản hồi" data-en="Check-ins and feedback">Check-in và phản hồi</span></label></div><button type="button" onclick="createDemoExpertInvite()" class="w-full py-3 rounded-lg btn-volt font-extrabold" data-vi="Mời vào case" data-en="Invite to case">Mời vào case</button></div>
+            </div>
+            <div class="rounded-xl bg-[#0a0a0c] border border-zinc-800 p-4"><div class="flex items-center justify-between gap-2"><b class="text-sm text-white" data-vi="Lời mời trong phiên demo" data-en="Invitations in this demo session">Lời mời trong phiên demo</b><span class="text-[10px] text-zinc-500" data-vi="Chỉ lưu trong phiên hiện tại" data-en="Session-only demo data">Chỉ lưu trong phiên hiện tại</span></div><div id="eco-invite-list" class="mt-3 space-y-2 text-sm text-zinc-300"><span class="text-zinc-500" data-vi="Chưa có lời mời nào." data-en="No invitations yet.">Chưa có lời mời nào.</span></div></div>
+          </div>
+        </div>
+
+        <div id="eco-panel-intelligence" class="eco-panel hidden space-y-4">
+          <div class="panel rounded-2xl p-5 md:p-6 space-y-4">
+            <div><p class="text-[11px] uppercase tracking-[.16em] text-[#d4ff00] font-bold">HUMAN-IN-THE-LOOP</p><h3 class="text-xl font-extrabold text-white mt-1" data-vi="AI hỗ trợ. Chuyên gia quyết định." data-en="AI assists. Experts decide.">AI hỗ trợ. Chuyên gia quyết định.</h3><p class="text-sm text-zinc-400 mt-1 max-w-3xl" data-vi="AI có thể tổng hợp dữ liệu được cấp quyền, phát hiện điểm cần chú ý và soạn bản nháp. HLV và chuyên gia chịu trách nhiệm rà soát, chỉnh sửa và phê duyệt trước khi gửi cho khách hàng." data-en="AI can summarize authorized data, surface items for attention and draft recommendations. Coaches and specialists review, edit and approve before anything reaches the client.">AI có thể tổng hợp dữ liệu được cấp quyền, phát hiện điểm cần chú ý và soạn bản nháp. HLV và chuyên gia chịu trách nhiệm rà soát, chỉnh sửa và phê duyệt trước khi gửi cho khách hàng.</p></div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3"><div class="rounded-xl bg-[#0a0a0c] border border-zinc-800 p-4"><span class="text-[#d4ff00] text-lg">01</span><b class="block text-white mt-2" data-vi="Tổng hợp" data-en="Synthesize">Tổng hợp</b><p class="text-xs text-zinc-400 mt-1" data-vi="Tóm tắt check-in, lịch tập và dữ liệu được chia sẻ." data-en="Summarize check-ins, training and shared data.">Tóm tắt check-in, lịch tập và dữ liệu được chia sẻ.</p></div><div class="rounded-xl bg-[#0a0a0c] border border-zinc-800 p-4"><span class="text-[#d4ff00] text-lg">02</span><b class="block text-white mt-2" data-vi="Đề xuất" data-en="Suggest">Đề xuất</b><p class="text-xs text-zinc-400 mt-1" data-vi="Soạn phương án để chuyên gia xem xét." data-en="Draft options for expert review.">Soạn phương án để chuyên gia xem xét.</p></div><div class="rounded-xl bg-[#0a0a0c] border border-zinc-800 p-4"><span class="text-[#d4ff00] text-lg">03</span><b class="block text-white mt-2" data-vi="Phê duyệt" data-en="Approve">Phê duyệt</b><p class="text-xs text-zinc-400 mt-1" data-vi="Chỉ gửi điều chỉnh sau khi con người đồng ý." data-en="Only publish changes after human approval.">Chỉ gửi điều chỉnh sau human approval.</p></div></div>
+            <div class="rounded-xl border border-[#d4ff00]/30 bg-[#d4ff00]/5 p-4 text-xs text-zinc-300" data-vi="Trạng thái prototype: khu vực này mô tả quy trình AI dự kiến. Không hiển thị kết quả AI giả hoặc tự nhận đã kết nối mô hình khi backend chưa được xác nhận." data-en="Prototype status: this area describes the intended AI workflow. It does not fabricate AI outputs or claim a model connection before the backend is verified.">Trạng thái prototype: khu vực này mô tả quy trình AI dự kiến. Không hiển thị kết quả AI giả hoặc tự nhận đã kết nối mô hình khi backend chưa được xác nhận.</div>
+          </div>
+        </div>
       </section>
 
       <!-- PRICING -->
@@ -676,6 +662,7 @@
                   <button onclick="switchSubTab('checkin')" id="sub-checkin" class="px-3 py-1.5 rounded text-zinc-400 hover:text-white cursor-pointer">3. Check-in (<span id="checkin-count-pill">0</span>)</button>
                   <button onclick="switchSubTab('supps')" id="sub-supps" class="px-3 py-1.5 rounded text-zinc-400 hover:text-white cursor-pointer">4. Supps</button>
                   <button onclick="switchSubTab('chat')" id="sub-chat" class="px-3 py-1.5 rounded text-zinc-400 hover:text-white cursor-pointer">5. Chat (<span id="chat-count-pill">0</span>)</button>
+                  <button onclick="switchSubTab('ecosystem')" id="sub-ecosystem" class="px-3 py-1.5 rounded text-zinc-400 hover:text-white cursor-pointer" data-vi="6. Chuyên gia" data-en="6. Experts">6. Chuyên gia</button>
                 </div>
               </div>
             </div>
@@ -786,6 +773,16 @@
                 <input id="chat-input" type="text" placeholder="Message..." class="flex-1 rounded-full bg-[#0a0a0c] border border-zinc-700 px-4 py-2 text-xs text-white" />
                 <button type="submit" class="px-4 py-2 rounded-full btn-volt text-xs cursor-pointer">Send</button>
               </form>
+            </div>
+            <div id="pane-ecosystem" class="hidden space-y-4">
+              <div class="panel rounded-xl p-4 md:p-5 space-y-2">
+                <p class="text-[10px] uppercase tracking-[.16em] text-[#d4ff00] font-extrabold" data-vi="HỆ SINH THÁI CHUYÊN MÔN" data-en="EXPERT ECOSYSTEM">HỆ SINH THÁI CHUYÊN MÔN</p>
+                <h3 class="text-xl font-extrabold text-white" data-vi="Kết nối đúng chuyên gia cho từng khách hàng" data-en="Connect the right expertise to every client">Kết nối đúng chuyên gia cho từng khách hàng</h3>
+                <p class="text-sm text-zinc-400" data-vi="Dùng chung hồ sơ Coach, ảnh đại diện và dữ liệu chứng chỉ với Marketplace. Không tạo danh mục Coach thứ hai." data-en="Shares coach profiles, photos and credential data with the Marketplace. No duplicate coach directory.">Dùng chung hồ sơ Coach, ảnh đại diện và dữ liệu chứng chỉ với Marketplace. Không tạo danh mục Coach thứ hai.</p>
+              </div>
+              <div id="eco-workspace-expert-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+              <div class="panel rounded-xl p-4 space-y-3"><b class="text-white text-sm" data-vi="Mời chuyên gia vào case" data-en="Invite a specialist to a case">Mời chuyên gia vào case</b><div class="grid grid-cols-1 md:grid-cols-2 gap-3"><select id="eco-ws-case-select" class="input-box rounded-lg px-3 py-3 text-white"><option value="minh-anh">Minh Anh · Demo case</option><option value="quang-huy">Quang Huy · Demo case</option><option value="hoang-nam">Hoàng Nam · Demo case</option></select><select id="eco-ws-expert-select" class="input-box rounded-lg px-3 py-3 text-white"></select></div><div class="flex flex-wrap gap-4 text-xs text-zinc-300"><label class="flex gap-2 items-center"><input type="checkbox" checked id="eco-ws-scope-progress" class="accent-[#d4ff00]"/><span data-vi="Tiến độ tập luyện" data-en="Training progress">Tiến độ tập luyện</span></label><label class="flex gap-2 items-center"><input type="checkbox" id="eco-ws-scope-nutrition" class="accent-[#d4ff00]"/><span data-vi="Dinh dưỡng" data-en="Nutrition">Dinh dưỡng</span></label><label class="flex gap-2 items-center"><input type="checkbox" id="eco-ws-scope-checkin" class="accent-[#d4ff00]"/><span data-vi="Check-in và phản hồi" data-en="Check-ins and feedback">Check-in và phản hồi</span></label></div><button type="button" onclick="createDemoExpertInvite('workspace')" class="px-4 py-3 rounded-lg btn-volt font-extrabold text-sm" data-vi="Mời vào case" data-en="Invite to case">Mời vào case</button><div id="eco-ws-invite-list" class="space-y-2 text-sm text-zinc-300"></div></div>
+              <div class="panel rounded-xl p-4 space-y-2"><b class="text-white text-sm" data-vi="Nguyên tắc phối hợp" data-en="Collaboration principles">Nguyên tắc phối hợp</b><p class="text-xs text-zinc-400" data-vi="Chỉ chia sẻ dữ liệu theo quyền khách hàng đã cấp. AI hỗ trợ tổng hợp và soạn nháp; HLV và chuyên gia rà soát, phê duyệt trước khi thay đổi được áp dụng." data-en="Share only data authorized by the client. AI can summarize and draft; coaches and specialists review and approve before changes are applied.">Chỉ chia sẻ dữ liệu theo quyền khách hàng đã cấp. AI hỗ trợ tổng hợp và soạn nháp; HLV và chuyên gia rà soát, phê duyệt trước khi thay đổi được áp dụng.</p></div>
             </div>
           </div>
         </div>
@@ -1149,7 +1146,6 @@
       renderCoachMarketplace();
       renderCompareTable();
       applyStaticTranslations();
-      if (window.pcRefreshEcosystemLanguage) window.pcRefreshEcosystemLanguage();
     }
 
     const UI_VI = {
@@ -1562,7 +1558,7 @@
     }
 
 
-    const APP_VERSION = "3.0.0";
+    const APP_VERSION = "4.0.0";
     const APP_SEEN_VERSION_KEY = "procoachmatch_seen_version";
     let autoSaveTimer = null;
     let swRegistration = null;
@@ -2197,7 +2193,7 @@
     }
 
     function switchSubTab(tab) {
-      ["workout", "meals", "checkin", "supps", "chat"].forEach(k => {
+      ["workout", "meals", "checkin", "supps", "chat", "ecosystem"].forEach(k => {
         document.getElementById("pane-" + k)?.classList.toggle("hidden", k !== tab);
         const btn = document.getElementById("sub-" + k);
         if (btn) btn.className = k === tab ? "px-3 py-1.5 rounded bg-[#d4ff00] text-black cursor-pointer" : "px-3 py-1.5 rounded text-zinc-400 hover:text-white cursor-pointer";
@@ -2299,13 +2295,13 @@
 <script>
 /* ProCoachMatch AI v2.4 — Coach OS, normalized SQL workspace, team chat and editable plan drafts */
 (() => {
-  const PC_VERSION = "3.0.0";
+  const PC_VERSION = "2.4.0";
   const PC_SQL_TABLES = ["workout_plans","workout_logs","meal_plans","supplement_plans","chat_messages","coach_team_messages"];
   let pcChatMode = "direct";
   let pcTeamMessages = [];
   let pcDemoRole = "client";
   let pcDemoClients = [];
-  window.pcGetRoster=()=>pcDemoRole==="coach"?pcDemoClients:managedClients; window.pcIsDemoCoach=()=>pcDemoRole==="coach"; window.pcSetDemoRole=(role)=>{pcDemoRole=role==="coach"?"coach":"client";};
+  window.pcGetRoster=()=>pcDemoRole==="coach"?pcDemoClients:managedClients; window.pcIsDemoCoach=()=>pcDemoRole==="coach";
   let pcDraftKind = "workout";
 
   const pcEsc = (v) => typeof esc === "function" ? esc(v ?? "") : String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -3248,10 +3244,10 @@
 (() => {
   const $ = id => document.getElementById(id);
   const E = v => (typeof esc === "function" ? esc(v ?? "") : String(v ?? ""));
-  const TABS = ["home", "workout", "meals", "checkin", "supps", "chat"];
+  const TABS = ["home", "workout", "meals", "checkin", "supps", "chat", "ecosystem"];
   const TAB_META = {
     home: ["🏠", "Trang chủ", "Home"], workout: ["🏋️", "Giáo án", "Workout"], meals: ["🍽️", "Dinh dưỡng", "Meals"],
-    checkin: ["📈", "Check-in", "Check-in"], supps: ["💊", "Bổ sung", "Supps"], chat: ["💬", "Chat", "Chat"]
+    checkin: ["📈", "Check-in", "Check-in"], supps: ["💊", "Bổ sung", "Supps"], chat: ["💬", "Chat", "Chat"], ecosystem: ["✦", "Chuyên gia", "Experts"]
   };
   const isCoach = () => currentProfile?.role === "coach" || (window.pcIsDemoCoach && window.pcIsDemoCoach());
   const kcal = m => (+m.p || 0) * 4 + (+m.c || 0) * 4 + (+m.f || 0) * 9;
@@ -3405,7 +3401,7 @@
     const demo = window.pcIsDemoCoach && window.pcIsDemoCoach();
     const map = window.pcCheckinByClient || {};
     const info = roster.map((c, i) => {
-      const age = demo ? (window.pcDemoLastCheckinAgeByClient?.[c.id] ?? [2, 12, 4][i % 3]) : daysSince(map[c.id] || c.last_checkin_at || c.updated_at || c.created_at);
+      const age = demo ? [2, 12, 4][i % 3] : daysSince(map[c.id] || c.last_checkin_at || c.updated_at || c.created_at);
       return { c, age, alert: age !== null && age >= 10 };
     });
     const n = info.length, alerts = info.filter(x => x.alert), active = info.filter(x => x.age !== null && x.age <= 7).length;
@@ -4136,860 +4132,77 @@
 })();
 </script>
 
-<script id="pc-ecosystem-interactions">
-(function () {
-  const copy = {
-    vi: {
-      coach: ['HUẤN LUYỆN VIÊN','Là người dẫn dắt quá trình coaching, thiết kế chương trình và chịu trách nhiệm chuyên môn trong phạm vi năng lực. AI hỗ trợ tổng hợp dữ liệu và chuẩn bị gợi ý để Coach xem xét.'],
-      client: ['HỌC VIÊN','Là trung tâm của trải nghiệm: đặt mục tiêu, chủ động chia sẻ tiến độ, phản hồi và quyết định những gì phù hợp với bản thân. Học viên kiểm soát việc chia sẻ dữ liệu với từng chuyên gia.'],
-      nutrition: ['CHUYÊN GIA DINH DƯỠNG','Đóng góp góc nhìn chuyên môn về dinh dưỡng khi học viên có nhu cầu. Thông tin được chia sẻ có chọn lọc và chỉ trong phạm vi được cho phép.'],
-      recovery: ['CHUYÊN GIA PHỤC HỒI','Hỗ trợ những nhu cầu liên quan đến vận động, phục hồi hoặc kỹ thuật trong phạm vi chuyên môn. Các vấn đề y khoa cần được chuyển đến nhân viên y tế phù hợp.']
-    },
-    en: {
-      coach: ['COACH','Leads the coaching journey, designs programs and owns professional decisions within their scope. AI summarizes data and prepares suggestions for the coach to review.'],
-      client: ['CLIENT','Sits at the center of the experience: sets goals, shares progress, gives feedback and decides what works for them. Clients control what information is shared with each specialist.'],
-      nutrition: ['NUTRITION EXPERT','Contributes nutrition expertise when the client needs it. Information is shared selectively and only within the permissions granted.'],
-      recovery: ['RECOVERY SPECIALIST','Supports movement, recovery or technique-related needs within their scope. Medical concerns should be referred to an appropriate healthcare professional.']
-    }
-  };
-  let selected = 'coach';
-  window.pcEcosystemSelect = function (role) {
-    if (!copy.vi[role]) return;
-    selected = role;
-    const lang = document.documentElement.lang === 'en' ? 'en' : 'vi';
-    const detail = document.getElementById('pc-eco-role-detail');
-    if (detail) {
-      const data = copy[lang][role];
-      detail.innerHTML = '<div class="text-[#d4ff00] text-xs font-bold"></div><p class="text-sm text-zinc-300 leading-relaxed"></p>';
-      detail.children[0].textContent = data[0];
-      detail.children[1].textContent = data[1];
-    }
-    document.querySelectorAll('.pc-eco-role').forEach(el => {
-      const active = el.id === 'pc-eco-role-' + role;
-      el.className = 'pc-eco-role text-left rounded-xl border p-3 transition hover:border-zinc-500 ' + (active ? 'border-[#d4ff00]/50 bg-[#d4ff00]/10' : 'border-zinc-800 bg-[#0a0a0c]');
-      el.setAttribute('aria-pressed', active ? 'true' : 'false');
-    });
-  };
-  window.pcRefreshEcosystemLanguage = function () { window.pcEcosystemSelect(selected); };
-  window.pcEcosystemSelect('coach');
-})();
-</script>
-
-<script id="pc-v27-connected-demo">
-/* ProCoachMatch v2.7 — Connected Client/Coach Demo Experience */
-(() => {
-  const originalOpenClient = window.openDemoWorkspace;
-  const originalOpenCoach = window.openDemoCoachWorkspace;
-  const originalRenderWorkspace = window.renderWorkspace;
-  const originalRenderChat = window.renderChatFeed;
-  let demoStore = null;
-  let activeDemoClientId = "demo-client-1";
-  let syncing = false;
-  let transitioning = false;
-
-  const clone = (value) => {
-    if (typeof structuredClone === "function") return structuredClone(value);
-    return JSON.parse(JSON.stringify(value ?? null));
-  };
-  const dayKey = (offset = 0) => {
-    const d = new Date(); d.setDate(d.getDate() - offset);
-    const y = d.getFullYear(), m = String(d.getMonth() + 1).padStart(2, "0"), day = String(d.getDate()).padStart(2, "0");
-    return `${y}-${m}-${day}`;
-  };
-  const profiles = () => [
-    { id: "demo-client-1", full_name: "Minh Anh", email: "minhanh.demo@procoachmatch.ai", training_months: 1, goal: "Tăng cơ nền tảng", experience_level: "beginner", coach_email: "coach.demo@procoachmatch.ai" },
-    { id: "demo-client-2", full_name: "Quang Huy", email: "quanghuy.demo@procoachmatch.ai", training_months: 8, goal: "Hypertrophy", experience_level: "intermediate", coach_email: "coach.demo@procoachmatch.ai" },
-    { id: "demo-client-3", full_name: "Hoàng Nam", email: "hoangnam.demo@procoachmatch.ai", training_months: 36, goal: "Contest preparation", experience_level: "advanced", coach_email: "coach.demo@procoachmatch.ai" }
-  ];
-  const seedMessages = (name, index) => index === 0 ? [
-    { sender_name: "Coach Trần Minh", message_type: "program_update", content: "Tuần này em ưu tiên kỹ thuật và giữ RPE khoảng 7–8. Nếu hoàn thành đủ reps với form ổn, mình sẽ tăng tải từ từ nhé." },
-    { sender_name: name, message_type: "form_check", content: "Em đã cập nhật buổi tập hôm nay. Anh xem giúp em phần Bench Press nhé!" }
-  ] : index === 1 ? [
-    { sender_name: "Coach Trần Minh", message_type: "program_update", content: "Huy giữ tiến độ progressive overload, nhưng đừng tăng tải nếu RPE vượt mục tiêu." },
-    { sender_name: name, message_type: "general", content: "Tuần này em hoàn thành 4/4 buổi. Em đã cập nhật log và check-in." }
-  ] : [
-    { sender_name: "Coach Trần Minh", message_type: "program_update", content: "Nam đang ở giai đoạn chuẩn bị thi đấu. Mình sẽ theo dõi sát hiệu suất, phục hồi và mức độ tuân thủ." },
-    { sender_name: name, message_type: "general", content: "Em đã gửi check-in tuần này. Mình xem lại volume và recovery giúp em nhé." }
-  ];
-
-  function buildStore() {
-    if (demoStore) return;
-    if (typeof originalOpenClient !== "function") return;
-    originalOpenClient();
-    const base = clone(window.activeWorkspace || activeWorkspace);
-    const baseMessages = clone(window.chatMessages || chatMessages || []);
-    const people = profiles();
-    demoStore = {};
-    people.forEach((profile, index) => {
-      const ws = clone(base);
-      ws.clientProfile = { ...profile, role: "client" };
-      ws.checkins = (ws.checkins || []).map((c, i) => ({
-        ...c,
-        id: `demo-${profile.id}-checkin-${i + 1}`,
-        date: i === 0 ? dayKey(index === 0 ? 0 : index === 1 ? 2 : 12) : dayKey(index === 0 ? 7 : index === 1 ? 9 : 19),
-        weight: Number(c.weight || 73) + (index === 0 ? 0 : index === 1 ? 2.8 : 5.1),
-        note: index === 0 ? c.note : index === 1 ? "Duy trì 4 buổi tập/tuần, hiệu suất các bài compound đang tiến triển." : "Đang theo dõi hiệu suất, phục hồi và mức độ sẵn sàng trong giai đoạn contest prep."
-      }));
-      if (index > 0) {
-        Object.values(ws.programs || {}).forEach(exercises => (exercises || []).forEach(ex => {
-          (ex.setsLog || []).forEach(set => {
-            const n = Number(set.weight);
-            if (Number.isFinite(n) && n > 0) set.weight = String(n + (index === 1 ? 10 : 25));
-          });
-        }));
-        (ws.meals || []).forEach(meal => { meal.p = Number(meal.p || 0) + (index === 1 ? 4 : 8); });
-      }
-      demoStore[profile.id] = { profile, workspace: ws, messages: index === 0 && baseMessages.length ? baseMessages : seedMessages(profile.full_name, index) };
-    });
-    activeDemoClientId = people[0].id;
-  }
-
-  function currentDemoId() {
-    return window.pcIsDemoCoach && window.pcIsDemoCoach()
-      ? (window.selectedClientId || activeDemoClientId)
-      : activeDemoClientId;
-  }
-  function persistActiveDemoState() {
-    if (!demoStore || syncing || transitioning) return;
-    const id = currentDemoId();
-    if (!demoStore[id]) return;
-    if (window.activeWorkspace || typeof activeWorkspace !== "undefined") {
-      const ws = typeof activeWorkspace !== "undefined" ? activeWorkspace : window.activeWorkspace;
-      if (ws) demoStore[id].workspace = clone(ws);
-    }
-    const msgs = typeof chatMessages !== "undefined" ? chatMessages : window.chatMessages;
-    if (Array.isArray(msgs)) demoStore[id].messages = clone(msgs);
-  }
-  function setDemoWorkspace(id, role) {
-    const entry = demoStore?.[id]; if (!entry) return;
-    syncing = true;
-    activeDemoClientId = id;
-    if (typeof activeWorkspace !== "undefined") {
-      activeWorkspace = clone(entry.workspace);
-      activeWorkspace.clientProfile = { ...entry.profile, role: "client" };
-    }
-    if (typeof chatMessages !== "undefined") chatMessages = clone(entry.messages);
-    if (role === "client") {
-      if (typeof currentProfile !== "undefined") currentProfile = { id: null, role: "client", full_name: entry.profile.full_name + " (Client Demo)", email: entry.profile.email, coach_email: "coach.demo@procoachmatch.ai" };
-      if (typeof selectedClientId !== "undefined") selectedClientId = null;
-    } else {
-      if (typeof selectedClientId !== "undefined") selectedClientId = id;
-    }
-    syncing = false;
-  }
-  function updateDemoShell(role) {
-    document.getElementById("marketplace-landing")?.classList.add("hidden");
-    document.getElementById("auth-screen")?.classList.add("hidden");
-    document.getElementById("app-shell")?.classList.remove("hidden");
-    const sidebar = document.getElementById("coach-sidebar");
-    const col = document.getElementById("main-workspace-col");
-    const badge = document.getElementById("role-badge");
-    if (role === "coach") {
-      document.getElementById("user-email-label").textContent = "Coach Demo • Shared local data";
-      if (badge) { badge.textContent = "COACH DEMO"; badge.className = "px-2.5 py-0.5 rounded text-[10px] font-bold uppercase bg-[#d4ff00]/15 text-[#d4ff00]"; }
-      sidebar?.classList.remove("hidden");
-      if (col) col.className = "lg:col-span-8 space-y-5";
-      const email = document.getElementById("coach-own-email-copy"); if (email) email.textContent = "coach.demo@procoachmatch.ai";
-      const count = document.getElementById("coach-client-count"); if (count) count.textContent = String(Object.keys(demoStore || {}).length);
-      document.getElementById("coach-no-client-empty")?.classList.add("hidden");
-      document.getElementById("active-workspace-body")?.classList.remove("hidden");
-    } else {
-      document.getElementById("user-email-label").textContent = "Client Demo • Shared local data";
-      if (badge) { badge.textContent = "CLIENT DEMO"; badge.className = "px-2.5 py-0.5 rounded text-[10px] font-bold uppercase bg-emerald-500/20 text-emerald-300"; }
-      sidebar?.classList.add("hidden");
-      if (col) col.className = "lg:col-span-12 space-y-5";
-    }
-  }
-  function refreshDemo() {
-    if (typeof window.renderWorkspace === "function") window.renderWorkspace();
-    if (typeof window.renderChatFeed === "function") window.renderChatFeed();
-    if (typeof window.switchSubTab === "function") window.switchSubTab("home");
-    if (window.pcIsDemoCoach?.()) window.pcRenderDemoRoster?.();
-  }
-
-  window.openDemoWorkspace = function () {
-    buildStore();
-    transitioning = true;
-    if (typeof originalOpenClient === "function") originalOpenClient();
-    window.pcSetDemoRole?.("client");
-    transitioning = false;
-    setDemoWorkspace("demo-client-1", "client");
-    updateDemoShell("client");
-    refreshDemo();
-    if (typeof window.toast === "function") window.toast("Client Demo dùng chung dữ liệu với Coach Demo. Thay đổi được giữ trong phiên trình diễn này.");
-  };
-
-  window.openDemoCoachWorkspace = function () {
-    buildStore();
-    transitioning = true;
-    if (typeof originalOpenCoach === "function") originalOpenCoach();
-    window.pcSetDemoRole?.("coach");
-    transitioning = false;
-    const roster = window.pcGetRoster?.() || [];
-    const people = profiles();
-    if (Array.isArray(roster)) {
-      roster.splice(0, roster.length, ...people.map(p => ({ ...p })));
-    }
-    setDemoWorkspace("demo-client-1", "coach");
-    if (typeof currentProfile !== "undefined") currentProfile = { id: "demo-coach", role: "coach", full_name: "Coach Demo", email: "coach.demo@procoachmatch.ai", coach_email: "" };
-    updateShellCoachAfterRoleSet();
-    window.pcDemoLastCheckinAgeByClient = Object.fromEntries(Object.entries(demoStore).map(([id, entry]) => {
-      const latest = (entry.workspace.checkins || []).map(c => c.date).filter(Boolean).sort().slice(-1)[0];
-      const age = latest ? Math.max(0, Math.floor((Date.now() - new Date(latest + "T00:00:00").getTime()) / 86400000)) : null;
-      return [id, age];
-    }));
-    updateDemoShell("coach");
-    refreshDemo();
-    if (typeof window.toast === "function") window.toast("Coach Demo đã tải 3 hồ sơ với dữ liệu riêng và dùng chung với Client Demo.");
-  };
-  function updateShellCoachAfterRoleSet() {
-    const badge = document.getElementById("role-badge");
-    if (badge) { badge.textContent = "COACH DEMO"; badge.className = "px-2.5 py-0.5 rounded text-[10px] font-bold uppercase bg-[#d4ff00]/15 text-[#d4ff00]"; }
-  }
-
-  window.pcSelectDemoClient = function (id) {
-    if (!demoStore?.[id]) return;
-    persistActiveDemoState();
-    setDemoWorkspace(id, "coach");
-    refreshDemo();
-  };
-  window.switchDemoRole = function () {
-    if (window.pcIsDemoCoach?.()) window.openDemoWorkspace();
-    else window.openDemoCoachWorkspace();
-  };
-
-  if (typeof originalRenderWorkspace === "function") {
-    window.renderWorkspace = function (...args) {
-      persistActiveDemoState();
-      return originalRenderWorkspace.apply(this, args);
-    };
-  }
-  if (typeof originalRenderChat === "function") {
-    window.renderChatFeed = function (...args) {
-      persistActiveDemoState();
-      return originalRenderChat.apply(this, args);
-    };
-  }
-  window.sendChatMessage = async function (event) {
-    if (!(demoStore && (window.pcIsDemoCoach?.() || document.getElementById("user-email-label")?.textContent.includes("Client Demo")))) {
-      return;
-    }
-    event?.preventDefault?.();
-    const input = document.getElementById("chat-input");
-    const content = input?.value?.trim();
-    if (!content) return;
-    persistActiveDemoState();
-    const id = currentDemoId();
-    const entry = demoStore[id]; if (!entry) return;
-    const sender = window.pcIsDemoCoach?.() ? "Coach Demo" : entry.profile.full_name;
-    entry.messages.push({ sender_name: sender, message_type: "general", content, created_at: new Date().toISOString() });
-    if (typeof chatMessages !== "undefined") chatMessages = clone(entry.messages);
-    if (input) input.value = "";
-    originalRenderChat?.();
-    if (typeof window.toast === "function") window.toast("Tin nhắn đã được cập nhật trong Shared Demo.");
-  };
-
-  window.pcGetConnectedDemoState = () => demoStore ? clone(demoStore) : null;
-})();
-</script>
-
-
-<style id="pcm-v3-styles">
-:root{--v3-bg:#09090b;--v3-panel:#111114;--v3-panel2:#17171b;--v3-line:#29292f;--v3-text:#f4f4f5;--v3-muted:#a1a1aa;--v3-lime:#d4ff00;--v3-cyan:#d4ff00;--v3-purple:#b49aff}
-#pcm-v3-shell{display:none;position:fixed;inset:0;z-index:99999;background:var(--v3-bg);color:var(--v3-text);font-family:Inter,ui-sans-serif,system-ui,sans-serif;overflow:auto}
-#pcm-v3-shell *{box-sizing:border-box}#pcm-v3-shell button{cursor:pointer}#pcm-v3-shell .v3-layout{min-height:100%;display:grid;grid-template-columns:248px minmax(0,1fr)}
-#pcm-v3-shell .v3-side{border-right:1px solid var(--v3-line);background:#0b0b0e;padding:22px 16px;display:flex;flex-direction:column;gap:25px}#pcm-v3-shell .v3-brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.04em}#pcm-v3-shell .v3-mark{width:34px;height:34px;border-radius:11px;background:var(--v3-lime);color:#111;display:grid;place-items:center;font-weight:1000}#pcm-v3-shell .v3-eyebrow{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--v3-muted);font-weight:800;margin:0 0 8px 9px}#pcm-v3-shell .v3-nav{display:grid;gap:5px}#pcm-v3-shell .v3-nav button{border:0;background:transparent;color:#aebbc6;text-align:left;padding:11px 12px;border-radius:10px;font-size:13px;display:flex;gap:11px;align-items:center}#pcm-v3-shell .v3-nav button.active,#pcm-v3-shell .v3-nav button:hover{background:#1a2732;color:white}#pcm-v3-shell .v3-nav button.active{box-shadow:inset 3px 0 var(--v3-lime)}#pcm-v3-shell .v3-side-note{margin-top:auto;padding:14px;border:1px solid var(--v3-line);border-radius:14px;background:#111a23;font-size:11px;color:var(--v3-muted);line-height:1.6}
-#pcm-v3-shell .v3-main{min-width:0;padding:22px clamp(16px,3vw,42px) 40px}#pcm-v3-shell .v3-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:28px}#pcm-v3-shell .v3-kicker{font-size:10px;color:var(--v3-cyan);font-weight:900;letter-spacing:.16em;text-transform:uppercase}#pcm-v3-shell h1{font-size:clamp(25px,3vw,36px);line-height:1.1;letter-spacing:-.04em;margin:8px 0}#pcm-v3-shell .v3-sub{font-size:13px;color:var(--v3-muted);line-height:1.6;max-width:700px}#pcm-v3-shell .v3-actions{display:flex;gap:8px;flex-wrap:wrap}#pcm-v3-shell .v3-btn{border:1px solid var(--v3-line);border-radius:10px;padding:9px 13px;background:#16212b;color:white;font-size:12px;font-weight:800}#pcm-v3-shell .v3-btn.primary{background:var(--v3-lime);border-color:var(--v3-lime);color:#10150a}#pcm-v3-shell .v3-btn.ghost{background:transparent}#pcm-v3-shell .v3-grid{display:grid;gap:14px}#pcm-v3-shell .v3-stats{grid-template-columns:repeat(4,minmax(0,1fr));margin:22px 0}#pcm-v3-shell .v3-card{background:linear-gradient(145deg,#121d27,#0e151d);border:1px solid var(--v3-line);border-radius:16px;padding:17px;min-width:0}#pcm-v3-shell .v3-stat-label{font-size:11px;color:var(--v3-muted)}#pcm-v3-shell .v3-stat-value{font-size:27px;font-weight:900;letter-spacing:-.04em;margin:9px 0 4px}#pcm-v3-shell .v3-stat-foot{font-size:10px;color:var(--v3-cyan)}#pcm-v3-shell .v3-two{grid-template-columns:minmax(0,1.35fr) minmax(280px,.85fr)}#pcm-v3-shell .v3-section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}#pcm-v3-shell h2{font-size:15px;margin:0;font-weight:850}#pcm-v3-shell .v3-muted{color:var(--v3-muted);font-size:11px}#pcm-v3-shell .v3-row{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid #202c37}#pcm-v3-shell .v3-row:last-child{border-bottom:0}#pcm-v3-shell .v3-avatar{width:36px;height:36px;border-radius:12px;background:#243542;display:grid;place-items:center;font-size:12px;font-weight:900;color:#dff5f1;flex:none}#pcm-v3-shell .v3-grow{flex:1;min-width:0}#pcm-v3-shell .v3-name{font-size:12px;font-weight:800}#pcm-v3-shell .v3-desc{font-size:10px;color:var(--v3-muted);margin-top:4px}#pcm-v3-shell .v3-pill{font-size:9px;padding:5px 8px;border-radius:999px;background:#1b3031;color:#8de2d5;white-space:nowrap}#pcm-v3-shell .v3-pill.purple{background:#29233e;color:#c6b4ff}#pcm-v3-shell .v3-pill.lime{background:#2b3214;color:var(--v3-lime)}#pcm-v3-shell .v3-bar{height:7px;background:#26333e;border-radius:99px;overflow:hidden;margin-top:9px}#pcm-v3-shell .v3-bar span{display:block;height:100%;background:linear-gradient(90deg,var(--v3-cyan),var(--v3-lime));border-radius:99px}#pcm-v3-shell .v3-insight{border:1px solid #38452a;background:linear-gradient(120deg,#1c2818,#14201e);border-radius:14px;padding:15px;margin-top:12px}#pcm-v3-shell .v3-insight strong{font-size:12px;color:var(--v3-lime)}#pcm-v3-shell .v3-insight p{font-size:11px;color:#c3d0c6;line-height:1.6;margin:7px 0 0}#pcm-v3-shell .v3-page{display:none}#pcm-v3-shell .v3-page.active{display:block}#pcm-v3-shell .v3-network{grid-template-columns:repeat(3,minmax(0,1fr))}#pcm-v3-shell .v3-expert{padding:16px}#pcm-v3-shell .v3-expert .v3-avatar{width:46px;height:46px;border-radius:15px;font-size:16px;margin-bottom:12px}#pcm-v3-shell .v3-tags{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}#pcm-v3-shell .v3-tags span{font-size:9px;color:#b7c5cf;background:#1a2731;border-radius:6px;padding:5px 7px}#pcm-v3-shell .v3-case-grid{grid-template-columns:260px minmax(0,1fr)}#pcm-v3-shell .v3-case-btn{width:100%;border:1px solid transparent;background:transparent;color:#cbd5dc;padding:12px;border-radius:11px;text-align:left;margin-top:5px}#pcm-v3-shell .v3-case-btn.active{background:#1b2934;border-color:#314552}#pcm-v3-shell .v3-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0}#pcm-v3-shell .v3-step{border:1px solid var(--v3-line);border-radius:11px;padding:10px;font-size:10px;color:var(--v3-muted)}#pcm-v3-shell .v3-step b{display:block;color:white;font-size:11px;margin-bottom:5px}#pcm-v3-shell .v3-step.done{border-color:#446044;background:#18251b}#pcm-v3-shell .v3-feed{display:grid;gap:9px}#pcm-v3-shell .v3-feed-item{border-left:2px solid #40545f;padding:2px 0 5px 12px;font-size:11px;color:#c4d0d8}#pcm-v3-shell .v3-feed-item small{display:block;color:var(--v3-muted);font-size:9px;margin-top:4px}#pcm-v3-shell .v3-field{width:100%;background:#0c131a;border:1px solid #2c3c49;border-radius:9px;padding:10px;color:white;font-size:12px}#pcm-v3-shell .v3-banner{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:17px;border:1px solid #34424b;background:linear-gradient(100deg,#14252a,#171c2a);border-radius:15px;margin-bottom:15px}#pcm-v3-shell .v3-ai-orb{width:38px;height:38px;border-radius:13px;background:#292342;color:#c4b0ff;display:grid;place-items:center;font-size:18px;flex:none}
-@media(max-width:950px){#pcm-v3-shell .v3-layout{grid-template-columns:76px minmax(0,1fr)}#pcm-v3-shell .v3-side{padding:18px 10px}#pcm-v3-shell .v3-brand span:last-child,#pcm-v3-shell .v3-eyebrow,#pcm-v3-shell .v3-nav button .v3-nav-label,#pcm-v3-shell .v3-side-note{display:none}#pcm-v3-shell .v3-nav button{justify-content:center;font-size:17px;padding:12px 5px}#pcm-v3-shell .v3-stats{grid-template-columns:repeat(2,minmax(0,1fr))}#pcm-v3-shell .v3-two{grid-template-columns:1fr}}
-@media(max-width:620px){#pcm-v3-shell .v3-layout{display:block}#pcm-v3-shell .v3-side{position:sticky;top:0;z-index:3;border-right:0;border-bottom:1px solid var(--v3-line);padding:9px 12px;display:flex;flex-direction:row;align-items:center;gap:12px}#pcm-v3-shell .v3-brand{display:none}#pcm-v3-shell .v3-nav{display:flex;overflow:auto;gap:3px;width:100%}#pcm-v3-shell .v3-nav button{min-width:42px}#pcm-v3-shell .v3-main{padding:18px 13px 30px}#pcm-v3-shell .v3-network{grid-template-columns:1fr}#pcm-v3-shell .v3-case-grid{grid-template-columns:1fr}#pcm-v3-shell .v3-steps{grid-template-columns:repeat(2,1fr)}#pcm-v3-shell .v3-top{align-items:flex-start}#pcm-v3-shell .v3-stats{gap:8px}#pcm-v3-shell .v3-card{padding:13px}}
-
-/* Marketplace remains the default home; ecosystem opens as an intentional workspace. */
-#pcm-ecosystem-launcher{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:99990;border:1px solid #d4ff00;border-radius:999px;padding:12px 17px;background:#d4ff00;color:#101010;font:800 13px/1.2 Inter,ui-sans-serif,system-ui,sans-serif;box-shadow:0 8px 28px #0008;cursor:pointer}
-#pcm-ecosystem-launcher:focus-visible{outline:3px solid #fff;outline-offset:3px}
-@media(max-width:620px){#pcm-ecosystem-launcher{right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));padding:11px 14px;font-size:12px}}
-/* v3.2 responsive refinement */
-#pcm-v3-shell .v3-top{min-width:0;flex-wrap:wrap}
-#pcm-v3-shell .v3-top>div:first-child{min-width:0;flex:1 1 420px}
-#pcm-v3-shell .v3-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;flex:0 1 auto}
-#pcm-v3-shell .v3-banner{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
-#pcm-v3-shell .v3-banner>div:first-child{min-width:0;display:flex;align-items:center;gap:12px}
-#pcm-v3-shell .v3-banner>div:first-child>div:last-child{min-width:0;overflow-wrap:anywhere}
-#pcm-v3-shell .v3-banner .v3-pill{white-space:normal;text-align:center;max-width:230px}
-#pcm-v3-shell .v3-expert{min-height:0;display:flex;flex-direction:column;align-items:stretch;gap:9px}
-#pcm-v3-shell .v3-expert-head{display:flex;align-items:center;gap:11px;min-width:0}
-#pcm-v3-shell .v3-expert-head>div:last-child{min-width:0}
-#pcm-v3-shell .v3-expert-photo{width:58px;height:58px;border-radius:15px;object-fit:cover;border:1px solid var(--v3-line);flex:none;background:#1a1a1f}
-#pcm-v3-shell .v3-expert .v3-tags{display:flex;flex-wrap:wrap;gap:6px}
-#pcm-v3-shell .v3-expert-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-#pcm-v3-shell .v3-profile-detail{margin-top:14px;padding:18px;border:1px solid var(--v3-line);border-radius:16px;background:var(--v3-panel)}
-#pcm-v3-shell .v3-profile-detail[hidden]{display:none}
-#pcm-v3-shell .v3-profile-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
-#pcm-v3-shell .v3-profile-field{min-width:0;padding:10px;border:1px solid var(--v3-line);border-radius:10px;background:#0c0c0f;overflow-wrap:anywhere}
-#pcm-v3-shell .v3-profile-field small{display:block;color:var(--v3-muted);font-size:10px;margin-bottom:5px}
-#pcm-v3-shell .v3-profile-field b{font-size:12px;line-height:1.5}
-#pcm-v3-shell .v3-status-demo{font-size:10px;color:#e6c77a;line-height:1.5}
-@media(max-width:620px){
- #pcm-v3-shell .v3-layout{display:block;min-width:0}
- #pcm-v3-shell .v3-side{position:sticky;top:0;z-index:30;border-right:0;border-bottom:1px solid var(--v3-line);padding:8px 12px;display:flex;flex-direction:row;align-items:center;gap:8px;background:#09090b}
- #pcm-v3-shell .v3-brand{display:none}
- #pcm-v3-shell .v3-side>div{min-width:0;width:100%}
- #pcm-v3-shell .v3-nav{display:flex;overflow-x:auto;overflow-y:hidden;gap:5px;width:100%;scrollbar-width:none}
- #pcm-v3-shell .v3-nav::-webkit-scrollbar{display:none}
- #pcm-v3-shell .v3-nav button{flex:0 0 44px;min-width:44px;min-height:44px;justify-content:center}
- #pcm-v3-shell .v3-main{padding:18px 14px 32px;min-width:0}
- #pcm-v3-shell .v3-top{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-bottom:20px}
- #pcm-v3-shell .v3-top>div:first-child{width:100%}
- #pcm-v3-shell .v3-actions{width:100%;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:stretch}
- #pcm-v3-shell .v3-actions>#v3-exit{width:100%;min-width:0;white-space:normal}
- #pcm-v3-shell .v3-banner{grid-template-columns:minmax(0,1fr);gap:12px;padding:14px}
- #pcm-v3-shell .v3-banner .v3-pill{justify-self:start;max-width:100%}
- #pcm-v3-shell .v3-network,#pcm-v3-shell .v3-case-grid{grid-template-columns:minmax(0,1fr)}
- #pcm-v3-shell .v3-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
- #pcm-v3-shell .v3-two{grid-template-columns:minmax(0,1fr)}
- #pcm-v3-shell .v3-card{padding:14px;min-width:0}
- #pcm-v3-shell .v3-section-head{align-items:flex-start;gap:10px;flex-wrap:wrap}
- #pcm-v3-shell .v3-expert-actions .v3-btn{flex:1 1 100%;width:100%}
- #pcm-v3-shell .v3-profile-grid{grid-template-columns:minmax(0,1fr)}
- #pcm-v3-shell .v3-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media(max-width:380px){#pcm-v3-shell .v3-stats{grid-template-columns:minmax(0,1fr)}#pcm-v3-shell .v3-actions{grid-template-columns:1fr}#pcm-v3-shell .v3-lang-switch{justify-content:flex-start}}
+<style>
+  #ecosystem-section .eco-expert-card{background:#121216;border:1px solid #27272a;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:13px;min-width:0}
+  #ecosystem-section .eco-expert-head{display:flex;align-items:center;gap:12px;min-width:0}
+  #ecosystem-section .eco-photo{width:68px;height:68px;flex:none;border-radius:15px;object-fit:cover;background:#18181d;border:1px solid #3f3f46}
+  #ecosystem-section .eco-photo-fallback{display:flex;align-items:center;justify-content:center;color:#d4ff00;font-weight:900;font-size:20px}
+  #ecosystem-section .eco-pill{display:inline-flex;align-items:center;border-radius:999px;padding:5px 9px;background:#1b222a;color:#cbd5e1;font-size:11px;font-weight:700}
+  #ecosystem-section .eco-detail{border-top:1px solid #27272a;padding-top:12px;margin-top:2px}
+  #ecosystem-section .eco-detail[hidden]{display:none}
+  #ecosystem-section .eco-tab:focus-visible{outline:2px solid #d4ff00;outline-offset:2px}
+  @media(max-width:640px){#ecosystem-section .eco-expert-card{padding:14px}#ecosystem-section .eco-photo{width:60px;height:60px}#ecosystem-section .eco-card-actions{display:grid;grid-template-columns:1fr}#ecosystem-section .eco-card-actions button{width:100%}}
 </style>
-<div id="pcm-v3-shell" aria-label="ProCoachMatch v3.2 ecosystem preview">
- <div class="v3-layout">
-  <aside class="v3-side">
-   <div class="v3-brand"><div class="v3-mark">P</div><span>ProCoachMatch</span></div>
-   <div><div class="v3-eyebrow">Workspace</div><nav class="v3-nav" aria-label="Main navigation">
-    <button class="active" data-page="overview"><span>◫</span><span class="v3-nav-label">Ecosystem overview</span></button>
-    <button data-page="network"><span>◎</span><span class="v3-nav-label">People network</span></button>
-    <button data-page="collaboration"><span>⌘</span><span class="v3-nav-label">Collaboration</span></button>
-    <button data-page="intelligence"><span>✦</span><span class="v3-nav-label">AI intelligence</span></button>
-   </nav></div>
-   <div><div class="v3-eyebrow">Your space</div><nav class="v3-nav"><button data-page="client"><span>♙</span><span class="v3-nav-label">Client journey</span></button><button data-page="coach"><span>▤</span><span class="v3-nav-label">Coach workspace</span></button></nav></div>
-   <div class="v3-side-note"><b style="color:#e9f2f5">HUMAN FIRST. AI ASSISTED.</b><br>Fitness is our starting point. People and expertise build the ecosystem.<br><span style="color:#d4ff00">CONCEPT PREVIEW · v3.2</span></div>
-  </aside>
-  <main class="v3-main">
-   <header class="v3-top"><div><div class="v3-kicker">Human-centered intelligent ecosystem</div><h1 id="v3-page-title">One platform. Connected expertise.</h1><div class="v3-sub" id="v3-page-sub">A shared space where clients, coaches and specialists work together — with AI helping people make better-informed decisions.</div></div><div class="v3-actions"><div class="v3-lang-switch"><button class="v3-btn" id="v3-lang-vi" type="button" aria-label="Tiếng Việt">VI</button><button class="v3-btn" id="v3-lang-en" type="button" aria-label="English">EN</button></div><button class="v3-btn" id="v3-exit">Open original platform ↗</button></div></header>
-   <section class="v3-page active" id="v3-overview">
-    <div class="v3-banner"><div style="display:flex;align-items:center;gap:12px"><div class="v3-ai-orb">✦</div><div><b style="font-size:13px">The human network is the product.</b><div class="v3-muted" style="margin-top:4px">AI connects context. People bring expertise, judgement and care.</div></div></div><span class="v3-pill lime">Fitness-first · Human-centered</span></div>
-    <div class="v3-grid v3-stats"><div class="v3-card"><div class="v3-stat-label">Connected roles</div><div class="v3-stat-value">05</div><div class="v3-stat-foot">Client + 4 expert roles</div></div><div class="v3-card"><div class="v3-stat-label">Active client cases</div><div class="v3-stat-value">12</div><div class="v3-stat-foot">Illustrative demo data</div></div><div class="v3-card"><div class="v3-stat-label">Collaboration tasks</div><div class="v3-stat-value">08</div><div class="v3-stat-foot">Across specialist teams</div></div><div class="v3-card"><div class="v3-stat-label">AI-assisted insights</div><div class="v3-stat-value">24</div><div class="v3-stat-foot">Human review required</div></div></div>
-    <div class="v3-grid v3-two"><div class="v3-card"><div class="v3-section-head"><h2>Active collaboration</h2><button class="v3-btn" data-go="collaboration">Open workspace →</button></div><div class="v3-row"><div class="v3-avatar">MA</div><div class="v3-grow"><div class="v3-name">Minh Anh · Muscle development</div><div class="v3-desc">Coach + Nutrition Expert · Updated today</div></div><span class="v3-pill">On track</span></div><div class="v3-row"><div class="v3-avatar">QH</div><div class="v3-grow"><div class="v3-name">Quang Huy · Strength foundation</div><div class="v3-desc">Coach + Recovery Specialist · 2 open tasks</div></div><span class="v3-pill purple">Review</span></div><div class="v3-row"><div class="v3-avatar">HN</div><div class="v3-grow"><div class="v3-name">Hoàng Nam · Performance</div><div class="v3-desc">Coach-led · Specialist consultation planned</div></div><span class="v3-pill lime">Planning</span></div></div>
-     <div class="v3-card"><div class="v3-section-head"><h2>How the ecosystem works</h2><span class="v3-muted">Core model</span></div><div class="v3-feed"><div class="v3-feed-item"><b>01 · People connect</b><small>Clients find coaches and relevant specialists.</small></div><div class="v3-feed-item"><b>02 · Expertise collaborates</b><small>Each professional contributes within an agreed scope.</small></div><div class="v3-feed-item"><b>03 · AI supports the context</b><small>Information is summarized and suggestions are prepared.</small></div><div class="v3-feed-item"><b>04 · Humans decide</b><small>Qualified people review and approve next steps.</small></div></div><div class="v3-insight"><strong>DESIGN PRINCIPLE</strong><p>AI does not replace the coach or specialist. It helps the right people work together with better context.</p></div></div></div>
-   </section>
-   <section class="v3-page" id="v3-network"><div class="v3-section-head"><div><h2>People network</h2><div class="v3-muted">Discover the people behind every client outcome.</div></div><button class="v3-btn primary" id="v3-invite">＋ Invite a specialist</button></div><div class="v3-grid v3-network" id="v3-expert-list" aria-live="polite"></div></div><p class="v3-muted" style="margin-top:13px">Demo identities and availability are illustrative, not verified professional listings.</p></section>
-   <section class="v3-page" id="v3-collaboration"><div class="v3-grid v3-case-grid"><div class="v3-card"><h2>Client cases</h2><div class="v3-muted" style="margin:5px 0 10px">Select a shared workspace</div><button class="v3-case-btn active" data-case="ma"><b>Minh Anh</b><div class="v3-desc">Muscle development · 8 weeks</div></button><button class="v3-case-btn" data-case="qh"><b>Quang Huy</b><div class="v3-desc">Strength foundation · 4 weeks</div></button><button class="v3-case-btn" data-case="hn"><b>Hoàng Nam</b><div class="v3-desc">Performance · 12 weeks</div></button><div style="border-top:1px solid #263443;margin-top:13px;padding-top:13px"><div class="v3-muted">Access scope</div><div class="v3-desc" style="line-height:1.7">Each invited expert sees only the information the client has authorized for that collaboration.</div></div></div>
-    <div class="v3-card"><div class="v3-section-head"><div><div class="v3-kicker">Shared client case</div><h2 id="v3-case-title" style="font-size:20px;margin-top:5px">Minh Anh · Muscle development</h2><div class="v3-muted" id="v3-case-meta">Lead: Trần Minh · 3 participants</div></div><span class="v3-pill lime">Active case</span></div><div class="v3-steps"><div class="v3-step done"><b>01 · Client</b>Goal & check-in</div><div class="v3-step done"><b>02 · Coach</b>Training plan</div><div class="v3-step done"><b>03 · Expert</b>Nutrition input</div><div class="v3-step"><b>04 · Review</b>Human approval</div></div><div class="v3-grid v3-two"><div><div class="v3-section-head"><h2>Collaboration timeline</h2><button class="v3-btn" id="v3-add-note">＋ Add note</button></div><div class="v3-feed" id="v3-timeline"><div class="v3-feed-item"><b>Coach · Trần Minh</b>Training volume reviewed; maintain current progression.<small>Today · 09:20</small></div><div class="v3-feed-item"><b>Nutrition · Linh Nguyễn</b>Protein intake is below the agreed target on two recorded days.<small>Yesterday · 16:40</small></div><div class="v3-feed-item"><b>Client · Minh Anh</b>Submitted weekly check-in and workout log.<small>Yesterday · 08:15</small></div></div></div><div><h2>AI collaboration brief</h2><div class="v3-insight"><strong>CONTEXT SUMMARY · DEMO</strong><p id="v3-ai-brief">Training adherence is consistent. Nutrition records suggest a small gap against the agreed protein target. Ask the nutrition expert to review the meal log; coach to consider context before changing training volume.</p></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="v3-btn" id="v3-refresh-brief">Refresh summary</button><button class="v3-btn primary" id="v3-approve">Mark human-reviewed</button></div><div class="v3-muted" id="v3-approval-state" style="margin-top:9px">Status: Awaiting professional review.</div></div></div></div></div></section>
-   <section class="v3-page" id="v3-intelligence"><div class="v3-banner"><div style="display:flex;align-items:center;gap:12px"><div class="v3-ai-orb">✦</div><div><b style="font-size:13px">AI as the intelligence layer — not the decision maker.</b><div class="v3-muted" style="margin-top:4px">This screen demonstrates product direction using sample information.</div></div></div><span class="v3-pill purple">Human-in-the-loop</span></div><div class="v3-grid v3-two"><div class="v3-card"><h2>Collaboration intelligence</h2><div class="v3-row"><div class="v3-avatar">01</div><div class="v3-grow"><div class="v3-name">Context aggregation</div><div class="v3-desc">Bring together authorized workout, nutrition and check-in records.</div></div></div><div class="v3-row"><div class="v3-avatar">02</div><div class="v3-grow"><div class="v3-name">Pattern summarization</div><div class="v3-desc">Highlight changes and missing context without claiming diagnosis.</div></div></div><div class="v3-row"><div class="v3-avatar">03</div><div class="v3-grow"><div class="v3-name">Action draft</div><div class="v3-desc">Prepare questions and possible next steps for qualified people.</div></div></div><div class="v3-row"><div class="v3-avatar">04</div><div class="v3-grow"><div class="v3-name">Human review</div><div class="v3-desc">A responsible professional approves or rejects any proposed change.</div></div></div></div><div class="v3-card"><h2>Example insight</h2><div class="v3-insight"><strong>OBSERVATION</strong><p>Workout completion is steady while the last two nutrition logs show lower-than-target protein intake.</p></div><div class="v3-insight"><strong>AI-GENERATED DRAFT</strong><p>“Could the nutrition expert review meal consistency and ask the client about appetite, schedule or food access before suggesting an adjustment?”</p></div><div class="v3-insight"><strong>REQUIRED NEXT STEP</strong><p>Nutrition expert reviews the records; coach coordinates any agreed update with the client.</p></div></div></div></section>
-   <section class="v3-page" id="v3-client"><div class="v3-banner"><div><b>Minh Anh · Client journey</b><div class="v3-muted">A clear view of goals, people supporting you and next steps.</div></div><span class="v3-pill lime">Client view</span></div><div class="v3-grid v3-two"><div class="v3-card"><h2>Your current focus</h2><div class="v3-stat-value">8 / 10</div><div class="v3-muted">Workout sessions completed this month</div><div class="v3-bar"><span style="width:80%"></span></div><div class="v3-row"><div class="v3-avatar">TM</div><div class="v3-grow"><div class="v3-name">Trần Minh · Your coach</div><div class="v3-desc">Training plan and weekly check-in</div></div><span class="v3-pill">Lead</span></div><div class="v3-row"><div class="v3-avatar">LN</div><div class="v3-grow"><div class="v3-name">Linh Nguyễn · Nutrition</div><div class="v3-desc">Meal log review · Shared with permission</div></div><span class="v3-pill">Expert</span></div></div><div class="v3-card"><h2>Next steps</h2><div class="v3-feed"><div class="v3-feed-item"><b>Complete weekly check-in</b><small>Share energy, recovery and training feedback.</small></div><div class="v3-feed-item"><b>Review nutrition feedback</b><small>Discuss suggestions with your coach and nutrition expert.</small></div><div class="v3-feed-item"><b>Confirm your data permissions</b><small>Choose what each professional can access.</small></div></div><button class="v3-btn primary" style="margin-top:15px" data-go="collaboration">View shared case →</button></div></div></section>
-   <section class="v3-page" id="v3-coach"><div class="v3-banner"><div><b>Coach workspace · Trần Minh</b><div class="v3-muted">Coordinate the client journey and bring in the right expertise.</div></div><span class="v3-pill lime">Lead professional</span></div><div class="v3-grid v3-two"><div class="v3-card"><h2>My client roster</h2><div class="v3-row"><div class="v3-avatar">MA</div><div class="v3-grow"><div class="v3-name">Minh Anh</div><div class="v3-desc">Muscle development · Nutrition collaboration</div></div><button class="v3-btn" data-case-open="ma">Open</button></div><div class="v3-row"><div class="v3-avatar">QH</div><div class="v3-grow"><div class="v3-name">Quang Huy</div><div class="v3-desc">Strength foundation · Recovery review</div></div><button class="v3-btn" data-case-open="qh">Open</button></div><div class="v3-row"><div class="v3-avatar">HN</div><div class="v3-grow"><div class="v3-name">Hoàng Nam</div><div class="v3-desc">Performance · Coach-led</div></div><button class="v3-btn" data-case-open="hn">Open</button></div></div><div class="v3-card"><h2>Coach actions</h2><div class="v3-feed"><div class="v3-feed-item"><b>Review specialist contributions</b><small>Keep decisions within each professional’s scope.</small></div><div class="v3-feed-item"><b>Coordinate the next client check-in</b><small>Bring the client into the decision process.</small></div><div class="v3-feed-item"><b>Use AI to prepare, not approve</b><small>All proposed plan changes remain pending until human review.</small></div></div><button class="v3-btn primary" style="margin-top:15px" data-go="collaboration">Open collaboration workspace →</button></div></div></section>
-   <div id="v3-profile-detail" class="v3-profile-detail" hidden aria-live="polite"></div>
-   <footer style="border-top:1px solid #263443;margin-top:25px;padding-top:13px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#738493;font-size:10px"><span>ProCoachMatch v3.1 · Bilingual ecosystem prototype</span><span>All people, metrics and activity shown here are illustrative demo data.</span></footer>
-  </main>
- </div>
-</div>
-<script id="pcm-v3-script">
-(()=>{
- const shell = document.getElementById('pcm-v3-shell');
- if (!shell) return;
-
- const pages = ['overview', 'network', 'collaboration', 'intelligence', 'client', 'coach'];
- let lang = (typeof currentLang !== 'undefined' && currentLang === 'en') ? 'en' : 'vi';
- let activePage = 'overview';
- let activeCaseKey = 'ma';
- let selectedExpertId = null;
-
- const copy = {
-  vi: {
-   titles: {
-    overview: ['Một nền tảng. Kết nối chuyên môn.', 'Không gian chung để khách hàng, HLV và chuyên gia phối hợp — với AI hỗ trợ con người ra quyết định tốt hơn.'],
-    network: ['Con người tạo nên hệ sinh thái.', 'Kết nối chuyên môn phù hợp quanh hành trình của từng khách hàng.'],
-    collaboration: ['Một khách hàng. Một đội ngũ phối hợp.', 'Không gian làm việc chung với phạm vi đóng góp, quyền truy cập và trách nhiệm rõ ràng.'],
-    intelligence: ['AI hỗ trợ toàn bộ mạng lưới.', 'Biến dữ liệu được cấp quyền thành bối cảnh, câu hỏi và gợi ý — luôn có con người rà soát.'],
-    client: ['Tiến bộ của bạn, cùng sự đồng hành của chuyên gia.', 'Theo dõi mục tiêu, đội ngũ hỗ trợ và các bước tiếp theo tại một nơi.'],
-    coach: ['Dẫn dắt hành trình. Kết nối đúng chuyên môn.', 'Điều phối khách hàng, chuyên gia và quy trình có AI hỗ trợ trong một không gian.']
-   }
-  },
-  en: {
-   titles: {
-    overview: ['One platform. Connected expertise.', 'A shared space where clients, coaches and specialists work together — with AI helping people make better-informed decisions.'],
-    network: ['People make the ecosystem.', 'Connect qualified human expertise around each client journey.'],
-    collaboration: ['One client. A coordinated team.', 'A shared workspace for professional contributions, clear permissions and accountable decisions.'],
-    intelligence: ['AI supports the whole network.', 'Turn authorized information into useful context, questions and draft insights — always reviewed by people.'],
-    client: ['Your progress, supported by people.', 'See your goals, your support team and the next steps in one place.'],
-    coach: ['Lead the journey. Bring expertise together.', 'Coordinate clients, specialists and AI-assisted workflows from one workspace.']
-   }
+<script>
+(function(){
+  const demoInvites = [];
+  const byId = id => document.getElementById(id);
+  const tx = (vi,en) => (typeof currentLang !== 'undefined' ? currentLang : 'vi') === 'en' ? en : vi;
+  const safe = value => typeof window.esc === 'function' ? window.esc(value ?? '') : String(value ?? '').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const localized = value => value && typeof value === 'object' ? (value[(typeof currentLang !== 'undefined' ? currentLang : 'vi')] || value.vi || value.en || '') : (value || '');
+  function renderExpertNetwork(){
+    if(typeof COACH_DIRECTORY === 'undefined' || !Array.isArray(COACH_DIRECTORY)) return;
+    const grids=[byId('eco-expert-grid'),byId('eco-workspace-expert-grid')].filter(Boolean); if(!grids.length) return;
+    const coaches=COACH_DIRECTORY;
+    const photos=coaches.filter(c=>c.avatarUrl).length;
+    const verified=coaches.filter(c=>String(c.certStatus||'').toLowerCase()==='verified').length;
+    if(byId('eco-stat-coaches')) byId('eco-stat-coaches').textContent=String(coaches.length).padStart(2,'0');
+    if(byId('eco-stat-photos')) byId('eco-stat-photos').textContent=`${photos}/${coaches.length}`;
+    if(byId('eco-stat-verified')) byId('eco-stat-verified').textContent=String(verified).padStart(2,'0');
+    const makeCards=(suffix)=>coaches.map(c=>{
+      const name=safe(c.name), id=safe(c.id), tier=safe(localized(c.tierLabel)||c.tier||tx('Huấn luyện viên','Coach'));
+      const photo=c.avatarUrl ? `<img class="eco-photo" src="${safe(c.avatarUrl)}" alt="${name}" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><div class="eco-photo eco-photo-fallback" hidden>${safe((c.name||'').split(/\s+/).slice(-2).map(x=>x[0]||'').join('').toUpperCase())}</div>` : `<div class="eco-photo eco-photo-fallback">${safe((c.name||'').split(/\s+/).slice(-2).map(x=>x[0]||'').join('').toUpperCase())}</div>`;
+      const cert=String(c.certStatus||'pending').toLowerCase();
+      const certLabel=cert==='verified'?tx('Đã xác minh','Verified'):cert==='pending'?tx('Đang chờ duyệt','Pending review'):tx('Cần rà soát','Needs review');
+      const achievements=safe(localized(c.achievements)||localized(c.certTitle)||tx('Chưa có thông tin thành tích','No achievement details'));
+      const desc=safe(localized(c.desc)||localized(c.proof)||'');
+      const tags=[localized(c.certTitle),localized(c.tierLabel),c.responseTime?tx(`Phản hồi ${c.responseTime}`,`Response ${c.responseTime}`):''].filter(Boolean).slice(0,3);
+      return `<article class="eco-expert-card">
+        <div class="eco-expert-head">${photo}<div class="min-w-0 flex-1"><h4 class="font-extrabold text-white text-base leading-tight">${name}</h4><p class="text-xs text-zinc-400 mt-1">${tier}</p><span class="inline-flex mt-2 text-[10px] font-bold rounded-full px-2 py-1 ${cert==='verified'?'bg-emerald-500/15 text-emerald-300':'bg-amber-500/10 text-amber-300'}">${certLabel}</span></div></div>
+        <p class="text-sm text-zinc-300 leading-relaxed">${desc}</p>
+        <div class="flex flex-wrap gap-2">${tags.map(t=>`<span class="eco-pill">${safe(t)}</span>`).join('')}</div>
+        <div id="eco-detail-${id}-${suffix}" class="eco-detail" hidden><div class="text-[10px] text-zinc-500 uppercase tracking-wider mb-1">${tx('Thành tích & chứng chỉ','Achievements & credentials')}</div><p class="text-sm text-zinc-300">${achievements}</p><div class="grid grid-cols-2 gap-2 mt-3"><div class="rounded-lg bg-[#0a0a0c] p-2"><small class="block text-zinc-500">${tx('Đơn vị cấp','Issuer')}</small><b class="text-xs text-zinc-200">${safe(c.certIssuer||'—')}</b></div><div class="rounded-lg bg-[#0a0a0c] p-2"><small class="block text-zinc-500">${tx('Đánh giá','Rating')}</small><b class="text-xs text-zinc-200">${safe(c.rating||'—')}</b></div></div></div>
+        <div class="eco-card-actions flex flex-wrap gap-2 mt-auto"><button type="button" onclick="toggleEcoExpertDetail('${id}-${suffix}')" class="flex-1 px-3 py-2.5 rounded-lg border border-zinc-700 bg-[#18181d] text-white text-xs font-bold">${tx('Xem hồ sơ chuyên môn','View professional profile')}</button><button type="button" onclick="prepareEcoInvite('${id}', '${suffix}')" class="flex-1 px-3 py-2.5 rounded-lg btn-volt text-xs font-extrabold">${tx('Mời vào case','Invite to case')}</button></div>
+      </article>`;
+    }).join('');
+    grids.forEach((grid,index)=>grid.innerHTML=makeCards(index===0?'public':'workspace'));
+    ['eco-expert-select','eco-ws-expert-select'].forEach(selectId=>{const select=byId(selectId);if(select){const old=select.value;select.innerHTML=coaches.map(c=>`<option value="${safe(c.id)}">${safe(c.name)} · ${safe(localized(c.tierLabel)||c.tier||'')}</option>`).join('');if(coaches.some(c=>c.id===old))select.value=old;}});
+    renderInvites();
   }
- };
-
- const translations = {
-  'Workspace': 'Không gian làm việc',
-  'Your space': 'Không gian của bạn',
-  'Ecosystem overview': 'Tổng quan hệ sinh thái',
-  'People network': 'Mạng lưới chuyên gia',
-  'Collaboration': 'Phối hợp chuyên môn',
-  'AI intelligence': 'Trí tuệ AI',
-  'Client journey': 'Hành trình khách hàng',
-  'Coach workspace': 'Không gian HLV',
-  'HUMAN FIRST. AI ASSISTED.': 'CON NGƯỜI LÀ TRUNG TÂM. AI HỖ TRỢ.',
-  'Fitness is our starting point. People and expertise build the ecosystem.': 'Fitness là điểm khởi đầu. Con người và chuyên môn tạo nên hệ sinh thái.',
-  'Open original platform ↗': 'Mở nền tảng gốc ↗',
-  'Human-centered intelligent ecosystem': 'Hệ sinh thái thông minh lấy con người làm trung tâm',
-  'The human network is the product.': 'Mạng lưới con người chính là sản phẩm.',
-  'AI connects context. People bring expertise, judgement and care.': 'AI kết nối dữ liệu và bối cảnh. Con người mang đến chuyên môn, phán đoán và sự đồng hành.',
-  'Fitness-first · Human-centered': 'Lấy Fitness làm trọng tâm · Lấy con người làm trung tâm',
-  'Connected roles': 'Vai trò được kết nối',
-  'Client + 4 expert roles': 'Khách hàng + 4 nhóm chuyên môn',
-  'Active client cases': 'Hồ sơ khách hàng đang hoạt động',
-  'Illustrative demo data': 'Dữ liệu minh họa',
-  'Collaboration tasks': 'Đầu việc phối hợp',
-  'Across specialist teams': 'Giữa các nhóm chuyên gia',
-  'AI-assisted insights': 'Phân tích có AI hỗ trợ',
-  'Human review required': 'Cần con người rà soát',
-  'Active collaboration': 'Hoạt động phối hợp',
-  'Open workspace →': 'Mở không gian làm việc →',
-  'On track': 'Đúng tiến độ',
-  'Review': 'Cần rà soát',
-  'Planning': 'Đang lên kế hoạch',
-  'How the ecosystem works': 'Cách hệ sinh thái vận hành',
-  'Core model': 'Mô hình cốt lõi',
-  '01 · People connect': '01 · Kết nối con người',
-  'Clients find coaches and relevant specialists.': 'Khách hàng tìm HLV và chuyên gia phù hợp.',
-  '02 · Expertise collaborates': '02 · Phối hợp chuyên môn',
-  'Each professional contributes within an agreed scope.': 'Mỗi chuyên gia đóng góp trong phạm vi đã thống nhất.',
-  '03 · AI supports the context': '03 · AI hỗ trợ bối cảnh',
-  'Information is summarized and suggestions are prepared.': 'Thông tin được tổng hợp và gợi ý được chuẩn bị.',
-  '04 · Humans decide': '04 · Con người quyết định',
-  'Qualified people review and approve next steps.': 'Người có chuyên môn rà soát và phê duyệt bước tiếp theo.',
-  'DESIGN PRINCIPLE': 'NGUYÊN TẮC THIẾT KẾ',
-  'AI does not replace the coach or specialist. It helps the right people work together with better context.': 'AI không thay thế HLV hay chuyên gia. AI giúp đúng người phối hợp với đầy đủ bối cảnh hơn.',
-  'Discover the people behind every client outcome.': 'Khám phá những người đứng sau kết quả của mỗi khách hàng.',
-  '＋ Invite a specialist': '＋ Mời chuyên gia',
-  'Demo identities and availability are illustrative, not verified professional listings.': 'Danh tính và tình trạng sẵn sàng trong bản demo chỉ mang tính minh họa, chưa phải hồ sơ chuyên gia đã xác minh.',
-  'Client cases': 'Hồ sơ khách hàng',
-  'Select a shared workspace': 'Chọn không gian làm việc chung',
-  'Access scope': 'Phạm vi truy cập',
-  'Each invited expert sees only the information the client has authorized for that collaboration.': 'Mỗi chuyên gia được mời chỉ xem thông tin mà khách hàng đã cho phép trong phạm vi phối hợp đó.',
-  'Shared client case': 'Hồ sơ khách hàng dùng chung',
-  'Active case': 'Đang hoạt động',
-  '01 · Client': '01 · Khách hàng',
-  'Goal & check-in': 'Mục tiêu & cập nhật',
-  '02 · Coach': '02 · HLV',
-  'Training plan': 'Kế hoạch tập luyện',
-  '03 · Expert': '03 · Chuyên gia',
-  'Nutrition input': 'Đóng góp dinh dưỡng',
-  '04 · Review': '04 · Rà soát',
-  'Human approval': 'Con người phê duyệt',
-  'Collaboration timeline': 'Dòng thời gian phối hợp',
-  '＋ Add note': '＋ Thêm ghi chú',
-  'AI collaboration brief': 'Tóm tắt phối hợp từ AI',
-  'CONTEXT SUMMARY · DEMO': 'TÓM TẮT BỐI CẢNH · DEMO',
-  'Refresh summary': 'Làm mới tóm tắt',
-  'Mark human-reviewed': 'Đánh dấu đã được rà soát',
-  'Status: Awaiting professional review.': 'Trạng thái: Đang chờ chuyên gia rà soát.',
-  'AI as the intelligence layer — not the decision maker.': 'AI là lớp trí tuệ hỗ trợ — không phải người ra quyết định.',
-  'This screen demonstrates product direction using sample information.': 'Màn hình này minh họa định hướng sản phẩm bằng dữ liệu mẫu.',
-  'Human-in-the-loop': 'Con người kiểm soát vòng lặp',
-  'Collaboration intelligence': 'Trí tuệ hỗ trợ phối hợp',
-  'Context aggregation': 'Tổng hợp bối cảnh',
-  'Bring together authorized workout, nutrition and check-in records.': 'Tổng hợp dữ liệu buổi tập, dinh dưỡng và check-in đã được cấp quyền.',
-  'Pattern summarization': 'Tóm tắt xu hướng',
-  'Highlight changes and missing context without claiming diagnosis.': 'Nêu bật thay đổi và thông tin còn thiếu mà không tự ý chẩn đoán.',
-  'Action draft': 'Soạn nháp hành động',
-  'Prepare questions and possible next steps for qualified people.': 'Chuẩn bị câu hỏi và gợi ý bước tiếp theo cho chuyên gia có thẩm quyền.',
-  'Human review': 'Con người phê duyệt',
-  'A responsible professional approves or rejects any proposed change.': 'Chuyên gia chịu trách nhiệm trực tiếp duyệt hoặc từ chối mọi thay đổi đề xuất.',
-  'Example insight': 'Ví dụ phân tích ngữ cảnh',
-  'OBSERVATION': 'QUAN SÁT DỮ LIỆU',
-  'Workout completion is steady while the last two nutrition logs show lower-than-target protein intake.': 'Mức độ hoàn thành buổi tập ổn định, trong khi 2 nhật ký dinh dưỡng gần nhất cho thấy lượng đạm thấp hơn mục tiêu.',
-  'AI-GENERATED DRAFT': 'BẢN NHÁP DO AI ĐỀ XUẤT',
-  '“Could the nutrition expert review meal consistency and ask the client about appetite, schedule or food access before suggesting an adjustment?”': '“Chuyên gia dinh dưỡng có thể rà soát tính đều đặn của bữa ăn và hỏi thêm khách hàng về khẩu vị, lịch trình trước khi đề xuất điều chỉnh không?”',
-  'REQUIRED NEXT STEP': 'BƯỚC TIẾP THEO BẮT BUỘC',
-  'Nutrition expert reviews the records; coach coordinates any agreed update with the client.': 'Chuyên gia dinh dưỡng kiểm tra hồ sơ; HLV điều phối thay đổi đã thống nhất với khách hàng.',
-  'A clear view of goals, people supporting you and next steps.': 'Góc nhìn rõ ràng về mục tiêu, đội ngũ hỗ trợ và các bước tiếp theo.',
-  'Client view': 'Góc nhìn khách hàng',
-  'Your current focus': 'Trọng tâm hiện tại của bạn',
-  'Workout sessions completed this month': 'Buổi tập đã hoàn thành trong tháng này',
-  'Lead': 'Dẫn dắt',
-  'Expert': 'Chuyên gia',
-  'Next steps': 'Các bước tiếp theo',
-  'Complete weekly check-in': 'Hoàn thành check-in hằng tuần',
-  'Share energy, recovery and training feedback.': 'Chia sẻ mức năng lượng, phục hồi và cảm nhận tập luyện.',
-  'Review nutrition feedback': 'Xem phản hồi dinh dưỡng',
-  'Discuss suggestions with your coach and nutrition expert.': 'Thảo luận gợi ý cùng HLV và chuyên gia dinh dưỡng.',
-  'Confirm your data permissions': 'Xác nhận quyền chia sẻ dữ liệu',
-  'Choose what each professional can access.': 'Chủ động chọn dữ liệu mà từng chuyên gia được phép xem.',
-  'View shared case →': 'Xem hồ sơ phối hợp chung →',
-  'Coordinate the client journey and bring in the right expertise.': 'Điều phối hành trình khách hàng và kết nối đúng chuyên môn khi cần.',
-  'Lead professional': 'Chuyên gia điều phối chính',
-  'My client roster': 'Danh sách học viên của tôi',
-  'Open': 'Mở hồ sơ',
-  'Coach actions': 'Hành động của HLV',
-  'Review specialist contributions': 'Rà soát đóng góp của chuyên gia',
-  'Keep decisions within each professional’s scope.': 'Giữ mọi quyết định đúng phạm vi chuyên môn của từng bên.',
-  'Coordinate the next client check-in': 'Điều phối buổi check-in tiếp theo',
-  'Bring the client into the decision process.': 'Đưa khách hàng tham gia trực tiếp vào quá trình thống nhất kế hoạch.',
-  'Use AI to prepare, not approve': 'Dùng AI để chuẩn bị, không tự phê duyệt',
-  'All proposed plan changes remain pending until human review.': 'Mọi đề xuất chỉnh sửa đều ở trạng thái chờ cho đến khi con người rà soát.',
-  'Open collaboration workspace →': 'Mở không gian phối hợp chung →',
-  'All people, metrics and activity shown here are illustrative demo data.': 'Toàn bộ nhân vật, chỉ số và hoạt động hiển thị ở đây là dữ liệu minh họa cho bản trình diễn.'
- };
-
- const experts = [
-  {
-   id: 'exp-tm',
-   initials: 'TM',
-   name: 'Trần Minh',
-   role: { vi: 'Huấn luyện viên Sức mạnh & Nền tảng', en: 'Strength & Foundation Coach' },
-   badge: { vi: 'HLV Điều phối', en: 'Lead Coach' },
-   badgeCls: 'lime',
-   scope: { vi: 'Thiết kế giáo án, kỹ thuật vận động và quản lý tiến triển tải tập.', en: 'Program design, lifting mechanics and load progression.' },
-   tags: { vi: ['NASM-CPT', 'Tăng cơ nền tảng', 'Phản hồi < 30p'], en: ['NASM-CPT', 'Hypertrophy', 'Reply < 30m'] },
-   availability: { vi: 'Đang nhận 3 học viên mới', en: '3 open client slots' },
-   dataAccess: { vi: 'Nhật ký buổi tập, check-in hằng tuần, lịch sử chấn thương.', en: 'Workout logs, weekly check-ins, injury history.' }
-  },
-  {
-   id: 'exp-ll',
-   initials: 'LL',
-   name: 'Liêm Lưu',
-   role: { vi: 'HLV Thể hình Chuyên sâu & Thi đấu', en: 'Contest Prep & Bodybuilding Coach' },
-   badge: { vi: 'IFBB Pro', en: 'IFBB Pro' },
-   badgeCls: 'lime',
-   scope: { vi: 'Phân kỳ khối lượng tập luyện, tái cấu trúc hình thể và chuẩn bị thi đấu.', en: 'Volume periodization, body recomposition and stage prep.' },
-   tags: { vi: ['IFBB Pro', 'Classic Physique', 'Dinh dưỡng thể thao'], en: ['IFBB Pro', 'Classic Physique', 'Sports Nutrition'] },
-   availability: { vi: 'Đang nhận 2 học viên mới', en: '2 open client slots' },
-   dataAccess: { vi: 'Toàn bộ chỉ số tập luyện, macro và ảnh tiến độ được cấp quyền.', en: 'Authorized training metrics, macros and progress photos.' }
-  },
-  {
-   id: 'exp-ln',
-   initials: 'LN',
-   name: 'Linh Nguyễn',
-   role: { vi: 'Chuyên gia Dinh dưỡng Ứng dụng', en: 'Applied Nutrition Specialist' },
-   badge: { vi: 'Dinh dưỡng', en: 'Nutrition' },
-   badgeCls: '',
-   scope: { vi: 'Cân đối khẩu phần món Việt, tối ưu đạm và thói quen ăn uống bền vững.', en: 'Vietnamese meal planning, protein optimization and sustainable habits.' },
-   tags: { vi: ['Cử nhân Dinh dưỡng', 'Thực đơn món Việt', 'Tăng cơ / Giảm mỡ'], en: ['BSc Nutrition', 'Local Meal Prep', 'Recomp'] },
-   availability: { vi: 'Sẵn sàng phối hợp theo case', en: 'Available for case consults' },
-   dataAccess: { vi: 'Chỉ xem nhật ký bữa ăn và mục tiêu cân nặng khi học viên bật quyền.', en: 'Only meal logs and weight goals when permitted by client.' }
-  },
-  {
-   id: 'exp-ka',
-   initials: 'KA',
-   name: 'BS. Khánh An',
-   role: { vi: 'Chuyên gia Phục hồi & Vận động', en: 'Recovery & Mobility Specialist' },
-   badge: { vi: 'Phục hồi', en: 'Recovery' },
-   badgeCls: 'purple',
-   scope: { vi: 'Đánh giá biên độ khớp, phục hồi sau tải nặng và phòng ngừa quá tải.', en: 'Joint mobility screening, post-load recovery and overload prevention.' },
-   tags: { vi: ['Vật lý trị liệu', 'Giảm đau mỏi vai/lưng', 'Phục hồi'], en: ['Physiotherapy', 'Back/Shoulder Care', 'Mobility'] },
-   availability: { vi: 'Phối hợp tư vấn định kỳ', en: 'Scheduled consults' },
-   dataAccess: { vi: 'Chỉ xem ghi chú đau mỏi, giấc ngủ và mức độ mệt mỏi (RPE).', en: 'Only pain notes, sleep and session RPE logs.' }
-  },
-  {
-   id: 'exp-vh',
-   initials: 'VH',
-   name: 'Vũ Minh Hiếu',
-   role: { vi: 'HLV Men’s Physique & Tỷ lệ Hình thể', en: 'Men’s Physique & Aesthetics Coach' },
-   badge: { vi: 'IFBB Pro', en: 'IFBB Pro' },
-   badgeCls: 'lime',
-   scope: { vi: 'Phát triển thân trên, tối ưu tỷ lệ vai - eo và điều chỉnh thực đơn linh hoạt.', en: 'Upper-body density, V-taper proportions and flexible dieting.' },
-   tags: { vi: ['Men’s Physique', 'Tăng cơ thẩm mỹ', 'Online / Offline'], en: ['Men’s Physique', 'Aesthetics', 'Online / Offline'] },
-   availability: { vi: 'Đang nhận 3 học viên mới', en: '3 open client slots' },
-   dataAccess: { vi: 'Nhật ký set tập, số đo vòng eo và phản hồi check-in.', en: 'Set logs, waist measurements and check-in feedback.' }
-  },
-  {
-   id: 'exp-ai',
-   initials: '✦',
-   name: 'AI Collaboration Layer',
-   role: { vi: 'Trợ lý Tổng hợp Ngữ cảnh (Không tự quyết định)', en: 'Context Synthesis Layer (Non-Autonomous)' },
-   badge: { vi: 'AI Assistant', en: 'AI Assistant' },
-   badgeCls: 'purple',
-   scope: { vi: 'Tóm tắt dữ liệu đa nguồn, phát hiện điểm lệch mục tiêu và soạn câu hỏi gợi ý cho chuyên gia.', en: 'Summarizes multi-source logs, flags drift and drafts prompts for human experts.' },
-   tags: { vi: ['Human-in-the-loop', 'Tóm tắt Check-in', 'Đổi món Việt'], en: ['Human-in-the-loop', 'Check-in Briefs', 'Meal Swaps'] },
-   availability: { vi: 'Hoạt động 24/7 trong phạm vi cấp quyền', en: 'Active 24/7 within permitted scope' },
-   dataAccess: { vi: 'Xử lý dữ liệu trong phiên làm việc; mọi đề xuất đều cần người duyệt.', en: 'Processes workspace context; all suggestions require human approval.' }
-  }
- ];
-
- const cases = {
-  ma: {
-   title: { vi: 'Minh Anh · Tăng cơ nền tảng', en: 'Minh Anh · Muscle development' },
-   meta: { vi: 'Điều phối chính: Trần Minh · 3 thành viên tham gia', en: 'Lead: Trần Minh · 3 participants' },
-   brief: {
-    vi: 'Mức độ tuân thủ lịch tập đạt 80% (8/10 buổi). Nhật ký dinh dưỡng ghi nhận lượng đạm thấp hơn mục tiêu 20–25g trong 2 ngày gần đây. Gợi ý: Chuyên gia dinh dưỡng Linh Nguyễn rà soát bữa trưa văn phòng; HLV Trần Minh giữ nguyên khối lượng tập hiện tại.',
-    en: 'Training adherence is steady at 80% (8/10 sessions). Nutrition records show a 20–25g protein gap on two recent days. Suggestion: Nutrition expert Linh Nguyễn reviews weekday lunches; Coach Trần Minh maintains current volume.'
-   },
-   timeline: [
-    { who: 'Coach · Trần Minh', text: { vi: 'Đã kiểm tra video Bench Press; giữ nguyên mức tải và tempo 3-1-1 tuần này.', en: 'Reviewed Bench Press form check; maintain current load and 3-1-1 tempo this week.' }, time: { vi: 'Hôm nay · 09:20', en: 'Today · 09:20' } },
-    { who: 'Nutrition · Linh Nguyễn', text: { vi: 'Lượng đạm thấp hơn mục tiêu ở 2 ngày ghi nhận; đã soạn gợi ý bổ sung 150g ức gà hoặc sữa chua Hy Lạp.', en: 'Protein intake is below target on two recorded days; drafted swap options.' }, time: { vi: 'Hôm qua · 16:40', en: 'Yesterday · 16:40' } },
-    { who: 'Client · Minh Anh', text: { vi: 'Đã nộp check-in tuần (73.6 kg, giấc ngủ 7.5h) và nhật ký buổi ngực.', en: 'Submitted weekly check-in (73.6 kg, 7.5h sleep) and chest session log.' }, time: { vi: 'Hôm qua · 08:15', en: 'Yesterday · 08:15' } }
-   ]
-  },
-  qh: {
-   title: { vi: 'Quang Huy · Nền tảng sức mạnh & Phục hồi', en: 'Quang Huy · Strength foundation' },
-   meta: { vi: 'Điều phối chính: Trần Minh · Phối hợp Phục hồi (BS. Khánh An)', en: 'Lead: Trần Minh · Recovery consult (Dr. Khánh An)' },
-   brief: {
-    vi: 'Sức mạnh Squat tăng đều 5kg trong 3 tuần nhưng điểm phục hồi giảm từ 8/10 xuống 6/10 kèm căng nhẹ vùng thắt lưng. Gợi ý: BS. Khánh An rà soát bài khởi động hông; HLV cân nhắc tuần giảm tải nhẹ (Deload).',
-    en: 'Squat load progressed +5kg over 3 weeks while recovery score dipped from 8/10 to 6/10 with mild lower-back tightness. Suggestion: Dr. Khánh An reviews hip mobility warm-up; Coach considers a light deload.'
-   },
-   timeline: [
-    { who: 'Recovery · BS. Khánh An', text: { vi: 'Đề xuất thêm 8 phút giãn cơ gấp hông và kích hoạt cơ mông trước buổi Squat.', en: 'Recommended 8-min hip flexor mobility & glute activation pre-Squat.' }, time: { vi: 'Hôm nay · 10:05', en: 'Today · 10:05' } },
-    { who: 'Coach · Trần Minh', text: { vi: 'Ghi nhận phản hồi căng lưng nhẹ; tạm giữ mức tạ Squat ở 80kg để ưu tiên kỹ thuật.', en: 'Noted mild tightness; holding Squat at 80kg to prioritize technique.' }, time: { vi: 'Hôm qua · 19:10', en: 'Yesterday · 19:10' } }
-   ]
-  },
-  hn: {
-   title: { vi: 'Hoàng Nam · Hiệu suất & Chuẩn bị thi đấu', en: 'Hoàng Nam · Performance' },
-   meta: { vi: 'Điều phối chính: Liêm Lưu · Chu kỳ 12 tuần', en: 'Lead: Liêm Lưu · 12-week prep block' },
-   brief: {
-    vi: 'Tiến độ giảm mỡ đúng lộ trình (-0.6kg/tuần), khối lượng tạ các bài chính được duy trì tốt ở RPE 8.5. Gợi ý: Tiếp tục chu kỳ hiện tại và mời chuyên gia dinh dưỡng rà soát mốc nạp carb tuần thứ 8.',
-    en: 'Fat loss is on pace (-0.6kg/week) while main lift strength holds steady at RPE 8.5. Suggestion: Continue current block and schedule nutrition consult for week-8 refeed.'
-   },
-   timeline: [
-    { who: 'Coach · Liêm Lưu', text: { vi: 'Tỷ lệ vai - eo cải thiện rõ nét; giữ nguyên cardio 3 buổi/tuần.', en: 'Shoulder-to-waist ratio improving steadily; keep cardio at 3x/week.' }, time: { vi: '2 ngày trước', en: '2 days ago' } }
-   ]
-  }
- };
-
- function applyTextMap(targetLang) {
-  const walker = document.createTreeWalker(shell, NodeFilter.SHOW_TEXT);
-  const nodes = [];
-  while (walker.nextNode()) nodes.push(walker.currentNode);
-  nodes.forEach(n => {
-   if (!n.parentElement || ['SCRIPT', 'STYLE'].includes(n.parentElement.tagName)) return;
-   const raw = n.__en !== undefined ? n.__en : n.nodeValue;
-   const key = raw.trim();
-   if (!Object.prototype.hasOwnProperty.call(translations, key)) return;
-   if (n.__en === undefined) n.__en = raw;
-   n.nodeValue = targetLang === 'vi' ? raw.replace(key, translations[key]) : raw;
-  });
- }
-
- function updateHeaderTitles() {
-  const pair = copy[lang]?.titles?.[activePage] || copy.vi.titles.overview;
-  const titleEl = document.getElementById('v3-page-title');
-  const subEl = document.getElementById('v3-page-sub');
-  if (titleEl) titleEl.textContent = pair[0];
-  if (subEl) subEl.textContent = pair[1];
- }
-
- function renderExperts() {
-  const wrap = document.getElementById('v3-expert-list');
-  if (!wrap) return;
-  wrap.innerHTML = experts.map(ex => `
-   <article class="v3-card v3-expert">
-    <div class="v3-expert-head">
-     <div class="v3-avatar" style="margin-bottom:0">${ex.initials}</div>
-     <div class="v3-grow">
-      <div class="v3-name" style="font-size:14px">${ex.name}</div>
-      <div class="v3-desc">${ex.role[lang]}</div>
-     </div>
-     <span class="v3-pill ${ex.badgeCls}">${ex.badge[lang]}</span>
-    </div>
-    <p class="v3-desc" style="font-size:11px;line-height:1.55;color:#d4d4d8">${ex.scope[lang]}</p>
-    <div class="v3-tags">${ex.tags[lang].map(tg => `<span>${tg}</span>`).join('')}</div>
-    <div class="v3-expert-actions">
-     <button type="button" class="v3-btn" data-expert-detail="${ex.id}">${lang === 'vi' ? 'Xem phạm vi & quyền dữ liệu' : 'View scope & permissions'}</button>
-     <button type="button" class="v3-btn primary" data-go="collaboration">${lang === 'vi' ? 'Mời vào case' : 'Invite to case'}</button>
-    </div>
-   </article>
-  `).join('');
- }
-
- function renderExpertDetail(expertId) {
-  const box = document.getElementById('v3-profile-detail');
-  const ex = experts.find(x => x.id === expertId);
-  if (!box || !ex) return;
-  selectedExpertId = expertId;
-  box.hidden = false;
-  box.innerHTML = `
-   <div class="v3-section-head" style="margin-bottom:6px">
-    <div>
-     <span class="v3-kicker">${lang === 'vi' ? 'HỒ SƠ VAI TRÒ TRONG HỆ SINH THÁI' : 'ECOSYSTEM ROLE PROFILE'}</span>
-     <h3 style="margin:4px 0 0;font-size:17px">${ex.name} · ${ex.role[lang]}</h3>
-    </div>
-    <button type="button" class="v3-btn" id="v3-close-detail">${lang === 'vi' ? 'Đóng ✕' : 'Close ✕'}</button>
-   </div>
-   <div class="v3-profile-grid">
-    <div class="v3-profile-field">
-     <small>${lang === 'vi' ? 'Phạm vi chuyên môn' : 'Professional scope'}</small>
-     <b>${ex.scope[lang]}</b>
-    </div>
-    <div class="v3-profile-field">
-     <small>${lang === 'vi' ? 'Phạm vi dữ liệu được phép truy cập' : 'Authorized data access'}</small>
-     <b>${ex.dataAccess[lang]}</b>
-    </div>
-    <div class="v3-profile-field">
-     <small>${lang === 'vi' ? 'Trạng thái tiếp nhận' : 'Availability'}</small>
-     <b>${ex.availability[lang]}</b>
-    </div>
-    <div class="v3-profile-field">
-     <small>${lang === 'vi' ? 'Nguyên tắc phối hợp' : 'Governance rule'}</small>
-     <b>${lang === 'vi' ? 'Chỉ hành động khi khách hàng cấp quyền & chuyên gia xác nhận.' : 'Acts only with client permission & human confirmation.'}</b>
-    </div>
-   </div>
-  `;
-  box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
- }
-
- function renderCase(key) {
-  const c = cases[key] || cases.ma;
-  activeCaseKey = key;
-  document.querySelectorAll('#v3-collaboration [data-case]').forEach(btn => {
-   btn.classList.toggle('active', btn.dataset.case === key);
-  });
-  const tEl = document.getElementById('v3-case-title');
-  const mEl = document.getElementById('v3-case-meta');
-  const bEl = document.getElementById('v3-ai-brief');
-  const tlEl = document.getElementById('v3-timeline');
-  const stEl = document.getElementById('v3-approval-state');
-  if (tEl) tEl.textContent = c.title[lang];
-  if (mEl) mEl.textContent = c.meta[lang];
-  if (bEl) bEl.textContent = c.brief[lang];
-  if (stEl) stEl.textContent = lang === 'vi' ? 'Trạng thái: Đang chờ chuyên gia rà soát.' : 'Status: Awaiting professional review.';
-  if (tlEl) {
-   tlEl.innerHTML = c.timeline.map(item => `
-    <div class="v3-feed-item"><b>${item.who}</b>${item.text[lang]}<small>${item.time[lang]}</small></div>
-   `).join('');
-  }
- }
-
- function switchV3Page(page) {
-  if (!pages.includes(page)) return;
-  activePage = page;
-  pages.forEach(p => {
-   document.getElementById('v3-' + p)?.classList.toggle('active', p === page);
-  });
-  shell.querySelectorAll('.v3-nav button[data-page]').forEach(btn => {
-   btn.classList.toggle('active', btn.dataset.page === page);
-  });
-  const detailBox = document.getElementById('v3-profile-detail');
-  if (detailBox && page !== 'network') detailBox.hidden = true;
-  updateHeaderTitles();
-  shell.scrollTo({ top: 0, behavior: 'smooth' });
- }
-
- function setV3Lang(nextLang) {
-  lang = nextLang === 'en' ? 'en' : 'vi';
-  document.getElementById('v3-lang-vi')?.classList.toggle('active', lang === 'vi');
-  document.getElementById('v3-lang-en')?.classList.toggle('active', lang === 'en');
-  applyTextMap(lang);
-  updateHeaderTitles();
-  renderExperts();
-  renderCase(activeCaseKey);
-  if (selectedExpertId && !document.getElementById('v3-profile-detail')?.hidden) {
-   renderExpertDetail(selectedExpertId);
-  }
-  const launcher = document.getElementById('pcm-ecosystem-launcher');
-  if (launcher) launcher.textContent = lang === 'vi' ? '✦ Hệ sinh thái v3.2' : '✦ Ecosystem v3.2';
- }
-
- function openV3Shell() {
-  shell.style.display = 'block';
-  shell.hidden = false;
-  setV3Lang(lang);
- }
-
- function closeV3Shell() {
-  shell.style.display = 'none';
-  shell.hidden = true;
- }
-
- function ensureLauncherButton() {
-  if (document.getElementById('pcm-ecosystem-launcher')) return;
-  const btn = document.createElement('button');
-  btn.type = 'button';
-  btn.id = 'pcm-ecosystem-launcher';
-  btn.textContent = lang === 'vi' ? '✦ Hệ sinh thái v3.2' : '✦ Ecosystem v3.2';
-  btn.addEventListener('click', openV3Shell);
-  document.body.appendChild(btn);
- }
-
- shell.addEventListener('click', (e) => {
-  const navBtn = e.target.closest('[data-page]');
-  if (navBtn) { switchV3Page(navBtn.dataset.page); return; }
-
-  const goBtn = e.target.closest('[data-go]');
-  if (goBtn) { switchV3Page(goBtn.dataset.go); return; }
-
-  const caseBtn = e.target.closest('[data-case]');
-  if (caseBtn) { renderCase(caseBtn.dataset.case); return; }
-
-  const openCaseBtn = e.target.closest('[data-case-open]');
-  if (openCaseBtn) {
-   renderCase(openCaseBtn.dataset.caseOpen);
-   switchV3Page('collaboration');
-   return;
-  }
-
-  const detailBtn = e.target.closest('[data-expert-detail]');
-  if (detailBtn) { renderExpertDetail(detailBtn.dataset.expertDetail); return; }
-
-  if (e.target.id === 'v3-close-detail') {
-   const box = document.getElementById('v3-profile-detail');
-   if (box) box.hidden = true;
-   selectedExpertId = null;
-   return;
-  }
-
-  if (e.target.id === 'v3-lang-vi') { setV3Lang('vi'); return; }
-  if (e.target.id === 'v3-lang-en') { setV3Lang('en'); return; }
-
-  if (e.target.id === 'v3-exit') {
-   closeV3Shell();
-   if (typeof toast === 'function') {
-    toast(lang === 'vi' ? 'Đã đóng bản xem trước v3.2 — bấm nút "✦ Hệ sinh thái v3.2" ở góc dưới để mở lại.' : 'Closed v3.2 preview — click "✦ Ecosystem v3.2" in the corner to reopen.');
-   }
-   return;
-  }
-
-  if (e.target.id === 'v3-invite') {
-   renderExpertDetail('exp-ln');
-   if (typeof toast === 'function') {
-    toast(lang === 'vi' ? 'Mô phỏng mời chuyên gia: Học viên cần xác nhận phạm vi dữ liệu chia sẻ trước khi kết nối.' : 'Specialist invite preview: Client must authorize data sharing scope first.');
-   }
-   return;
-  }
-
-  if (e.target.id === 'v3-add-note') {
-   const note = window.prompt(lang === 'vi' ? 'Nhập ghi chú phối hợp mới cho hồ sơ này:' : 'Enter a new collaboration note for this case:');
-   if (note && note.trim()) {
-    const c = cases[activeCaseKey];
-    c.timeline.unshift({
-     who: lang === 'vi' ? 'Coach · Trần Minh (Ghi chú mới)' : 'Coach · Trần Minh (New note)',
-     text: { vi: note.trim(), en: note.trim() },
-     time: { vi: 'Vừa xong', en: 'Just now' }
-    });
-    renderCase(activeCaseKey);
-   }
-   return;
-  }
-
-  if (e.target.id === 'v3-refresh-brief') {
-   const bEl = document.getElementById('v3-ai-brief');
-   if (bEl) {
-    bEl.textContent = lang === 'vi'
-     ? 'Đã cập nhật ngữ cảnh mới nhất: Tất cả chỉ số tập luyện và dinh dưỡng đã được tổng hợp. Chờ chuyên gia rà soát trước khi thông báo cho học viên.'
-     : 'Context refreshed: Latest workout and nutrition logs summarized. Awaiting human specialist review before notifying the client.';
-   }
-   return;
-  }
-
-  if (e.target.id === 'v3-approve') {
-   const stEl = document.getElementById('v3-approval-state');
-   const step4 = shell.querySelector('#v3-collaboration .v3-steps .v3-step:last-child');
-   if (step4) step4.classList.add('done');
-   if (stEl) {
-    stEl.style.color = '#d4ff00';
-    stEl.textContent = lang === 'vi'
-     ? 'Trạng thái: ✓ Đã được chuyên gia rà soát & xác nhận (Human-approved).'
-     : 'Status: ✓ Reviewed & approved by human professional.';
-   }
-   if (typeof toast === 'function') {
-    toast(lang === 'vi' ? 'Đã xác nhận phê duyệt bởi con người!' : 'Marked as human-reviewed!');
-   }
-  }
- });
-
- ensureLauncherButton();
- setV3Lang(lang);
+  window.switchEcosystemTab=function(tab){
+    document.querySelectorAll('.eco-panel').forEach(el=>el.classList.toggle('hidden',el.id!==`eco-panel-${tab}`));
+    document.querySelectorAll('.eco-tab').forEach(el=>{const active=el.dataset.ecoTab===tab;el.classList.toggle('bg-[#d4ff00]',active);el.classList.toggle('text-black',active);el.classList.toggle('bg-[#18181d]',!active);el.classList.toggle('text-zinc-300',!active);el.classList.toggle('border',!active);el.classList.toggle('border-zinc-800',!active);});
+  };
+  window.toggleEcoExpertDetail=function(id){const el=byId(`eco-detail-${id}`);if(el)el.hidden=!el.hidden;};
+  window.prepareEcoInvite=function(id,context='public'){const workspace=context==='workspace';const select=byId(workspace?'eco-ws-expert-select':'eco-expert-select');if(select)select.value=id;if(!workspace)window.switchEcosystemTab('collaboration');if(typeof window.toast==='function')window.toast(tx('Đã chọn chuyên gia. Kiểm tra phạm vi dữ liệu trước khi mời.','Specialist selected. Review data scope before inviting.'));};
+  window.createDemoExpertInvite=function(context='public'){
+    const ws=context==='workspace';const id=byId(ws?'eco-ws-expert-select':'eco-expert-select')?.value;const coach=(typeof COACH_DIRECTORY !== 'undefined' ? COACH_DIRECTORY : []).find(c=>c.id===id);if(!coach)return;
+    const scopes=[];if(byId(ws?'eco-ws-scope-progress':'eco-scope-progress')?.checked)scopes.push(tx('Tiến độ tập luyện','Training progress'));if(byId(ws?'eco-ws-scope-nutrition':'eco-scope-nutrition')?.checked)scopes.push(tx('Dinh dưỡng','Nutrition'));if(byId(ws?'eco-ws-scope-checkin':'eco-scope-checkin')?.checked)scopes.push(tx('Check-in và phản hồi','Check-ins and feedback'));
+    if(!scopes.length){if(typeof window.toast==='function')window.toast(tx('Chọn ít nhất một phạm vi dữ liệu.','Select at least one data scope.'));return;}
+    demoInvites.unshift({name:coach.name,caseId:byId(ws?'eco-ws-case-select':'eco-case-select')?.value||'demo',scopes});renderInvites();if(typeof window.toast==='function')window.toast(tx('Đã tạo lời mời demo trong phiên hiện tại.','Demo invitation created for this session.'));
+  };
+  function renderInvites(){const targets=[byId('eco-invite-list'),byId('eco-ws-invite-list')].filter(Boolean);if(!targets.length)return;const html=!demoInvites.length?tx('Chưa có lời mời nào.','No invitations yet.'):demoInvites.map(i=>`<div class="rounded-lg border border-zinc-800 bg-[#121216] p-3"><b class="text-white">${safe(i.name)}</b><span class="text-zinc-500 text-xs"> · ${safe(i.caseId)}</span><p class="text-xs text-zinc-400 mt-1">${safe(i.scopes.join(' · '))}</p></div>`).join('');targets.forEach(el=>el.innerHTML=html);}
+  function refreshTranslations(){document.querySelectorAll('#ecosystem-section [data-vi][data-en], #pane-ecosystem [data-vi][data-en], #sub-ecosystem[data-vi][data-en]').forEach(el=>{const lang=(typeof currentLang !== 'undefined' ? currentLang : 'vi');el.innerHTML=el.getAttribute(`data-${lang}`)||el.getAttribute('data-vi');});renderExpertNetwork();}
+  const oldSetLanguage=window.setLanguage;
+  if(typeof oldSetLanguage==='function')window.setLanguage=function(lang){const out=oldSetLanguage.apply(this,arguments);setTimeout(refreshTranslations,0);return out;};
+  const oldSync=window.syncCoachesFromCloud;
+  if(typeof oldSync==='function')window.syncCoachesFromCloud=async function(){const out=await oldSync.apply(this,arguments);renderExpertNetwork();return out;};
+  const oldRender=window.renderCoachMarketplace;
+  if(typeof oldRender==='function')window.renderCoachMarketplace=function(){const out=oldRender.apply(this,arguments);renderExpertNetwork();return out;};
+  document.addEventListener('DOMContentLoaded',()=>{refreshTranslations();});
+  setTimeout(refreshTranslations,300);
 })();
 </script>
+
 </body>
 </html>
