@@ -11,7 +11,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="ProCoachMatch" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black" />
-  <title>ProCoachMatch AI v5.1 — Unified Fitness Coaching Ecosystem</title>
+  <title>ProCoachMatch AI v5.5 — Unified Fitness Coaching Ecosystem</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -51,6 +51,7 @@
   </style>
 </head>
 <body class="min-h-screen antialiased">
+  <div data-vi="BẢN DEMO NHÀ ĐẦU TƯ • Hồ sơ Coach, chứng chỉ và review mẫu; thanh toán, backend AI và phân quyền dữ liệu cần kiểm thử trước vận hành thật." data-en="INVESTOR DEMO • Coach profiles, credentials and reviews are sample data; payments, AI backend and data permissions require testing before real operations." class="w-full bg-amber-500/10 border-b border-amber-500/25 text-amber-200 text-[11px] sm:text-xs px-4 py-2 text-center font-semibold">BẢN DEMO NHÀ ĐẦU TƯ • Hồ sơ Coach, chứng chỉ và review mẫu; thanh toán, backend AI và phân quyền dữ liệu cần kiểm thử trước vận hành thật.</div>
   <div id="toast-banner"></div>
 
   <!-- ===================================================================== -->
@@ -106,8 +107,8 @@
         <div class="flex flex-wrap gap-3 pt-1 text-xs">
           <button type="button" id="hero-cta-find" onclick="scrollToSection('coach-directory-section')" class="px-5 py-2.5 rounded-xl btn-volt cursor-pointer">Tìm Coach phù hợp ngay</button>
           <button type="button" id="hero-cta-coach" onclick="openAuthModal('signup', 'coach')" class="px-5 py-2.5 rounded-xl bg-[#18181d] hover:bg-zinc-800 border border-zinc-700 text-white font-bold cursor-pointer">Đăng ký làm Coach</button>
-          <button type="button" onclick="openDemoWorkspace()" class="px-5 py-2.5 rounded-xl bg-[#18181d] hover:bg-zinc-800 border border-[#d4ff00]/50 text-[#d4ff00] font-bold cursor-pointer">Try Client Demo</button>
-          <button type="button" onclick="openDemoCoachWorkspace()" class="px-5 py-2.5 rounded-xl bg-[#d4ff00] hover:opacity-90 text-black font-bold cursor-pointer">Try Coach Demo</button>
+          <button type="button" onclick="openDemoWorkspace()" class="px-5 py-2.5 rounded-xl bg-[#18181d] hover:bg-zinc-800 border border-[#d4ff00]/50 text-[#d4ff00] font-bold cursor-pointer" data-vi="Trải nghiệm Học viên Demo" data-en="Try Client Demo">Trải nghiệm Học viên Demo</button>
+          <button type="button" onclick="openDemoCoachWorkspace()" class="px-5 py-2.5 rounded-xl bg-[#d4ff00] hover:opacity-90 text-black font-bold cursor-pointer" data-vi="Trải nghiệm Coach Demo" data-en="Try Coach Demo">Trải nghiệm Coach Demo</button>
         </div>
       </section>
 
@@ -175,7 +176,17 @@
             <input id="intake-injury" type="text" value="Không có" class="w-full input-box rounded-lg px-3 py-2 text-white" />
           </div>
         </div>
-        <div id="client-assessment" class="mt-5 space-y-4 border-t border-zinc-800 pt-5">
+        <details id="client-assessment-accordion" class="mt-4 rounded-xl border border-zinc-800 bg-[#0d0d11] overflow-hidden group">
+          <summary class="flex flex-wrap items-center justify-between gap-2 px-4 py-3 cursor-pointer select-none hover:bg-[#14151b] transition list-none">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2 py-0.5 rounded bg-[#d4ff00]/15 text-[#d4ff00] text-[10px] font-extrabold uppercase">SMART MATCHING 7 CHIỀU</span>
+              <span class="text-xs sm:text-sm font-bold text-white" data-vi="Mở rộng đánh giá thể trạng &amp; lối sống (BMI / BMR / TDEE)" data-en="Expand Body &amp; Lifestyle Assessment (BMI / BMR / TDEE)">Mở rộng đánh giá thể trạng &amp; lối sống (BMI / BMR / TDEE)</span>
+            </div>
+            <span class="text-[11px] font-bold text-[#d4ff00] group-open:hidden" data-vi="Mở biểu mẫu ▼" data-en="Expand form ▼">Mở biểu mẫu ▼</span>
+            <span class="text-[11px] font-bold text-zinc-400 hidden group-open:inline" data-vi="Thu gọn ▲" data-en="Collapse ▲">Thu gọn ▲</span>
+          </summary>
+          <div class="px-4 pb-4">
+<div id="client-assessment" class="mt-2 space-y-4 border-t border-zinc-800 pt-4">
   <div class="flex flex-wrap items-start justify-between gap-3">
     <div><span class="text-[11px] uppercase tracking-wider font-extrabold text-[#d4ff00]">CLIENT FITNESS PROFILE</span><h3 class="text-lg font-extrabold text-white mt-1" data-vi="Đánh giá thể trạng & lối sống" data-en="Body & lifestyle assessment">Đánh giá thể trạng & lối sống</h3><p class="text-xs text-zinc-400 mt-1 max-w-2xl" data-vi="Thông tin này giúp ước tính nhu cầu năng lượng và tìm Coach phù hợp với lịch sống thực tế của bạn." data-en="This helps estimate energy needs and match you with a Coach who fits your real-life routine.">Thông tin này giúp ước tính nhu cầu năng lượng và tìm Coach phù hợp với lịch sống thực tế của bạn.</p></div>
     <span class="text-[10px] px-2 py-1 rounded-full bg-[#d4ff00]/10 border border-[#d4ff00]/30 text-[#d4ff00]" data-vi="Có thể cập nhật bất cứ lúc nào" data-en="You can update this anytime">Có thể cập nhật bất cứ lúc nào</span>
@@ -220,6 +231,8 @@
   <label class="flex items-start gap-2 text-[11px] text-zinc-400 leading-relaxed"><input id="client-share-consent" type="checkbox" class="mt-0.5 accent-[#d4ff00]"><span data-vi="Tôi đồng ý dùng thông tin lối sống và ăn uống để cá nhân hóa thứ tự gợi ý Coach. Bản demo chỉ lưu trên thiết bị này, chưa gửi dữ liệu trực tiếp cho Coach." data-en="I agree to use my lifestyle and eating information to personalize Coach ranking. This demo stores it on this device only and does not send it directly to a Coach.">Tôi đồng ý dùng thông tin lối sống và ăn uống để cá nhân hóa thứ tự gợi ý Coach. Bản demo chỉ lưu trên thiết bị này, chưa gửi dữ liệu trực tiếp cho Coach.</span></label>
   <div class="flex flex-wrap items-center gap-2"><button type="button" onclick="saveClientAssessment(true)" class="btn-volt rounded-lg px-4 py-2.5 text-sm font-extrabold" data-vi="Lưu hồ sơ & cập nhật Coach phù hợp" data-en="Save profile & refresh Coach matches">Lưu hồ sơ & cập nhật Coach phù hợp</button><button type="button" onclick="clearClientAssessment()" class="rounded-lg border border-zinc-700 px-3 py-2.5 text-xs font-bold text-zinc-300" data-vi="Xóa thông tin đã nhập" data-en="Clear entered data">Xóa thông tin đã nhập</button><span id="client-profile-save-status" class="text-[11px] text-zinc-500" aria-live="polite">Dữ liệu được lưu trên thiết bị này trong bản demo.</span></div>
 </div>
+          </div>
+        </details>
 <div id="beginner-funnel-banner" class="hidden rounded-xl p-4 bg-gradient-to-r from-[#d4ff00]/10 via-[#18181d] to-[#121216] border border-[#d4ff00]/40 flex flex-wrap items-center justify-between gap-3 text-xs">
           <div class="space-y-1 max-w-2xl">
             <span class="px-2 py-0.5 rounded bg-[#d4ff00]/20 text-[#d4ff00] text-[10px] font-bold uppercase">Gợi ý lộ trình cho người mới bắt đầu</span>
@@ -241,7 +254,7 @@
               <span id="match-step" class="text-[11px] font-bold uppercase text-[#d4ff00]">Bước 2 • Huy hiệu chứng chỉ & Điểm tương thích</span>
               <span id="match-sample-badge" class="px-2 py-0.5 rounded bg-zinc-800 text-zinc-300 text-[10px] font-semibold">Hồ sơ Coach mẫu để minh họa</span>
             </div>
-            <h2 id="match-heading" class="font-display text-3xl font-extrabold uppercase text-white mt-0.5">6 Coach đề xuất cho bạn</h2>
+            <h2 id="match-heading" class="font-display text-3xl font-extrabold uppercase text-white mt-0.5">10 Coach &amp; Chuyên gia đề xuất</h2>
           </div>
           <div class="flex flex-wrap gap-2 text-xs">
             <button type="button" onclick="openCertVerifyModal()" class="px-3.5 py-2 rounded-lg bg-[#18181d] hover:bg-zinc-800 border border-zinc-700 text-zinc-200 font-semibold cursor-pointer">
@@ -278,7 +291,7 @@
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
             <div class="rounded-xl bg-[#0a0a0c] border border-zinc-800 p-3"><div class="text-xs text-zinc-400" data-vi="HLV trong danh mục" data-en="Coaches in directory">HLV trong danh mục</div><div id="eco-stat-coaches" class="font-display text-3xl text-white font-extrabold">—</div></div>
             <div class="rounded-xl bg-[#0a0a0c] border border-zinc-800 p-3"><div class="text-xs text-zinc-400" data-vi="Hồ sơ có ảnh" data-en="Profiles with photos">Hồ sơ có ảnh</div><div id="eco-stat-photos" class="font-display text-3xl text-white font-extrabold">—</div></div>
-            <div class="rounded-xl bg-[#0a0a0c] border border-zinc-800 p-3"><div class="text-xs text-zinc-400" data-vi="Chứng chỉ đã xác minh" data-en="Verified credentials">Chứng chỉ đã xác minh</div><div id="eco-stat-verified" class="font-display text-3xl text-white font-extrabold">—</div></div>
+            <div class="rounded-xl bg-[#0a0a0c] border border-zinc-800 p-3"><div class="text-xs text-zinc-400" data-vi="Hồ sơ mẫu" data-en="Demo profiles">Hồ sơ mẫu</div><div id="eco-stat-verified" class="font-display text-3xl text-white font-extrabold">—</div></div>
           </div>
         </div>
 
@@ -302,84 +315,36 @@
             <div><h3 class="text-xl font-extrabold text-white" data-vi="Phối hợp quanh một hồ sơ khách hàng" data-en="Coordinate around one client">Phối hợp quanh một hồ sơ khách hàng</h3><p class="text-sm text-zinc-400 mt-1" data-vi="HLV điều phối có thể mời chuyên gia tham gia theo phạm vi dữ liệu được khách hàng cho phép." data-en="The lead coach can invite specialists within the data scope authorized by the client.">HLV điều phối có thể mời chuyên gia tham gia theo phạm vi dữ liệu được khách hàng cho phép.</p></div>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
               <div class="rounded-xl bg-[#0a0a0c] border border-zinc-800 p-4"><div class="text-xs text-zinc-500 mb-1" data-vi="Quy trình" data-en="Workflow">Quy trình</div><ol class="text-sm text-zinc-300 space-y-2 list-decimal pl-5"><li data-vi="Khách hàng cấp quyền chia sẻ dữ liệu" data-en="Client grants data-sharing permission">Khách hàng cấp quyền chia sẻ dữ liệu</li><li data-vi="HLV điều phối xác định mục tiêu phối hợp" data-en="Lead coach defines the collaboration goal">HLV điều phối xác định mục tiêu phối hợp</li><li data-vi="Chuyên gia được mời xem đúng phạm vi" data-en="Invited specialist sees only the approved scope">Chuyên gia được mời xem đúng phạm vi</li><li data-vi="Con người rà soát và thống nhất điều chỉnh" data-en="People review and agree on adjustments">Con người rà soát và thống nhất điều chỉnh</li></ol></div>
-              <div class="rounded-xl bg-[#0a0a0c] border border-zinc-800 p-4 space-y-3"><div class="text-xs text-zinc-500" data-vi="Tạo lời mời demo" data-en="Create a demo invitation">Tạo lời mời demo</div><label class="block text-xs text-zinc-300" for="eco-case-select" data-vi="Hồ sơ khách hàng" data-en="Client case">Hồ sơ khách hàng</label><select id="eco-case-select" class="input-box w-full rounded-lg px-3 py-3 text-white"><option value="minh-anh">Minh Anh · Demo case</option><option value="quang-huy">Quang Huy · Demo case</option><option value="hoang-nam">Hoàng Nam · Demo case</option></select><label class="block text-xs text-zinc-300" for="eco-expert-select" data-vi="Chuyên gia được mời" data-en="Invite specialist">Chuyên gia được mời</label><select id="eco-expert-select" class="input-box w-full rounded-lg px-3 py-3 text-white"></select><div class="space-y-2 text-xs text-zinc-300"><label class="flex gap-2 items-center"><input type="checkbox" checked id="eco-scope-progress" class="accent-[#d4ff00]"/><span data-vi="Tiến độ tập luyện" data-en="Training progress">Tiến độ tập luyện</span></label><label class="flex gap-2 items-center"><input type="checkbox" id="eco-scope-nutrition" class="accent-[#d4ff00]"/><span data-vi="Dinh dưỡng" data-en="Nutrition">Dinh dưỡng</span></label><label class="flex gap-2 items-center"><input type="checkbox" id="eco-scope-checkin" class="accent-[#d4ff00]"/><span data-vi="Check-in và phản hồi" data-en="Check-ins and feedback">Check-in và phản hồi</span></label></div><button type="button" onclick="createDemoExpertInvite()" class="w-full py-3 rounded-lg btn-volt font-extrabold" data-vi="Mời vào case" data-en="Invite to case">Mời vào case</button></div>
+              <div class="rounded-xl bg-[#0a0a0c] border border-zinc-800 p-4 space-y-3"><div class="text-xs text-zinc-500" data-vi="Gửi lời mời phối hợp chuyên gia" data-en="Invite a specialist to collaborate">Gửi lời mời phối hợp chuyên gia</div><label class="block text-xs text-zinc-300" for="eco-case-select" data-vi="Hồ sơ khách hàng" data-en="Client case">Hồ sơ khách hàng</label><select id="eco-case-select" class="input-box w-full rounded-lg px-3 py-3 text-white"><option value="minh-anh">Minh Anh · Demo case</option><option value="quang-huy">Quang Huy · Demo case</option><option value="hoang-nam">Hoàng Nam · Demo case</option></select><label class="block text-xs text-zinc-300" for="eco-expert-select" data-vi="Chuyên gia được mời" data-en="Invite specialist">Chuyên gia được mời</label><select id="eco-expert-select" class="input-box w-full rounded-lg px-3 py-3 text-white"></select><div class="space-y-2 text-xs text-zinc-300"><label class="flex gap-2 items-center"><input type="checkbox" checked id="eco-scope-progress" class="accent-[#d4ff00]"/><span data-vi="Tiến độ tập luyện" data-en="Training progress">Tiến độ tập luyện</span></label><label class="flex gap-2 items-center"><input type="checkbox" id="eco-scope-nutrition" class="accent-[#d4ff00]"/><span data-vi="Dinh dưỡng" data-en="Nutrition">Dinh dưỡng</span></label><label class="flex gap-2 items-center"><input type="checkbox" id="eco-scope-checkin" class="accent-[#d4ff00]"/><span data-vi="Check-in và phản hồi" data-en="Check-ins and feedback">Check-in và phản hồi</span></label></div><button type="button" onclick="createDemoExpertInvite()" class="w-full py-3 rounded-lg btn-volt font-extrabold" data-vi="Mời vào case" data-en="Invite to case">Mời vào case</button></div>
             </div>
-            <div class="rounded-xl bg-[#0a0a0c] border border-zinc-800 p-4"><div class="flex items-center justify-between gap-2"><b class="text-sm text-white" data-vi="Lời mời trong phiên demo" data-en="Invitations in this demo session">Lời mời trong phiên demo</b><span class="text-[10px] text-zinc-500" data-vi="Chỉ lưu trong phiên hiện tại" data-en="Session-only demo data">Chỉ lưu trong phiên hiện tại</span></div><div id="eco-invite-list" class="mt-3 space-y-2 text-sm text-zinc-300"><span class="text-zinc-500" data-vi="Chưa có lời mời nào." data-en="No invitations yet.">Chưa có lời mời nào.</span></div></div>
+            <div class="rounded-xl bg-[#0a0a0c] border border-zinc-800 p-4"><div class="flex items-center justify-between gap-2"><b class="text-sm text-white" data-vi="Danh sách phối hợp &amp; Nhật ký kiểm soát (Audit Log)" data-en="Active Collaborations &amp; Audit Log">Danh sách phối hợp &amp; Nhật ký kiểm soát (Audit Log)</b><span class="text-[10px] text-zinc-500" data-vi="Lưu bền vững &amp; phân quyền theo phạm vi" data-en="Persisted with scoped permissions">Lưu bền vững &amp; phân quyền theo phạm vi</span></div><div id="eco-invite-list" class="mt-3 space-y-2 text-sm text-zinc-300"><span class="text-zinc-500" data-vi="Chưa có lời mời nào." data-en="No invitations yet.">Chưa có lời mời nào.</span></div></div>
           </div>
         </div>
 
         <div id="eco-panel-intelligence" class="eco-panel hidden space-y-4">
           <div class="panel rounded-2xl p-5 md:p-6 space-y-4">
             <div><p class="text-[11px] uppercase tracking-[.16em] text-[#d4ff00] font-bold">HUMAN-IN-THE-LOOP</p><h3 class="text-xl font-extrabold text-white mt-1" data-vi="AI hỗ trợ. Chuyên gia quyết định." data-en="AI assists. Experts decide.">AI hỗ trợ. Chuyên gia quyết định.</h3><p class="text-sm text-zinc-400 mt-1 max-w-3xl" data-vi="AI có thể tổng hợp dữ liệu được cấp quyền, phát hiện điểm cần chú ý và soạn bản nháp. HLV và chuyên gia chịu trách nhiệm rà soát, chỉnh sửa và phê duyệt trước khi gửi cho khách hàng." data-en="AI can summarize authorized data, surface items for attention and draft recommendations. Coaches and specialists review, edit and approve before anything reaches the client.">AI có thể tổng hợp dữ liệu được cấp quyền, phát hiện điểm cần chú ý và soạn bản nháp. HLV và chuyên gia chịu trách nhiệm rà soát, chỉnh sửa và phê duyệt trước khi gửi cho khách hàng.</p></div>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-3"><div class="rounded-xl bg-[#0a0a0c] border border-zinc-800 p-4"><span class="text-[#d4ff00] text-lg">01</span><b class="block text-white mt-2" data-vi="Tổng hợp" data-en="Synthesize">Tổng hợp</b><p class="text-xs text-zinc-400 mt-1" data-vi="Tóm tắt check-in, lịch tập và dữ liệu được chia sẻ." data-en="Summarize check-ins, training and shared data.">Tóm tắt check-in, lịch tập và dữ liệu được chia sẻ.</p></div><div class="rounded-xl bg-[#0a0a0c] border border-zinc-800 p-4"><span class="text-[#d4ff00] text-lg">02</span><b class="block text-white mt-2" data-vi="Đề xuất" data-en="Suggest">Đề xuất</b><p class="text-xs text-zinc-400 mt-1" data-vi="Soạn phương án để chuyên gia xem xét." data-en="Draft options for expert review.">Soạn phương án để chuyên gia xem xét.</p></div><div class="rounded-xl bg-[#0a0a0c] border border-zinc-800 p-4"><span class="text-[#d4ff00] text-lg">03</span><b class="block text-white mt-2" data-vi="Phê duyệt" data-en="Approve">Phê duyệt</b><p class="text-xs text-zinc-400 mt-1" data-vi="Chỉ gửi điều chỉnh sau khi con người đồng ý." data-en="Only publish changes after human approval.">Chỉ gửi điều chỉnh sau human approval.</p></div></div>
-            <div class="rounded-xl border border-[#d4ff00]/30 bg-[#d4ff00]/5 p-4 text-xs text-zinc-300" data-vi="Trạng thái prototype: khu vực này mô tả quy trình AI dự kiến. Không hiển thị kết quả AI giả hoặc tự nhận đã kết nối mô hình khi backend chưa được xác nhận." data-en="Prototype status: this area describes the intended AI workflow. It does not fabricate AI outputs or claim a model connection before the backend is verified.">Trạng thái prototype: khu vực này mô tả quy trình AI dự kiến. Không hiển thị kết quả AI giả hoặc tự nhận đã kết nối mô hình khi backend chưa được xác nhận.</div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3"><div class="rounded-xl bg-[#0a0a0c] border border-zinc-800 p-4"><span class="text-[#d4ff00] text-lg">01</span><b class="block text-white mt-2" data-vi="Tổng hợp" data-en="Synthesize">Tổng hợp</b><p class="text-xs text-zinc-400 mt-1" data-vi="Tóm tắt check-in, lịch tập và dữ liệu được chia sẻ." data-en="Summarize check-ins, training and shared data.">Tóm tắt check-in, lịch tập và dữ liệu được chia sẻ.</p></div><div class="rounded-xl bg-[#0a0a0c] border border-zinc-800 p-4"><span class="text-[#d4ff00] text-lg">02</span><b class="block text-white mt-2" data-vi="Đề xuất" data-en="Suggest">Đề xuất</b><p class="text-xs text-zinc-400 mt-1" data-vi="Soạn phương án để chuyên gia xem xét." data-en="Draft options for expert review.">Soạn phương án để chuyên gia xem xét.</p></div><div class="rounded-xl bg-[#0a0a0c] border border-zinc-800 p-4"><span class="text-[#d4ff00] text-lg">03</span><b class="block text-white mt-2" data-vi="Phê duyệt" data-en="Approve">Phê duyệt</b><p class="text-xs text-zinc-400 mt-1" data-vi="Chỉ gửi điều chỉnh sau khi con người đồng ý." data-en="Only publish changes after human approval.">Chỉ gửi điều chỉnh sau khi chuyên gia phê duyệt.</p></div></div>
+            <div class="rounded-xl border border-[#d4ff00]/30 bg-[#d4ff00]/5 p-4 text-xs text-zinc-300" data-vi="Minh bạch trạng thái AI: Hệ thống phân định rõ 3 cấp độ bên dưới — Live AI (/api/ai có dự phòng offline), Demo AI (logic cục bộ) và Planned (lộ trình). Mọi đề xuất chuyên môn luôn cần con người rà soát và phê duyệt." data-en="AI Status Transparency: Features are clearly labeled below across Live AI (/api/ai with offline fallback), Demo AI (local logic), and Planned (roadmap). Humans always review and approve professional recommendations.">Minh bạch trạng thái AI: Hệ thống phân định rõ 3 cấp độ bên dưới — Live AI (/api/ai có dự phòng offline), Demo AI (logic cục bộ) và Planned (lộ trình). Mọi đề xuất chuyên môn luôn cần con người rà soát và phê duyệt.</div>
           </div>
         </div>
       </section>
 
-      <!-- PRICING -->
-      <section id="pricing-section" class="space-y-4 pt-2">
-        <div>
-          <h2 id="pricing-heading" class="font-display text-3xl font-extrabold uppercase text-white">Bảng giá & Cơ chế phí minh bạch</h2>
-          <p id="pricing-sub" class="text-xs text-zinc-400 mt-0.5">Ghi rõ bên thanh toán, phí kết nối 15% tháng đầu của Coach và gói công cụ vận hành cho Coach.</p>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 text-xs">
-          <div class="panel rounded-2xl p-5 space-y-4">
-            <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
-              <div>
-                <span id="price-client-badge" class="px-2.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 font-bold uppercase text-[10px]">HỌC VIÊN THANH TOÁN</span>
-                <h3 id="price-client-title" class="text-base font-bold text-white mt-1">Các gói dành cho Học viên</h3>
-              </div>
-              <span id="price-trial-tag" class="text-[11px] text-zinc-400">Có tuần tập thử</span>
-            </div>
-
-            <div class="p-3.5 rounded-xl bg-[#0a0a0c] border border-[#d4ff00]/40 space-y-1">
-              <div class="flex items-center justify-between">
-                <strong id="pkg-trial-name" class="text-white text-sm">Tuần tập thử 1-1 (7 ngày)</strong>
-                <span class="font-display text-xl font-extrabold text-[#d4ff00]">299.000đ</span>
-              </div>
-              <p id="pkg-trial-desc" class="text-zinc-400 leading-relaxed">Học viên trả 299.000đ để trải nghiệm giáo án, chat 1-1 và 1 phiên rà form/thực đơn với Coach trước khi đăng ký gói tháng.</p>
-              <button type="button" id="pkg-trial-link" onclick="openLegalModal('refund')" class="text-[11px] text-[#d4ff00] hover:underline font-semibold cursor-pointer">Xem điều kiện hoàn tiền tuần tập thử 299.000đ →</button>
-            </div>
-
-            <div class="p-3.5 rounded-xl bg-[#0a0a0c] border border-zinc-800 space-y-1">
-              <div class="flex items-center justify-between">
-                <strong id="pkg-monthly-name" class="text-white text-sm">Gói đồng hành 1-1 theo tháng</strong>
-                <span class="font-display text-xl font-extrabold text-white">1.5M – 3.8Mđ / mo</span>
-              </div>
-              <p id="pkg-monthly-desc" class="text-zinc-400 leading-relaxed">Học viên đóng đúng mức học phí niêm yết của Coach qua nền tảng. Khoản 15% phí kết nối tháng đầu được khấu trừ từ phần nhận về của Coach ở tháng đầu tiên (không cộng thêm phụ phí ẩn vào học phí của học viên); từ tháng thứ 2, hoa hồng giao dịch cho Coach là 0%.</p>
-            </div>
-
-            <div class="p-3.5 rounded-xl bg-[#0a0a0c] border border-zinc-800 space-y-1">
-              <div class="flex items-center justify-between">
-                <strong id="pkg-self-name" class="text-white text-sm">Tự tập nâng cao (Ghi Set + Đổi món)</strong>
-                <span class="font-display text-xl font-extrabold text-zinc-200">89.000đ / mo</span>
-              </div>
-              <p id="pkg-self-desc" class="text-zinc-400 leading-relaxed">Học viên trả 89.000đ/tháng để tự ghi từng set tạ, xem biểu đồ PR, tạo danh sách đi chợ và dùng 30 lượt hỗ trợ nháp/tháng.</p>
-            </div>
+      <!-- PRICING / PACKAGES v5.3 -->
+      <section id="pricing-section" class="space-y-5 pt-2">
+        <div class="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <span id="pricing-eyebrow" class="text-[11px] font-bold uppercase tracking-wider text-[#d4ff00]">GÓI DỊCH VỤ & CƠ CHẾ PHÍ MINH BẠCH</span>
+            <h2 id="pricing-heading" class="font-display text-3xl md:text-4xl font-extrabold uppercase text-white mt-0.5">Bảng giá & Gói chủ lực ProCoachMatch AI</h2>
+            <p id="pricing-sub" class="text-xs text-zinc-400 mt-1 max-w-2xl">Thiết kế cho cả hai phía: Học viên bắt đầu không rủi ro với tuần tập thử 299.000đ; Coach giữ 100% học phí từ tháng thứ 2 với gói chủ lực Coach OS Pro.</p>
           </div>
-
-          <div class="panel rounded-2xl p-5 space-y-4 border-[#d4ff00]/40">
-            <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
-              <div>
-                <span id="price-coach-badge" class="px-2.5 py-0.5 rounded bg-[#d4ff00]/15 text-[#d4ff00] font-bold uppercase text-[10px]">COACH SỬ DỤNG & THANH TOÁN</span>
-                <h3 id="price-coach-title" class="text-base font-bold text-white mt-1">Cơ chế thu nhập & Gói phần mềm của Coach</h3>
-              </div>
-              <span id="price-coach-tag" class="text-[11px] text-[#d4ff00]">15% tháng đầu • 0% từ tháng 2</span>
-            </div>
-
-            <div class="p-4 rounded-xl bg-[#0a0a0c] border border-zinc-800 space-y-2.5">
-              <div class="flex items-center justify-between">
-                <strong class="text-white text-sm">Coach OS Pro SaaS</strong>
-                <span class="font-display text-2xl font-extrabold text-[#d4ff00]">299.000đ / mo</span>
-              </div>
-              <p id="pkg-coach-desc" class="text-zinc-300 leading-relaxed">
-                <strong>Rõ ràng về 15% và 299.000đ:</strong> Trong tháng đầu tiên ghép đôi học viên mới, Coach chịu <strong>15% phí kết nối</strong> trên học phí 1-1 tháng đầu. Từ tháng thứ 2 trở đi, Coach giữ <strong>100% học phí (0% hoa hồng giao dịch)</strong> và trả cố định <strong>299.000đ/tháng</strong> để vận hành toàn bộ học viên trên hệ thống (150 lượt hỗ trợ nháp/tháng).
-              </p>
-            </div>
+          <div class="flex flex-wrap gap-1.5 bg-[#0a0a0c] p-1 rounded-xl border border-zinc-800 text-xs font-bold" role="tablist" aria-label="Pricing tabs">
+            <button type="button" id="pkg-tab-coach" onclick="switchPricingTab('coach')" class="px-3.5 py-2 rounded-lg bg-[#d4ff00] text-black cursor-pointer">⚡ Gói Coach (Chủ lực)</button>
+            <button type="button" id="pkg-tab-client" onclick="switchPricingTab('client')" class="px-3.5 py-2 rounded-lg text-zinc-300 hover:text-white cursor-pointer">🏋️ Gói Học viên</button>
+            <button type="button" id="pkg-tab-compare" onclick="switchPricingTab('compare')" class="px-3.5 py-2 rounded-lg text-zinc-300 hover:text-white cursor-pointer">🛡️ So sánh & Bảo vệ</button>
           </div>
         </div>
+        <div id="pricing-dynamic-root"></div>
       </section>
     </main>
 
@@ -643,7 +608,7 @@
     <div class="max-w-lg w-full panel rounded-2xl p-6 space-y-4 text-xs max-h-[88vh] overflow-y-auto border-[#d4ff00]/40">
       <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
         <div>
-          <span id="upd-badge" class="px-2 py-0.5 rounded bg-[#d4ff00]/15 text-[#d4ff00] text-[10px] font-bold uppercase">PHIÊN BẢN v2.3 • MỚI CẬP NHẬT</span>
+          <span id="upd-badge" class="px-2 py-0.5 rounded bg-[#d4ff00]/15 text-[#d4ff00] text-[10px] font-bold uppercase">PHIÊN BẢN v5.5 • MỚI CẬP NHẬT</span>
           <h3 id="upd-title" class="text-base font-bold text-white mt-1">Tính năng mới trên ProCoachMatch AI</h3>
         </div>
         <button type="button" onclick="dismissAppUpdateModal()" class="text-zinc-400 hover:text-white text-lg px-1 cursor-pointer">×</button>
@@ -838,19 +803,22 @@
   <script>
     const SUPABASE_URL = "https://sieowidqinpoqjujabcc.supabase.co";
     const SUPABASE_KEY = "sb_publishable_UYdrLacVC8JQ4zqkdq_wAA_KN1KlPPQ";
+    // Investor/demo build: seeded coach profiles, credentials and reviews are illustrative until independently verified.
+    window.PCM_DEMO_MODE = true;
     const COACH_BUCKET = "coach-assets";
     const CERT_BUCKET = "coach-credentials"; // PRIVATE bucket
     const CERT_LOG_TABLE = "cert_reviews";
     const COACH_TABLE = "coach_directory";
     const MUSCLE_GROUPS = ["NGỰC (v1)", "NGỰC (v2)", "LƯNG", "VAI", "TAY", "BỤNG", "ĐÙI TRƯỚC", "ĐÙI SAU", "CARDIO"];
         window.PCM_RELEASE = {
-      version: "5.0.0",
+      version: "5.5.0",
       codename: "Unified Core",
-      releaseDate: "2026-12-07",
+      releaseDate: "2026-12-08",
       aiTiers: {
-        live: ["Vietnamese Meal Swap", "Meal Photo Scan", "Weekly Check-in Summary", "Coach AI Draft Studio"],
+        apiIntegration: ["Vietnamese Meal Swap", "Meal Photo Scan", "Weekly Check-in Summary", "Coach AI Draft Studio"],
         demo: ["Home Smart Tip", "Equivalent Exercise Swap"],
-        planned: ["Multi-Expert Case Synthesis"]
+        planned: ["Multi-Expert Case Synthesis"],
+        runtimeVerified: false
       }
     };
     const COACH_STORAGE_KEY = "procoachmatch_coaches_v5_0";
@@ -938,7 +906,7 @@
         navPricing: "Pricing & Fees",
         navCert: "Credential Review",
         navAuth: "Log In / Sign Up",
-        heroPill: "Verified Credentials • 299,000đ Trial Week • Set-by-Set Logging • Retention Alerts",
+        heroPill: "Credential Review • 299,000đ Trial Week • Set-by-Set Logging • Retention Alerts",
         heroTitle: 'Match with the right Coach, <span class="text-[#d4ff00]">trial week</span> & set-by-set tracking',
         heroDesc: "Compare coaches side by side with verified credentials, tier specialization, response speed, and open slots. Start with a 7-day trial week before committing monthly, then log every set, weekly check-in, and meal in one 1-1 workspace.",
         heroCtaFind: "Find Your Coach Now",
@@ -1666,6 +1634,7 @@
     }
 
     function getCertBadgeHtml(status) {
+      if (window.PCM_DEMO_MODE) return `<span class="px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30 text-[10px] font-bold">${currentLang === "en" ? "DEMO • NOT VERIFIED" : "HỒ SƠ MẪU • CHƯA XÁC MINH"}</span>`;
       if (status === "verified") return `<span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[10px] font-bold">${t("badgeVerified")}</span>`;
       if (status === "review") return `<span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/40 text-[10px] font-bold">${t("badgeReview")}</span>`;
       return `<span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 text-[10px] font-bold">${t("badgePending")}</span>`;
@@ -1994,7 +1963,7 @@
 
 
     const APP_VERSION = window.PCM_RELEASE.version;
-    const APP_SEEN_VERSION_KEY = "procoachmatch_seen_version_v5";
+    const APP_SEEN_VERSION_KEY = "procoachmatch_seen_version_v5_4";
     let autoSaveTimer = null;
     let swRegistration = null;
 
@@ -2092,11 +2061,11 @@
       document.getElementById("upd-btn-reload").textContent = vi ? "Tải lại bản mới nhất" : "Reload Latest App";
       document.getElementById("upd-btn-ok").textContent = vi ? "Đã hiểu" : "Got it";
       const items = vi ? [
-        "1. Unified Core v5.0.0: Hợp nhất phiên bản toàn hệ thống, mở rộng danh mục lên 10 Coach & Chuyên gia phủ kín mọi nhu cầu tập luyện, dinh dưỡng và phục hồi.",
+        "1. Unified Core v5.5.0: Hợp nhất phiên bản, thu gọn form đánh giá thể trạng thành Accordion gọn mắt, Việt hóa đồng bộ và mở rộng lên 10 Coach & Chuyên gia.",
         "2. Smart Matching 2.0 (7 nhóm trọng số): Chấm điểm tương thích đa chiều từ Mục tiêu (25%), Kinh nghiệm (15%), Lối sống/Giấc ngủ/Ca làm (20%), Dinh dưỡng/Nấu ăn/Dị ứng (15%), Phong cách Coach (10%), Lịch & Khu vực (10%) và Ngân sách (5%).",
         "3. Client Intelligence 2.0 & Consent Sync: Sửa lỗi đồng bộ quyền chia sẻ dữ liệu (shareConsent) trên thiết bị và tài khoản đăng nhập.",
         "4. Expert Collaboration thật (6 bước + Audit Log): Quy trình mời chuyên gia theo phạm vi dữ liệu được Client cấp quyền, hỗ trợ Chấp nhận / Từ chối, Thu hồi quyền và lưu lịch sử kiểm soát.",
-        "5. AI Orchestration minh bạch: Phân định rõ 3 cấp độ Live AI, Demo AI và Planned — luôn giữ nguyên tắc con người duyệt quyết định chuyên môn."
+        "5. AI Orchestration minh bạch: Tách API Integration (chưa xác minh runtime), Demo Logic và Planned — luôn giữ nguyên tắc con người duyệt quyết định chuyên môn."
       ] : [
         "1. Live Coach Profile & Pricing Editor: Logged-in coaches can edit monthly tuition, open slots, response time, achievements, and bio directly from their card and sync to Cloud.",
         "2. Weekly Check-ins & Supplement Tracker: Track weight, waist, energy score, progress photos, and daily supplement checklists inside the 1-1 workspace.",
@@ -3441,7 +3410,7 @@
     const studio = document.getElementById("pc-coach-tools");
     if (!studio) return;
     const p = studio.querySelector("p.text-zinc-400");
-    if (p) p.textContent = "Kết nối trực tiếp /api/ai (Gemini) theo Style Imprint của Coach — có dự phòng cục bộ khi chạy offline. Coach luôn duyệt trước khi gửi học viên (Human-in-the-loop).";
+    if (p) p.textContent = "Tích hợp gọi endpoint /api/ai theo Style Imprint của Coach; trạng thái Gemini phụ thuộc backend và API key trên môi trường triển khai. Coach cần duyệt trước khi gửi học viên (Human-in-the-loop).";
   }
 
   const _localFallbackDraft = window.generateCoachDraft;
@@ -4296,7 +4265,7 @@
                             <span class="text-[10px] text-zinc-500 hidden sm:inline">ⓘ</span>
                           </div>
                           <span class="block text-[11px] font-semibold ${c.certStatus === "verified" ? "text-emerald-400" : "text-amber-400"}">
-                            ${c.certStatus === "verified" ? (vi ? "Đã xác minh" : "Verified") : (vi ? "Chờ xác minh" : "Pending")}
+                            ${window.PCM_DEMO_MODE ? (vi ? "Dữ liệu mẫu • chưa xác minh" : "Demo data • not verified") : (c.certStatus === "verified" ? (vi ? "Đã xác minh" : "Verified") : (vi ? "Chờ xác minh" : "Pending"))}
                           </span>
                         </div>
                       </div>
@@ -4415,7 +4384,7 @@
                   <div class="min-w-0">
                     <p class="font-bold text-white text-xs leading-snug">${esc(cr.title)}</p>
                     <p class="text-[11px] text-zinc-400 truncate">${esc(cr.org)}, ${esc(cr.year)}</p>
-                    <span class="text-[10px] font-semibold text-emerald-400">${vi ? "Đã xác minh" : "Verified"}</span>
+                    <span class="text-[10px] font-semibold ${window.PCM_DEMO_MODE ? 'text-amber-300' : 'text-emerald-400'}">${window.PCM_DEMO_MODE ? (vi ? "Dữ liệu mẫu" : "Demo data") : (vi ? "Đã xác minh" : "Verified")}</span>
                   </div>
                 </div>
                 <button type="button" onclick="toast('${esc(cr.title)} • Mã xác thực: ${esc(maskCertNumber(cr.code))}')"
@@ -4438,20 +4407,20 @@
           </div>
           <p class="text-[11px] text-zinc-500 pt-2 leading-relaxed">
             ${vi
-              ? 'Thông tin do Coach cung cấp, chứng chỉ được Founder xác minh. Nền tảng không thay thế tư vấn y tế. <button type="button" onclick="openLegalModal(\'terms\')" class="underline text-zinc-400 hover:text-white cursor-pointer">Gửi phản hồi</button>'
-              : 'Provided by Coach, credentials verified by Founder. Platform does not replace medical advice.'}
+              ? (window.PCM_DEMO_MODE ? 'Hồ sơ, chứng chỉ và đánh giá dưới đây là dữ liệu minh họa, chưa phải xác minh độc lập. Nền tảng không thay thế tư vấn y tế.' : 'Thông tin do Coach cung cấp; trạng thái xác minh dựa trên quy trình kiểm duyệt hồ sơ. Nền tảng không thay thế tư vấn y tế.')
+              : (window.PCM_DEMO_MODE ? 'The profile, credentials and reviews below are illustrative demo data and have not been independently verified.' : 'Coach-provided information; verification status reflects the platform review process. Platform does not replace medical advice.')}
           </p>
         </div>
       `;
     } else if (detailTab === "credentials") {
       tabBodyHtml = `
         <div class="space-y-3">
-          <p class="text-xs text-zinc-400">${vi ? "Toàn bộ bằng cấp và thành tích thi đấu đã qua kiểm duyệt hồ sơ gốc:" : "All credentials and competitive records verified by Founder:"}</p>
+          <p class="text-xs text-zinc-400">${vi ? (window.PCM_DEMO_MODE ? "Dữ liệu chứng chỉ minh họa — chưa xác minh hồ sơ gốc:" : "Bằng cấp và thành tích đã được kiểm duyệt hồ sơ gốc:") : (window.PCM_DEMO_MODE ? "Illustrative credential data — source documents not verified:" : "Credentials and competitive records reviewed against source documents:")}</p>
           ${(c.credentials || []).map(cr => `
             <div class="p-3.5 rounded-xl bg-[#14151a] border border-zinc-800 space-y-1.5">
               <div class="flex items-center justify-between">
                 <strong class="text-white text-xs">${cr.icon || "🏅"} ${esc(cr.title)}</strong>
-                <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 text-[10px] font-bold">${vi ? "Đã xác minh" : "Verified"}</span>
+                <span class="px-2 py-0.5 rounded ${window.PCM_DEMO_MODE ? 'bg-amber-500/15 text-amber-300' : 'bg-emerald-500/15 text-emerald-300'} text-[10px] font-bold">${window.PCM_DEMO_MODE ? (vi ? "Dữ liệu mẫu" : "Demo data") : (vi ? "Đã xác minh" : "Verified")}</span>
               </div>
               <p class="text-[11px] text-zinc-400">${vi ? "Tổ chức cấp:" : "Issuer:"} <span class="text-zinc-200">${esc(cr.org)}</span> (${esc(cr.year)})</p>
               <p class="text-[11px] text-zinc-400">${vi ? "Mã lưu trữ:" : "Credential ID:"} <span class="font-mono text-[#d4ff00]">${esc(maskCertNumber(cr.code))}</span></p>
@@ -4464,10 +4433,10 @@
         <div class="space-y-3">
           <div class="p-3 rounded-xl bg-[#14151a] border border-zinc-800 flex items-center justify-between">
             <div>
-              <span class="text-xs text-zinc-400 block">${vi ? "Điểm đánh giá xác thực" : "Verified Rating"}</span>
+              <span class="text-xs text-zinc-400 block">${vi ? (window.PCM_DEMO_MODE ? "Điểm đánh giá minh họa" : "Điểm đánh giá xác thực") : (window.PCM_DEMO_MODE ? "Illustrative rating" : "Verified Rating")}</span>
               <strong class="text-lg text-[#d4ff00] font-extrabold">${esc(c.rating)} ★</strong>
             </div>
-            <span class="text-[11px] text-emerald-400 font-semibold">${vi ? "✓ 100% từ học viên đã thanh toán" : "✓ 100% verified clients"}</span>
+            <span class="text-[11px] ${window.PCM_DEMO_MODE ? 'text-amber-300' : 'text-emerald-400'} font-semibold">${window.PCM_DEMO_MODE ? (vi ? "Dữ liệu đánh giá mẫu" : "Sample review data") : (vi ? "✓ Từ học viên đã thanh toán" : "✓ From paying clients")}</span>
           </div>
           ${(c.reviews || []).map(rv => `
             <div class="p-3.5 rounded-xl bg-[#14151a] border border-zinc-800 space-y-1">
@@ -4540,7 +4509,7 @@
           <div class="min-w-0 space-y-0.5">
             <h4 class="text-base font-bold text-white leading-tight">${esc(c.name)}</h4>
             <p class="text-xs text-zinc-300">${esc(tierBadgeShort(c))}, ${esc(c.location || "Hà Nội")}</p>
-            <p class="text-xs font-semibold text-emerald-400">${vi ? "Đã xác minh chứng chỉ" : "Verified credentials"}</p>
+            <p class="text-xs font-semibold text-emerald-400">${window.PCM_DEMO_MODE ? (vi ? "Hồ sơ chứng chỉ mẫu" : "Demo credential profiles") : (vi ? "Đã xác minh chứng chỉ" : "Verified credentials")}</p>
           </div>
         </div>
 
@@ -4666,7 +4635,7 @@
     const grids=[byId('eco-expert-grid'),byId('eco-workspace-expert-grid')].filter(Boolean); if(!grids.length) return;
     const coaches=COACH_DIRECTORY;
     const photos=coaches.filter(c=>c.avatarUrl).length;
-    const verified=coaches.filter(c=>String(c.certStatus||'').toLowerCase()==='verified').length;
+    const verified=window.PCM_DEMO_MODE?0:coaches.filter(c=>String(c.certStatus||'').toLowerCase()==='verified').length;
     if(byId('eco-stat-coaches')) byId('eco-stat-coaches').textContent=String(coaches.length).padStart(2,'0');
     if(byId('eco-stat-photos')) byId('eco-stat-photos').textContent=`${photos}/${coaches.length}`;
     if(byId('eco-stat-verified')) byId('eco-stat-verified').textContent=String(verified).padStart(2,'0');
@@ -4674,12 +4643,12 @@
       const name=safe(c.name), id=safe(c.id), tier=safe(localized(c.tierLabel)||c.tier||tx('Huấn luyện viên','Coach'));
       const photo=c.avatarUrl ? `<img class="eco-photo" src="${safe(c.avatarUrl)}" alt="${name}" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><div class="eco-photo eco-photo-fallback" hidden>${safe((c.name||'').split(/\s+/).slice(-2).map(x=>x[0]||'').join('').toUpperCase())}</div>` : `<div class="eco-photo eco-photo-fallback">${safe((c.name||'').split(/\s+/).slice(-2).map(x=>x[0]||'').join('').toUpperCase())}</div>`;
       const cert=String(c.certStatus||'pending').toLowerCase();
-      const certLabel=cert==='verified'?tx('Đã xác minh','Verified'):cert==='pending'?tx('Đang chờ duyệt','Pending review'):tx('Cần rà soát','Needs review');
+      const certLabel=window.PCM_DEMO_MODE?tx('Hồ sơ mẫu • chưa xác minh','Demo profile • not verified'):(cert==='verified'?tx('Đã xác minh','Verified'):cert==='pending'?tx('Đang chờ duyệt','Pending review'):tx('Cần rà soát','Needs review'));
       const achievements=safe(localized(c.achievements)||localized(c.certTitle)||tx('Chưa có thông tin thành tích','No achievement details'));
       const desc=safe(localized(c.desc)||localized(c.proof)||'');
       const tags=[localized(c.certTitle),localized(c.tierLabel),c.responseTime?tx(`Phản hồi ${c.responseTime}`,`Response ${c.responseTime}`):''].filter(Boolean).slice(0,3);
       return `<article class="eco-expert-card">
-        <div class="eco-expert-head">${photo}<div class="min-w-0 flex-1"><h4 class="font-extrabold text-white text-base leading-tight">${name}</h4><p class="text-xs text-zinc-400 mt-1">${tier}</p><span class="inline-flex mt-2 text-[10px] font-bold rounded-full px-2 py-1 ${cert==='verified'?'bg-emerald-500/15 text-emerald-300':'bg-amber-500/10 text-amber-300'}">${certLabel}</span></div></div>
+        <div class="eco-expert-head">${photo}<div class="min-w-0 flex-1"><h4 class="font-extrabold text-white text-base leading-tight">${name}</h4><p class="text-xs text-zinc-400 mt-1">${tier}</p><span class="inline-flex mt-2 text-[10px] font-bold rounded-full px-2 py-1 ${cert==='verified'&&!window.PCM_DEMO_MODE?'bg-emerald-500/15 text-emerald-300':'bg-amber-500/10 text-amber-300'}">${certLabel}</span></div></div>
         <p class="text-sm text-zinc-300 leading-relaxed">${desc}</p>
         <div class="flex flex-wrap gap-2">${tags.map(t=>`<span class="eco-pill">${safe(t)}</span>`).join('')}</div>
         <div id="eco-detail-${id}-${suffix}" class="eco-detail" hidden><div class="text-[10px] text-zinc-500 uppercase tracking-wider mb-1">${tx('Thành tích & chứng chỉ','Achievements & credentials')}</div><p class="text-sm text-zinc-300">${achievements}</p><div class="grid grid-cols-2 gap-2 mt-3"><div class="rounded-lg bg-[#0a0a0c] p-2"><small class="block text-zinc-500">${tx('Đơn vị cấp','Issuer')}</small><b class="text-xs text-zinc-200">${safe(c.certIssuer||'—')}</b></div><div class="rounded-lg bg-[#0a0a0c] p-2"><small class="block text-zinc-500">${tx('Đánh giá','Rating')}</small><b class="text-xs text-zinc-200">${safe(c.rating||'—')}</b></div></div></div>
@@ -4736,9 +4705,11 @@
     const list = loadCollabs();
     list.unshift(record);
     saveCollabs(list);
-    await syncCollabRecordToCloud(record);
+    const cloudSaved = await syncCollabRecordToCloud(record);
     renderInvites();
-    if (typeof window.toast === 'function') window.toast(tx(`Đã gửi lời mời phối hợp tới ${coach.name} (có lưu Audit Log).`, `Collaboration invite sent to ${coach.name} (Audit logged).`));
+    if (typeof window.toast === 'function') window.toast(cloudSaved
+      ? tx(`Đã gửi yêu cầu lưu lời mời tới ${coach.name}. Cần kiểm thử RLS và quyền truy cập trước khi dùng dữ liệu thật.`, `Invite record submitted for ${coach.name}. Verify RLS and access controls before using real client data.`)
+      : tx(`Đã lưu lời mời trên thiết bị này; chưa xác nhận lưu Cloud.`, `Invite saved on this device; cloud persistence is not confirmed.`));
   };
 
   window.updateCollabStatus = async function(collabId, nextStatus) {
@@ -4756,9 +4727,11 @@
     item.auditLog = item.auditLog || [];
     item.auditLog.push({ at: now, actor, action: labelMap[nextStatus] || nextStatus });
     saveCollabs(list);
-    await syncCollabRecordToCloud(item);
+    const cloudSaved = await syncCollabRecordToCloud(item);
     renderInvites();
-    if (typeof window.toast === 'function') window.toast(labelMap[nextStatus] || nextStatus);
+    if (typeof window.toast === 'function') window.toast(cloudSaved
+      ? (labelMap[nextStatus] || nextStatus)
+      : tx('Đã cập nhật trạng thái trên thiết bị; chưa xác nhận lưu Cloud.', 'Status updated on this device; cloud persistence is not confirmed.'));
   };
 
   function renderInvites(){
@@ -4809,7 +4782,7 @@
     const studioHeader = document.querySelector('#pc-coach-tools p.text-\\[\\#d4ff00\\]');
     if (studioHeader && !studioHeader.dataset.v5Badge) {
       studioHeader.dataset.v5Badge = "1";
-      studioHeader.innerHTML = `COACH AI STUDIO <span class="ml-1.5 px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[9px] font-bold">LIVE AI (/api/ai + Offline Fallback)</span>`;
+      studioHeader.innerHTML = `COACH AI STUDIO <span class="ml-1.5 px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[9px] font-bold">API INTEGRATION • RUNTIME UNVERIFIED</span>`;
     }
     const aiPanel = document.getElementById('eco-panel-intelligence');
     if (aiPanel && !aiPanel.dataset.v5Matrix) {
@@ -4819,8 +4792,8 @@
         box.insertAdjacentHTML('beforeend', `
           <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 pt-2 border-t border-zinc-800 text-xs">
             <div class="p-3 rounded-xl bg-[#0a0a0c] border border-emerald-500/30">
-              <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">LIVE AI (/api/ai)</span>
-              <p class="text-zinc-300 mt-1.5">${vi ? 'Đổi món Việt, Scan ảnh bữa ăn, Tóm tắt Check-in & Coach AI Draft Studio (có fallback cục bộ khi offline).' : 'Vietnamese Meal Swap, Meal Photo Scan, Check-in Summary & Coach AI Draft Studio.'}</p>
+              <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[10px] font-bold">API INTEGRATION • RUNTIME UNVERIFIED</span>
+              <p class="text-zinc-300 mt-1.5">${vi ? 'Có gọi endpoint /api/ai; cần kiểm thử backend, API key, lỗi và fallback trên môi trường triển khai trước khi gọi là Live AI.' : 'Calls /api/ai; backend, API key, error handling and fallback must be verified in deployment before classifying as Live AI.'}</p>
             </div>
             <div class="p-3 rounded-xl bg-[#0a0a0c] border border-amber-500/30">
               <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[10px] font-bold">DEMO AI (Local Logic)</span>
@@ -5551,14 +5524,14 @@
 ["Học phí / tháng (VNĐ)","Fee / month (VND)"],["Slot trống hiện tại","Open slots"],["Thời gian phản hồi","Response time"],
 ["Thành tích & Chứng nhận nổi bật","Key achievements & credentials"],["Mô tả phong cách huấn luyện","Coaching style description"],["Điểm mạnh / Cam kết đồng hành","Strengths / Commitments"],
 ["Hủy","Cancel"],["Lưu & Đồng bộ Cloud","Save & Sync Cloud"],
-["PHIÊN BẢN v5.0.0 • MỚI CẬP NHẬT","VERSION v5.0.0 • NEW UPDATE"],["Tính năng mới trên ProCoachMatch AI","What's new in ProCoachMatch AI"],
-["1. Unified Core v5.0.0: Hợp nhất phiên bản toàn hệ thống, mở rộng danh mục lên 10 Coach & Chuyên gia phủ kín mọi nhu cầu tập luyện, dinh dưỡng và phục hồi.","1. Unified Core v5.0.0: Unified system-wide version, catalog expanded to 10 Coaches & Specialists covering every training, nutrition and recovery need."],
+["PHIÊN BẢN v5.5.0 • MỚI CẬP NHẬT","VERSION v5.5.0 • NEW UPDATE"],["Tính năng mới trên ProCoachMatch AI","What's new in ProCoachMatch AI"],
+["1. Unified Core v5.5.0: Hợp nhất phiên bản, thu gọn form đánh giá thể trạng thành Accordion gọn mắt, Việt hóa đồng bộ và mở rộng lên 10 Coach & Chuyên gia.","1. Unified Core v5.5.0: Unified system-wide version, catalog expanded to 10 Coaches & Specialists covering every training, nutrition and recovery need."],
 ["3. Client Intelligence 2.0 & Consent Sync: Sửa lỗi đồng bộ quyền chia sẻ dữ liệu (shareConsent) trên thiết bị và tài khoản đăng nhập.","3. Client Intelligence 2.0 & Consent Sync: Fixed data-sharing consent (shareConsent) sync between device and signed-in account."],
 ["4. Expert Collaboration thật (6 bước + Audit Log): Quy trình mời chuyên gia theo phạm vi dữ liệu được Client cấp quyền, hỗ trợ Chấp nhận / Từ chối, Thu hồi quyền và lưu lịch sử kiểm soát.","4. Real Expert Collaboration (6 steps + Audit Log): Invite specialists within the data scope the Client authorizes, with Accept / Decline, Revoke access and a saved audit history."],
-["5. AI Orchestration minh bạch: Phân định rõ 3 cấp độ Live AI, Demo AI và Planned — luôn giữ nguyên tắc con người duyệt quyết định chuyên môn.","5. Transparent AI Orchestration: Clear separation of 3 levels — Live AI, Demo AI and Planned — humans always approve professional decisions."],
-["Đang chạy bản v5.0.0","Running v5.0.0"],["Tải lại bản mới nhất","Reload latest version"],["Đã hiểu","Got it"],
+["5. AI Orchestration minh bạch: Tách API Integration (chưa xác minh runtime), Demo Logic và Planned — luôn giữ nguyên tắc con người duyệt quyết định chuyên môn.","5. Transparent AI Orchestration: Separate API Integration (runtime unverified), Demo Logic and Planned capabilities — humans approve professional decisions."],
+["Đang chạy bản v5.5.0","Running v5.5.0"],["Tải lại bản mới nhất","Reload latest version"],["Đã hiểu","Got it"],
 ["Mở Coach Demo","Open Coach Demo"],["Soạn nháp kế hoạch theo phong cách Coach","Draft a plan in the Coach's style"],["Chuyển vai trò Demo","Switch Demo role"],
-["Kết nối trực tiếp /api/ai (Gemini) theo Style Imprint của Coach — có dự phòng cục bộ khi chạy offline. Coach luôn duyệt trước khi gửi học viên (Human-in-the-loop).","Connects directly to /api/ai (Gemini) using the Coach's Style Imprint — with a local fallback when offline. The Coach always approves before anything reaches clients (human-in-the-loop)."],
+["Tích hợp gọi endpoint /api/ai theo Style Imprint của Coach; trạng thái Gemini phụ thuộc backend và API key trên môi trường triển khai. Coach cần duyệt trước khi gửi học viên (Human-in-the-loop).","Calls the /api/ai endpoint using the Coach's Style Imprint; Gemini availability depends on the deployed backend and API key. The Coach must approve drafts before they reach clients (human-in-the-loop)."],
 ["Workout / Giáo án","Workout / Program"],["Meals / Thực đơn","Meals / Meal plan"],["Supplement / Bổ sung","Supplement / Add-ons"],
 ["Tạo bản nháp","Generate draft"],["Lưu style","Save style"],["Áp dụng bản nháp vào Workspace","Apply draft to Workspace"],
 ["Học viên","Client"],["Sửa hồ sơ & giá sảnh","Edit profile & hall pricing"],
@@ -5910,5 +5883,220 @@
 })();
 
 </script>
+
+<script id="pc-pricing-v53-js">
+(() => {
+  let activePkgTab = "coach";
+
+  window.switchPricingTab = function(tab) {
+    activePkgTab = ["coach", "client", "compare"].includes(tab) ? tab : "coach";
+    renderPricingSectionV53();
+  };
+
+  window.renderPricingSectionV53 = function() {
+    const root = document.getElementById("pricing-dynamic-root");
+    if (!root) return;
+    const vi = (typeof currentLang !== "undefined" ? currentLang : "vi") !== "en";
+
+    const eyebrow = document.getElementById("pricing-eyebrow");
+    const heading = document.getElementById("pricing-heading");
+    const sub = document.getElementById("pricing-sub");
+    if (eyebrow) eyebrow.textContent = vi ? "GÓI DỊCH VỤ & CƠ CHẾ PHÍ MINH BẠCH" : "TRANSPARENT PACKAGES & PRICING";
+    if (heading) heading.textContent = vi ? "Bảng giá & Gói chủ lực ProCoachMatch AI" : "ProCoachMatch AI Plans & Flagship Offer";
+    if (sub) sub.textContent = vi
+      ? "Thiết kế cho cả hai phía: Học viên bắt đầu không rủi ro với tuần tập thử 299.000đ; Coach giữ 100% học phí từ tháng thứ 2 với gói chủ lực Coach OS Pro."
+      : "Built for both sides: Trainees start low-risk with a 299,000đ trial week; Coaches keep 100% of tuition from Month 2 with our flagship Coach OS Pro.";
+
+    const tabMeta = {
+      coach: [vi ? "⚡ Gói Coach (Chủ lực)" : "⚡ Coach OS Pro (Flagship)"],
+      client: [vi ? "🏋️ Gói Học viên" : "🏋️ Trainee Plans"],
+      compare: [vi ? "🛡️ So sánh & Bảo vệ" : "🛡️ Compare & Safeguards"]
+    };
+    Object.entries(tabMeta).forEach(([k, [label]]) => {
+      const btn = document.getElementById("pkg-tab-" + k);
+      if (!btn) return;
+      btn.textContent = label;
+      btn.className = activePkgTab === k
+        ? "px-3.5 py-2 rounded-lg bg-[#d4ff00] text-black cursor-pointer"
+        : "px-3.5 py-2 rounded-lg text-zinc-300 hover:text-white cursor-pointer";
+    });
+
+    if (activePkgTab === "coach") {
+      root.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 text-xs">
+          <div class="lg:col-span-7 panel rounded-2xl p-6 space-y-4 border-[#d4ff00]/60 bg-gradient-to-br from-[#17181f] to-[#0d0d11]">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-full bg-[#d4ff00] text-black font-extrabold text-[10px] uppercase">${vi ? "GÓI CHỦ LỰC • DÀNH CHO COACH" : "FLAGSHIP OFFER • FOR COACHES"}</span>
+              <span class="px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-bold text-[10px]">${vi ? "30 NGÀY DÙNG THỬ MIỄN PHÍ" : "30-DAY FREE LAUNCH TRIAL"}</span>
+            </div>
+            <div class="flex flex-wrap items-baseline justify-between gap-3 border-b border-zinc-800 pb-4">
+              <div>
+                <h3 class="font-display text-3xl font-extrabold uppercase text-white">Coach OS Pro SaaS</h3>
+                <p class="text-[#d4ff00] font-bold mt-1">${vi ? "“Giữ 100% học phí từ tháng thứ 2 — 0% hoa hồng giao dịch.”" : "“Keep 100% of your coaching income after Month 1.”"}</p>
+              </div>
+              <div class="text-right">
+                <div class="font-display text-4xl font-extrabold text-[#d4ff00] leading-none">299.000đ</div>
+                <div class="text-[11px] text-zinc-400 mt-1">${vi ? "/ tháng (sau 30 ngày miễn phí)" : "/ month (after 30-day free trial)"}</div>
+              </div>
+            </div>
+            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-zinc-200">
+              <li class="flex items-start gap-2"><span class="text-[#d4ff00]">✓</span><span>${vi ? (window.PCM_DEMO_MODE ? "Quy trình hồ sơ & kiểm duyệt chứng chỉ (dữ liệu demo)" : "Huy hiệu xác minh chứng chỉ & hồ sơ nổi bật trên Sảnh Coach") : (window.PCM_DEMO_MODE ? "Credential review workflow (demo data)" : "Verified credential badge & public marketplace profile")}</span></li>
+              <li class="flex items-start gap-2"><span class="text-[#d4ff00]">✓</span><span>${vi ? "Nhận <strong>80%</strong> phí Tuần tập thử (239.000đ/tuần thử)" : "Receive <strong>80%</strong> of Trial Week fee (239,000đ)"}</span></li>
+              <li class="flex items-start gap-2"><span class="text-[#d4ff00]">✓</span><span>${vi ? "Chỉ <strong>15% phí kết nối</strong> tháng đầu tiên — từ tháng 2 là <strong>0%</strong>" : "<strong>15% matching fee</strong> Month 1 only — <strong>0%</strong> from Month 2+"}</span></li>
+              <li class="flex items-start gap-2"><span class="text-[#d4ff00]">✓</span><span>${vi ? "Quản lý danh sách học viên, cảnh báo giữ chân (10+ ngày) & Team Chat" : "Client roster, retention alerts (10+ days) & Team Chat"}</span></li>
+              <li class="flex items-start gap-2"><span class="text-[#d4ff00]">✓</span><span>${vi ? "<strong>150 lượt AI Draft/tháng</strong> (giáo án, thực đơn, check-in) theo phong cách Coach" : "<strong>150 AI draft credits/month</strong> aligned to your coaching style"}</span></li>
+              <li class="flex items-start gap-2"><span class="text-[#d4ff00]">✓</span><span>${vi ? "Con người toàn quyền chỉnh sửa & phê duyệt trước khi gửi học viên" : "Human-in-the-loop: you review & approve every plan"}</span></li>
+            </ul>
+            <div class="flex flex-wrap items-center gap-2.5 pt-2">
+              <button type="button" onclick="openAuthModal('signup', 'coach')" class="px-5 py-2.5 rounded-xl btn-volt text-xs font-extrabold cursor-pointer">${vi ? "Đăng ký Coach — Dùng thử 30 ngày miễn phí →" : "Apply as Coach — 30 Days Free →"}</button>
+              <button type="button" onclick="openDemoCoachWorkspace()" class="px-4 py-2.5 rounded-xl bg-[#18181d] hover:bg-zinc-800 border border-zinc-700 text-white font-bold cursor-pointer">${vi ? "Xem thử Coach OS Demo" : "Try Coach OS Demo"}</button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 panel rounded-2xl p-5 space-y-4">
+            <div>
+              <span class="text-[10px] font-bold uppercase text-zinc-400">${vi ? "TẠI SAO COACH CHỌN PROCOACHMATCH AI?" : "WHY COACHES SWITCH"}</span>
+              <h4 class="text-base font-bold text-white mt-1">${vi ? "So với TrueCoach & Tự tìm khách qua Facebook/Zalo" : "vs. TrueCoach & Informal Social Media"}</h4>
+            </div>
+            <div class="space-y-2.5">
+              <div class="p-3 rounded-xl bg-[#0a0a0c] border border-zinc-800">
+                <div class="flex items-center justify-between font-bold text-white"><span>TrueCoach</span><span class="text-rose-300">~650k – 3.2Mđ / tháng</span></div>
+                <p class="text-zinc-400 mt-1">${vi ? "Thu phí USD ($26–$128/tháng), không có sàn kết nối học viên, không hỗ trợ đổi món ăn Việt." : "Priced in USD ($26–$128/mo), no client marketplace, no Vietnamese meal workflows."}</p>
+              </div>
+              <div class="p-3 rounded-xl bg-[#0a0a0c] border border-zinc-800">
+                <div class="flex items-center justify-between font-bold text-white"><span>${vi ? "Tự quản lý qua Zalo / Excel" : "Zalo / Spreadsheets"}</span><span class="text-amber-300">${vi ? "Tốn giờ & dễ mất khách" : "Manual & high churn"}</span></div>
+                <p class="text-zinc-400 mt-1">${vi ? "Không có huy hiệu xác minh tạo niềm tin, không có cảnh báo học viên sắp bỏ tập, mất hàng giờ soạn giáo án." : "No credential trust layer, no retention alerts, hours spent manually editing sheets."}</p>
+              </div>
+              <div class="p-3 rounded-xl bg-[#d4ff00]/10 border border-[#d4ff00]/40">
+                <div class="flex items-center justify-between font-bold text-[#d4ff00]"><span>ProCoachMatch AI</span><span>299.000đ / tháng</span></div>
+                <p class="text-zinc-200 mt-1">${vi ? "Vừa là phần mềm quản lý 1-1 OS, vừa mang về học viên tuần tập thử đã lọc sẵn nhu cầu & ngân sách." : "All-in-one 1-1 OS that also sends pre-matched trial-week clients directly to your roster."}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    } else if (activePkgTab === "client") {
+      root.innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+          <div class="panel rounded-2xl p-5 flex flex-col justify-between gap-4 border-[#d4ff00]/60 bg-gradient-to-b from-[#17181f] to-[#121216]">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-0.5 rounded bg-[#d4ff00]/20 text-[#d4ff00] text-[10px] font-bold uppercase">${vi ? "KHUYÊN DÙNG ĐỂ BẮT ĐẦU" : "LOW-RISK ENTRY"}</span>
+                <span class="text-[11px] text-zinc-400">7 ${vi ? "ngày" : "days"}</span>
+              </div>
+              <div>
+                <h3 class="text-base font-bold text-white">${vi ? "Tuần tập thử 1-1" : "1-1 Trial Week"}</h3>
+                <div class="font-display text-3xl font-extrabold text-[#d4ff00] mt-1">299.000đ</div>
+              </div>
+              <p class="text-zinc-300 leading-relaxed">${vi ? "Trải nghiệm thực tế với Coach đã xác minh trước khi cam kết gói tháng. Không hợp có thể đổi Coach." : "Test a verified coach's real programming and support before committing to a monthly plan."}</p>
+              <ul class="space-y-1.5 text-zinc-300">
+                <li>✓ ${vi ? "Giáo án cá nhân hóa 7 ngày & nhật ký từng Set" : "7-day personalized plan & set-by-set log"}</li>
+                <li>✓ ${vi ? "Chat 1-1 trực tiếp & 1 phiên rà Form / thực đơn" : "1-1 chat & 1 form/meal check"}</li>
+                <li>✓ ${vi ? "<strong>Hoàn 100% trong 72h</strong> nếu Coach không phản hồi sau 24h" : "<strong>100% refund within 72h</strong> if coach is unresponsive for 24h"}</li>
+              </ul>
+            </div>
+            <div class="space-y-2">
+              <button type="button" onclick="scrollToSection('coach-directory-section')" class="w-full py-2.5 rounded-xl btn-volt cursor-pointer">${vi ? "Chọn Coach tập thử 299k" : "Pick a Coach for 299k Trial"}</button>
+              <button type="button" onclick="openLegalModal('refund')" class="w-full text-[11px] text-[#d4ff00] hover:underline cursor-pointer">${vi ? "Xem chính sách hoàn tiền →" : "View refund policy →"}</button>
+            </div>
+          </div>
+
+          <div class="panel rounded-2xl p-5 flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 text-[10px] font-bold uppercase">${vi ? "ĐỒNG HÀNH CHUYÊN SÂU" : "FULL 1-1 COACHING"}</span>
+                <span class="text-[11px] text-zinc-400">${vi ? "Theo tháng" : "Monthly"}</span>
+              </div>
+              <div>
+                <h3 class="text-base font-bold text-white">${vi ? "Gói đồng hành 1-1 theo tháng" : "1-1 Monthly Coaching"}</h3>
+                <div class="font-display text-3xl font-extrabold text-white mt-1">1.5M – 3.8Mđ <span class="text-xs font-sans font-normal text-zinc-400">/ ${vi ? "tháng" : "mo"}</span></div>
+              </div>
+              <p class="text-zinc-300 leading-relaxed">${vi ? "Đóng đúng mức học phí niêm yết của Coach — 0 phụ phí ẩn. Phù hợp tăng cơ, giảm mỡ bền vững hoặc thi đấu." : "Pay the coach's exact listed tuition with zero hidden fees. Built for hypertrophy, fat loss, or contest prep."}</p>
+              <ul class="space-y-1.5 text-zinc-300">
+                <li>✓ ${vi ? "Theo dõi Kg, Reps, RPE, Tempo & Check-in hằng tuần" : "Kg, Reps, RPE, Tempo & weekly check-ins"}</li>
+                <li>✓ ${vi ? "Thực đơn Việt + AI đổi món & scan ảnh bữa ăn" : "Vietnamese meals + AI dish swap & photo scan"}</li>
+                <li>✓ ${vi ? "Đề xuất bảo vệ 14 ngày đầu: hoàn phần chưa dùng nếu Coach ngưng hoạt động 7 ngày" : "14-day protection: unused-period refund & free re-match if coach goes inactive for 7 days"}</li>
+              </ul>
+            </div>
+            <button type="button" onclick="scrollToSection('coach-directory-section')" class="w-full py-2.5 rounded-xl bg-[#18181d] hover:bg-zinc-800 border border-[#d4ff00]/50 text-[#d4ff00] font-bold cursor-pointer">${vi ? "So sánh 10 Coach ngay" : "Compare 10 Coaches"}</button>
+          </div>
+
+          <div class="panel rounded-2xl p-5 flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-0.5 rounded bg-zinc-800 text-zinc-300 text-[10px] font-bold uppercase">${vi ? "TỰ TẬP TIẾT KIỆM" : "SOLO WORKSPACE"}</span>
+                <span class="text-[11px] text-zinc-400">${vi ? "Sinh viên / Tự tập" : "Students / Solo"}</span>
+              </div>
+              <div>
+                <h3 class="text-base font-bold text-white">${vi ? "Tự tập nâng cao (Self-Guided Pro)" : "Self-Guided Pro"}</h3>
+                <div class="font-display text-3xl font-extrabold text-zinc-100 mt-1">89.000đ <span class="text-xs font-sans font-normal text-zinc-400">/ ${vi ? "tháng" : "mo"}</span></div>
+              </div>
+              <p class="text-zinc-300 leading-relaxed">${vi ? "Dành cho người muốn tự tập trước với chi phí sinh viên, dễ dàng nâng cấp ghép Coach bất cứ lúc nào." : "Affordable solo tracking for students and self-starters, with easy upgrade to a human coach anytime."}</p>
+              <ul class="space-y-1.5 text-zinc-300">
+                <li>✓ ${vi ? "Ghi log từng set tạ, đồng hồ nghỉ & biểu đồ PR" : "Set-by-set logging, rest timer & PR tracking"}</li>
+                <li>✓ ${vi ? "Tự động tạo danh sách đi chợ tuần" : "Automatic weekly grocery checklist"}</li>
+                <li>✓ ${vi ? "<strong>30 lượt hỗ trợ AI/tháng</strong> (đổi món Việt & scan ảnh)" : "<strong>30 AI credits/month</strong> (Vietnamese meal swap & scan)"}</li>
+              </ul>
+            </div>
+            <button type="button" onclick="openDemoWorkspace()" class="w-full py-2.5 rounded-xl bg-[#18181d] hover:bg-zinc-800 border border-zinc-700 text-white font-bold cursor-pointer">${vi ? "Dùng thử Workspace miễn phí" : "Try Client Demo"}</button>
+          </div>
+        </div>
+      `;
+    } else {
+      root.innerHTML = `
+        <div class="space-y-4 text-xs">
+          <div class="panel rounded-2xl p-5 overflow-x-auto">
+            <h3 class="text-sm font-bold text-white mb-3">${vi ? "So sánh ProCoachMatch AI với các lựa chọn hiện có" : "ProCoachMatch AI vs. Alternatives"}</h3>
+            <table class="w-full border-collapse text-left min-w-[600px]">
+              <thead>
+                <tr class="excel-header">
+                  <th class="excel-cell">${vi ? "Tiêu chí" : "Feature"}</th>
+                  <th class="excel-cell text-[#d4ff00]">ProCoachMatch AI</th>
+                  <th class="excel-cell">Fitbod</th>
+                  <th class="excel-cell">TrueCoach</th>
+                  <th class="excel-cell">${vi ? "PT tự do (FB/Zalo)" : "Informal (FB/Zalo)"}</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td class="excel-cell text-zinc-300 font-semibold">${vi ? "Quy trình xác minh chứng chỉ & đánh giá" : "Credential verification & review workflow"}</td><td class="excel-cell text-emerald-300 font-bold">✓ ${vi ? "Quy trình thiết kế" : "Workflow designed"}</td><td class="excel-cell text-zinc-500">✕</td><td class="excel-cell text-zinc-500">✕</td><td class="excel-cell text-zinc-500">✕</td></tr>
+                <tr><td class="excel-cell text-zinc-300 font-semibold">${vi ? "Tuần tập thử & Bảo vệ hoàn tiền" : "Trial week & Refund protection"}</td><td class="excel-cell text-emerald-300 font-bold">✓ 299k / 72h</td><td class="excel-cell text-zinc-400">${vi ? "Dùng thử app" : "App trial"}</td><td class="excel-cell text-zinc-500">✕</td><td class="excel-cell text-zinc-500">✕</td></tr>
+                <tr><td class="excel-cell text-zinc-300 font-semibold">${vi ? "Thực đơn Việt & AI Đổi món / Scan ảnh" : "Vietnamese meals & AI Swap/Scan"}</td><td class="excel-cell text-emerald-300 font-bold">✓ ${vi ? "Tích hợp sẵn" : "Built-in"}</td><td class="excel-cell text-zinc-500">✕</td><td class="excel-cell text-zinc-500">✕</td><td class="excel-cell text-zinc-400">${vi ? "Thủ công" : "Manual"}</td></tr>
+                <tr><td class="excel-cell text-zinc-300 font-semibold">${vi ? "Coach OS + Cảnh báo giữ chân" : "Coach OS + Retention alerts"}</td><td class="excel-cell text-emerald-300 font-bold">✓ 299k/tháng (0% T2+)</td><td class="excel-cell text-zinc-500">✕</td><td class="excel-cell text-zinc-300">$26–$128/mo</td><td class="excel-cell text-zinc-500">✕</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <div class="panel rounded-xl p-4 space-y-1">
+              <strong class="text-[#d4ff00]">1. ${vi ? "Xác minh chứng chỉ" : "Credential Verification"}</strong>
+              <p class="text-zinc-400">${vi ? "Lưu hồ sơ gốc ở kho riêng tư, che số hiệu công khai; phát hiện giả mạo sẽ gỡ huy hiệu và khóa tài khoản." : "Private storage, masked IDs; fake credentials result in badge removal and lock."}</p>
+            </div>
+            <div class="panel rounded-xl p-4 space-y-1">
+              <strong class="text-[#d4ff00]">2. ${vi ? "Hoàn tiền & Khiếu nại 5 ngày" : "Refund & 5-Day Resolution"}</strong>
+              <p class="text-zinc-400">${vi ? "Tiếp nhận báo cáo trong 24h, xử lý trong 5 ngày làm việc dựa trên log thực tế trong Workspace." : "Tickets acknowledged in 24h and resolved within 5 working days using workspace logs."}</p>
+            </div>
+            <div class="panel rounded-xl p-4 space-y-1">
+              <strong class="text-[#d4ff00]">3. ${vi ? "Nghị định 13/2023 & Human-in-the-loop" : "Decree 13/2023 & Human-in-the-loop"}</strong>
+              <p class="text-zinc-400">${vi ? "Chỉ xử lý dữ liệu thể trạng khi có đồng ý rõ ràng; AI chỉ soạn nháp, Coach con người luôn duyệt cuối." : "Explicit consent for health data; AI only drafts while human coaches approve."}</p>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+  };
+
+  const _oldSetLangV53 = window.setLanguage;
+  if (typeof _oldSetLangV53 === "function") {
+    window.setLanguage = function(lang) {
+      const r = _oldSetLangV53.apply(this, arguments);
+      renderPricingSectionV53();
+      return r;
+    };
+  }
+  document.addEventListener("DOMContentLoaded", renderPricingSectionV53);
+  setTimeout(renderPricingSectionV53, 100);
+})();
+</script>
+
 </body>
 </html>
