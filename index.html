@@ -11,7 +11,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="ProCoachMatch" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black" />
-  <title>ProCoachMatch AI v5.0 — Unified Fitness Coaching Ecosystem</title>
+  <title>ProCoachMatch AI v5.1 — Unified Fitness Coaching Ecosystem</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -4806,7 +4806,7 @@
   // Add explicit AI Orchestration Tier Badges (Live AI / Demo AI / Planned) across UI
   function applyAIStatusBadges() {
     const vi = (typeof currentLang !== 'undefined' ? currentLang : 'vi') !== 'en';
-    const studioHeader = document.querySelector('#pc-coach-tools p.text-\[\#d4ff00\]');
+    const studioHeader = document.querySelector('#pc-coach-tools p.text-\\[\\#d4ff00\\]');
     if (studioHeader && !studioHeader.dataset.v5Badge) {
       studioHeader.dataset.v5Badge = "1";
       studioHeader.innerHTML = `COACH AI STUDIO <span class="ml-1.5 px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[9px] font-bold">LIVE AI (/api/ai + Offline Fallback)</span>`;
@@ -5508,5 +5508,407 @@
 })();
 </script>
 
+<script id="pc-i18n-en">
+/* ProCoachMatch AI — EN i18n engine v1: translates every remaining Vietnamese string when language = EN. */
+(() => {
+  const DICT = [].concat([
+["Cập nhật","Updates"],
+["2. Smart Matching 2.0 (7 nhóm trọng số): Chấm điểm tương thích đa chiều từ Mục tiêu (25%), Kinh nghiệm (15%), Lối sống/Giấc ngủ/Ca làm (20%), Dinh dưỡng/Nấu ăn/Dị ứng (15%), Phong cách Coach (10%), Lịch & Khu vực (10%) và Ngân sách (5%).","2. Smart Matching 2.0 (7 weighted groups): Multi-dimensional compatibility scoring from Goal (25%), Experience (15%), Lifestyle/Sleep/Shifts (20%), Nutrition/Cooking/Allergies (15%), Coach style (10%), Schedule & Region (10%) and Budget (5%)."],
+
+["Chưa từng tập (Con số 0)","Never trained (starting from zero)"],
+["0–3 tháng (Mới tập)","0–3 months (Beginner)"],
+["3–18 tháng (Trung cấp)","3–18 months (Intermediate)"],
+["18+ tháng / Thi đấu","18+ months / Competitor"],
+["Số tháng tập thực tế","Actual months of training"],
+["Số tháng tập luyện (Client)","Months of training (Client)"],
+["Giảm cân / Săn chắc cơ bản & Hết đau mỏi","Weight loss / basic toning & pain relief"],
+["Tăng cơ thẩm mỹ (Hypertrophy)","Aesthetic muscle gain (Hypertrophy)"],
+["Tăng cơ thẩm mỹ","Aesthetic muscle gain"],
+["Giảm mỡ & Giữ cơ","Fat loss & muscle retention"],
+["Dưới 1 triệu / Tự tập trước (89k/tháng)","Under 1M / self-train first (89k/month)"],
+["1.5 – 2.2 triệu","1.5 – 2.2 million"],["2.2 – 3.2 triệu","2.2 – 3.2 million"],["3.2 – 3.8 triệu","3.2 – 3.8 million"],["2.5 – 4.0 triệu","2.5 – 4.0 million"],
+["Chọn","Select"],["Nữ / Female","Female"],["Nam / Male","Male"],
+["Dữ liệu được lưu trên thiết bị này trong bản demo.","Data is stored on this device in the demo."],
+["kcal/ngày · ước tính","kcal/day · estimate"],["kcal/ngày","kcal/day"],
+["Gợi ý lộ trình cho người mới bắt đầu","Suggested path for beginners"],
+["Chưa cần mua gói tháng ngay — Bắt đầu nhẹ nhàng không áp lực","No need to buy a monthly plan yet — start gently, no pressure"],
+["Bạn có thể dùng","You can use the"],
+["Gói Tự tập nâng cao (89.000đ/tháng)","Advanced Self-Training plan (89,000đ/month)"],
+["để ghi log từng buổi và AI đổi món Việt, hoặc đăng ký","to log every session and swap Vietnamese meals with AI, or sign up for the"],
+["Tuần tập thử 7 ngày (299.000đ)","7-day trial week (299,000đ)"],
+["với Coach chuyên kèm người mới từ con số 0.","with a coach who specializes in true beginners."],
+["Dùng thử Tự tập (89k)","Try Self-Training (89k)"],["Học thử 7 ngày (299k)","7-day trial (299k)"],
+["Hà Nội","Hanoi"],["TP.HCM","Ho Chi Minh City"],
+["Hoàng Nam · Demo case","Hoang Nam · Demo case"],
+["Đổi món Việt, Scan ảnh bữa ăn, Tóm tắt Check-in & Coach AI Draft Studio (có fallback cục bộ khi offline).","Vietnamese meal swap, meal photo scan, check-in summary & Coach AI Draft Studio (with local fallback when offline)."],
+["Gợi ý thông minh trên Home Dashboard và đổi bài tập tương đương.","Smart suggestions on the Home dashboard and equivalent exercise swaps."],
+["Tự động tổng hợp hồ sơ đa chuyên gia trong Collaboration Case (luôn cần người duyệt).","Automatically compiles multi-specialist records in a Collaboration Case (always needs human approval)."],
+["Cầu Giấy, Hanoi, Vietnam","Cau Giay, Hanoi, Vietnam"],
+["CẬP NHẬT HỒ SƠ & BẢNG GIÁ COACH","UPDATE COACH PROFILE & PRICING"],
+["Chỉnh sửa thông tin hiển thị trên Sảnh","Edit the information shown in the Hall"],
+["Tên Coach","Coach name"],["Phân tầng chuyên môn","Expertise tier"],
+["0–3 tháng (Người mới bắt đầu)","0–3 months (Beginners)"],["3–18 tháng (Nền tảng & Tăng cơ)","3–18 months (Foundation & Hypertrophy)"],["18+ tháng (Chuyên sâu & Thi đấu)","18+ months (Advanced & Contest)"],
+["Học phí / tháng (VNĐ)","Fee / month (VND)"],["Slot trống hiện tại","Open slots"],["Thời gian phản hồi","Response time"],
+["Thành tích & Chứng nhận nổi bật","Key achievements & credentials"],["Mô tả phong cách huấn luyện","Coaching style description"],["Điểm mạnh / Cam kết đồng hành","Strengths / Commitments"],
+["Hủy","Cancel"],["Lưu & Đồng bộ Cloud","Save & Sync Cloud"],
+["PHIÊN BẢN v5.0.0 • MỚI CẬP NHẬT","VERSION v5.0.0 • NEW UPDATE"],["Tính năng mới trên ProCoachMatch AI","What's new in ProCoachMatch AI"],
+["1. Unified Core v5.0.0: Hợp nhất phiên bản toàn hệ thống, mở rộng danh mục lên 10 Coach & Chuyên gia phủ kín mọi nhu cầu tập luyện, dinh dưỡng và phục hồi.","1. Unified Core v5.0.0: Unified system-wide version, catalog expanded to 10 Coaches & Specialists covering every training, nutrition and recovery need."],
+["3. Client Intelligence 2.0 & Consent Sync: Sửa lỗi đồng bộ quyền chia sẻ dữ liệu (shareConsent) trên thiết bị và tài khoản đăng nhập.","3. Client Intelligence 2.0 & Consent Sync: Fixed data-sharing consent (shareConsent) sync between device and signed-in account."],
+["4. Expert Collaboration thật (6 bước + Audit Log): Quy trình mời chuyên gia theo phạm vi dữ liệu được Client cấp quyền, hỗ trợ Chấp nhận / Từ chối, Thu hồi quyền và lưu lịch sử kiểm soát.","4. Real Expert Collaboration (6 steps + Audit Log): Invite specialists within the data scope the Client authorizes, with Accept / Decline, Revoke access and a saved audit history."],
+["5. AI Orchestration minh bạch: Phân định rõ 3 cấp độ Live AI, Demo AI và Planned — luôn giữ nguyên tắc con người duyệt quyết định chuyên môn.","5. Transparent AI Orchestration: Clear separation of 3 levels — Live AI, Demo AI and Planned — humans always approve professional decisions."],
+["Đang chạy bản v5.0.0","Running v5.0.0"],["Tải lại bản mới nhất","Reload latest version"],["Đã hiểu","Got it"],
+["Mở Coach Demo","Open Coach Demo"],["Soạn nháp kế hoạch theo phong cách Coach","Draft a plan in the Coach's style"],["Chuyển vai trò Demo","Switch Demo role"],
+["Kết nối trực tiếp /api/ai (Gemini) theo Style Imprint của Coach — có dự phòng cục bộ khi chạy offline. Coach luôn duyệt trước khi gửi học viên (Human-in-the-loop).","Connects directly to /api/ai (Gemini) using the Coach's Style Imprint — with a local fallback when offline. The Coach always approves before anything reaches clients (human-in-the-loop)."],
+["Workout / Giáo án","Workout / Program"],["Meals / Thực đơn","Meals / Meal plan"],["Supplement / Bổ sung","Supplement / Add-ons"],
+["Tạo bản nháp","Generate draft"],["Lưu style","Save style"],["Áp dụng bản nháp vào Workspace","Apply draft to Workspace"],
+["Học viên","Client"],["Sửa hồ sơ & giá sảnh","Edit profile & hall pricing"],
+["NGỰC (v1)","CHEST (v1)"],["NGỰC (v2)","CHEST (v2)"],["NGỰC","CHEST"],["LƯNG","BACK"],["VAI","SHOULDERS"],["TAY","ARMS"],["BỤNG","ABS"],["ĐÙI TRƯỚC","QUADS"],["ĐÙI SAU","HAMSTRINGS"],
+["Tổng:","Total:"],
+["📷 AI Scan ảnh món Việt","📷 AI Scan Vietnamese meal photo"],["AI Đổi món","AI Swap meal"],["✨ Đổi món","✨ Swap meal"],
+["Check-in thể trạng hằng tuần","Weekly body check-in"],
+["Ghi nhận cân nặng, vòng eo, mức năng lượng/giấc ngủ và ảnh tiến độ để Coach điều chỉnh kịp thời.","Log weight, waist, energy/sleep and progress photos so your Coach can adjust in time."],
+["✨ AI Tóm tắt & Gợi ý điều chỉnh","✨ AI Summary & adjustment tips"],
+["Cân nặng (kg)","Weight (kg)"],["Vòng eo (cm)","Waist (cm)"],["Năng lượng (1–10)","Energy (1–10)"],["Ghi chú cảm nhận / giấc ngủ","Notes on feeling / sleep"],["Ảnh tiến độ","Progress photo"],
+["+ Lưu Check-in tuần","+ Save weekly check-in"],
+["Chưa có dữ liệu check-in nào. Hãy nhập cân nặng tuần này ở form trên.","No check-in data yet. Enter this week's weight in the form above."],
+["Lịch thực phẩm bổ sung (Supplements)","Supplement schedule"],
+["💡 Lưu ý cho người mới (0–3 tháng): Thực phẩm bổ sung không bắt buộc — hãy ưu tiên tập đều và ăn đủ đạm từ bữa ăn chính trước.","💡 Note for beginners (0–3 months): Supplements are optional — prioritize consistent training and getting enough protein from main meals first."],
+["Quản lý liều dùng, thời điểm uống và đánh dấu hoàn thành hằng ngày.","Manage dosage, timing and tick off completion every day."],
+["+ Thêm Supplement","+ Add supplement"],["Tên sản phẩm","Product name"],["Liều lượng","Dosage"],["Thời điểm dùng","When to take"],["Ghi chú","Notes"],
+["Chưa có thực phẩm bổ sung nào. Bấm + Thêm Supplement để tạo.","No supplements yet. Click + Add supplement to create one."],
+["Kênh trao đổi 1-1","1-1 channel"],["Kênh trao đổi 1–1","1–1 channel"],
+["Kênh chung dành cho toàn bộ học viên thuộc Coach đang đăng nhập.","Shared channel for all clients of the signed-in Coach."],
+["Trao đổi","Discussion"],["TRAO ĐỔI","DISCUSSION"],["Cập nhật giáo án","Program update"],["CẬP NHẬT GIÁO ÁN","PROGRAM UPDATE"],
+["Ví dụ: 28","e.g. 28"],["Ví dụ: cơm, phở, trứng, cá, trái cây...","e.g. rice, pho, eggs, fish, fruit..."],["Ví dụ: sữa, nội tạng, đồ cay...","e.g. milk, offal, spicy food..."],
+["Ghi rõ hoặc nhập 'Không có'","Specify or enter 'None'"],
+["Ví dụ: ưu tiên progressive overload, RPE 7–9, kỹ thuật chuẩn, không tăng volume quá nhanh...","e.g. prioritize progressive overload, RPE 7–9, strict technique, don't raise volume too fast..."],
+["Bản nháp sẽ xuất hiện tại đây. Coach có thể sửa nội dung trước khi áp dụng.","The draft will appear here. The Coach can edit it before applying."],
+["Ngủ 7.5h, sức mạnh tăng đều...","Slept 7.5h, strength rising steadily..."],
+["Gửi clip rà Form (10–15s)","Send a form-check clip (10–15s)"],
+["4–5 buổi/tuần • Sáng","4–5 sessions/week • Morning"],["Không có","None"],["không có","none"],["không","none"],
+["< 45 phút","< 45 min"],["< 40 phút","< 40 min"],["< 50 phút","< 50 min"],["< 60 phút","< 60 min"],["< 30 phút","< 30 min"],["< 25 phút","< 25 min"],["< 35 phút","< 35 min"],
+["SẢNH COACH & HỆ ĐIỀU HÀNH 1-1","COACH HALL & 1-1 OS"],["Tải lại dữ liệu Coach","Reload Coach data"],["Tìm & So sánh Coach","Find & Compare Coaches"],["Hồ sơ Học viên","Client Profile"],["Bảng giá","Pricing"],
+["Nộp & Duyệt chứng chỉ","Submit & Review credentials"],["Đăng nhập / Đăng ký","Log In / Sign Up"],
+["Tìm Coach phù hợp ngay","Find your Coach now"],["Đăng ký làm Coach","Apply as a Coach"],
+["Bước 1 • Điền 1 lần cho mọi Coach","Step 1 • Fill in once for all Coaches"],["Hồ sơ tập luyện & Thể trạng ban đầu","Training profile & starting condition"],
+["Tự động tính điểm tương thích (%) theo từng Coach và gửi kèm khi chọn Coach","Compatibility (%) is calculated automatically per Coach and sent along when you choose one"],
+["Trình độ hiện tại","Current level"],["Mục tiêu chính","Primary goal"],["Ngân sách / tháng","Budget / month"],["Lịch rảnh","Availability"],["Dụng cụ tập luyện","Equipment"],["Chấn thương / Lưu ý","Injuries / Notes"],
+["Bước 2 • Huy hiệu chứng chỉ & Điểm tương thích","Step 2 • Credential badges & compatibility score"],["Hồ sơ Coach mẫu để minh họa","Sample Coach profiles for illustration"],
+["10 Coach & Chuyên gia đề xuất","10 recommended Coaches & Specialists"],["So sánh Coach đã chọn","Compare selected Coaches"],["Bảng so sánh trực diện các Coach đã chọn","Side-by-side comparison of selected Coaches"],["Xóa chọn","Clear selection"],
+["Bảng giá & Cơ chế phí minh bạch","Pricing & transparent fee structure"],
+["Ghi rõ bên thanh toán, phí kết nối 15% tháng đầu của Coach và gói công cụ vận hành cho Coach.","Clearly states who pays, the Coach's 15% matching fee in month one, and the operations toolkit plan for Coaches."],
+["HỌC VIÊN THANH TOÁN","CLIENT PAYS"],["Các gói dành cho Học viên","Plans for Clients"],["Có tuần tập thử","Trial week available"],["Tuần tập thử 1-1 (7 ngày)","1-1 trial week (7 days)"],
+["Học viên trả 299.000đ để trải nghiệm giáo án, chat 1-1 và 1 phiên rà form/thực đơn với Coach trước khi đăng ký gói tháng.","Clients pay 299,000đ to try the program, 1-1 chat and 1 form/meal review with a Coach before subscribing monthly."],
+["Xem điều kiện hoàn tiền tuần tập thử 299.000đ →","View 299,000đ trial week refund terms →"],
+["Gói đồng hành 1-1 theo tháng","Monthly 1-1 coaching plan"],
+["Tự tập nâng cao (Ghi Set + Đổi món)","Advanced self-training (Set logging + Meal swap)"],
+["Học viên trả 89.000đ/tháng để tự ghi từng set tạ, xem biểu đồ PR, tạo danh sách đi chợ và dùng 30 lượt hỗ trợ nháp/tháng.","Clients pay 89,000đ/month to log every set, view PR charts, generate grocery lists and use 30 AI drafts/month."],
+["COACH SỬ DỤNG & THANH TOÁN","COACH USES & PAYS"],["Cơ chế thu nhập & Gói phần mềm của Coach","Coach income model & software plan"],["15% tháng đầu • 0% từ tháng 2","15% in month 1 • 0% from month 2"],
+["Điều khoản sử dụng","Terms of Use"],["Chính sách dữ liệu (Nghị định 13/2023)","Data Policy (Decree 13/2023)"],["Điều kiện hoàn tiền tuần tập thử","Trial week refund terms"],
+["Kéo thả hoặc chọn ảnh","Drag & drop or choose a photo"],["Phân tầng:","Tier:"],["Chứng chỉ:","Credential:"],["Đơn vị cấp:","Issuer:"],["Số hiệu:","ID:"],["Đổi ảnh Coach","Change Coach photo"],["+ Chọn / Kéo thả ảnh","+ Choose / drag & drop photo"],
+["Slot trống","Open slots"],["Phản hồi","Response"],["Đánh giá","Rating"],["Điểm khớp","Match score"],["Tuần tập thử","Trial week"],["Đăng ký tháng","Monthly plan"],
+["✓ Đã thêm vào so sánh","✓ Added to compare"],["+ Thêm vào so sánh","+ Add to compare"],["✓ Đã xác minh","✓ Verified"],["! Cần bổ sung hồ sơ","! Docs needed"],["⏳ Chờ kiểm duyệt","⏳ Pending review"],
+["Đồng bộ: Mọi thiết bị (Supabase)","Sync: All devices (Supabase)"],["Đồng bộ: Chỉ máy này (chưa nối bảng coach_directory)","Sync: This device only (coach_directory table not connected)"],
+["Email hoặc mật khẩu không đúng.","Incorrect email or password."],["Email chưa được xác minh, vui lòng kiểm tra hộp thư.","Email not verified yet, please check your inbox."],["Email này đã được đăng ký.","This email is already registered."],["Mật khẩu cần tối thiểu 8 ký tự.","Password must be at least 8 characters."],["Thao tác quá nhanh, vui lòng thử lại sau ít phút.","Too many attempts, please try again in a few minutes."],
+["Bản nháp — chờ luật sư rà soát trước khi thu tiền thật.","Draft — pending lawyer review before real payments are collected."],
+["1. Nền tảng kết nối Học viên với Coach đã nộp chứng chỉ; ProCoachMatch AI không trực tiếp cung cấp dịch vụ huấn luyện.","1. The platform connects Clients with Coaches who have submitted credentials; ProCoachMatch AI does not directly provide coaching services."],
+["2. Giáo án và thực đơn cuối cùng do Coach phê duyệt và chịu trách nhiệm; nội dung AI chỉ là bản nháp.","2. Final programs and meal plans are approved by and are the responsibility of the Coach; AI content is only a draft."],
+["3. Không thay thế tư vấn y tế. Người có bệnh lý hoặc chấn thương cần hỏi bác sĩ trước khi tập.","3. Not a substitute for medical advice. People with medical conditions or injuries should consult a doctor before training."],
+["4. Học phí thanh toán qua nền tảng theo mức niêm yết; phí kết nối 15% tháng đầu trừ vào phần Coach nhận, từ tháng 2 là 0%.","4. Fees are paid through the platform at the listed price; the 15% matching fee in month one is deducted from the Coach's payout, 0% from month 2."],
+["5. Chứng chỉ giả hoặc sai lệch sẽ bị gỡ huy hiệu và khóa hồ sơ Coach.","5. Fake or misleading credentials will lead to badge removal and a locked Coach profile."],
+["Bản nháp — chờ luật sư rà soát (tham chiếu Nghị định 13/2023/NĐ-CP).","Draft — pending lawyer review (refers to Decree 13/2023/ND-CP)."],
+["• Dữ liệu thu thập: tài khoản, thể trạng, chấn thương/lưu ý, nhật ký tập, thực đơn, tin nhắn, tài liệu chứng chỉ của Coach.","• Data collected: account, body condition, injuries/notes, training logs, meal plans, messages, Coach credential documents."],
+["• Dữ liệu sức khỏe/thể trạng là dữ liệu nhạy cảm: chỉ xử lý khi có sự đồng ý rõ ràng của bạn và chỉ chia sẻ với Coach bạn chọn.","• Health/body data is sensitive: processed only with your explicit consent and shared only with the Coach you choose."],
+["• Tài liệu chứng chỉ lưu ở kho riêng tư, chỉ người duyệt được xem; số hiệu được che khi hiển thị công khai.","• Credential documents are stored privately and visible only to reviewers; ID numbers are masked in public view."],
+["• Quyền của bạn: truy cập, chỉnh sửa, xóa dữ liệu và rút lại đồng ý qua support@procoachmatch.ai.","• Your rights: access, edit, delete data and withdraw consent via support@procoachmatch.ai."],
+["Bản nháp — chờ luật sư rà soát.","Draft — pending lawyer review."],["• Tuần tập thử 7 ngày: 299.000đ.","• 7-day trial week: 299,000đ."],
+["• Hoàn 100% trong 72 giờ nếu Coach không phản hồi trong 24 giờ hoặc phạm vi dịch vụ không đúng mô tả.","• 100% refund within 72 hours if the Coach does not respond within 24 hours or the service scope does not match the description."],
+["• Ngoài các trường hợp trên, yêu cầu hoàn tiền được xem xét riêng. Thời hạn xử lý sẽ được ghi rõ sau khi luật sư rà soát.","• Outside the cases above, refund requests are reviewed individually. Processing times will be specified after lawyer review."],
+["Đã lưu hồ sơ & quyền cá nhân hóa trên thiết bị này.","Profile & personalization consent saved on this device."],["Đã lưu trên thiết bị (đang TẮT quyền chia sẻ dữ liệu).","Saved on this device (data-sharing consent is OFF)."],
+["Tôi đồng ý cho ProCoachMatch AI xử lý dữ liệu cá nhân và dữ liệu sức khỏe/thể trạng của tôi để ghép Coach và vận hành dịch vụ (theo Nghị định 13/2023/NĐ-CP).","I consent to ProCoachMatch AI processing my personal and health/body data to match Coaches and operate the service (per Decree 13/2023/ND-CP)."],
+["Họ và tên","Full name"],["Mật khẩu (tối thiểu 8 ký tự)","Password (min 8 chars)"],["Mật khẩu mới","New password"],["Xác nhận mật khẩu","Confirm password"],["Nhập tin nhắn...","Message..."],
+["Tất cả","All"],["Tầng 1, IFBB Pro","Tier 1, IFBB Pro"],["Tầng 2, PT","Tier 2, PT"],["Tầng 1 · IFBB Pro","Tier 1 · IFBB Pro"],["Tầng 2 · PT","Tier 2 · PT"],["Đang nhận học viên","Accepting clients"],
+["Huấn luyện viên","Trainer"],["Đã xác minh","Verified"],["Đang chờ duyệt","Pending"],["Cần rà soát","Needs review"],["Chưa có thông tin thành tích","No achievements listed yet"],
+["Phản hồi ","Responds "],
+["Đã chọn chuyên gia. Kiểm tra phạm vi dữ liệu & sự đồng ý của Client trước khi mời.","Specialist selected. Check the data scope & Client consent before inviting."],
+["Cần Client bật đồng ý chia sẻ dữ liệu trước khi mời chuyên gia.","The Client must enable data-sharing consent before a specialist can be invited."],
+["Tiến độ tập luyện","Training progress"],["Dinh dưỡng","Nutrition"],["Check-in và phản hồi","Check-ins & feedback"],["Chọn ít nhất một phạm vi dữ liệu.","Select at least one data scope."],
+["Cấp quyền chia sẻ dữ liệu theo phạm vi","Grant data access by scope"],["Gửi lời mời tới","Send invite to"],
+["Đã gửi lời mời phối hợp tới","Collaboration invite sent to"],["(có lưu Audit Log)","(saved to Audit Log)"],
+["đã chấp nhận tham gia case — mở quyền xem đúng phạm vi","accepted the case — access opened for the granted scope"],["đã từ chối lời mời","declined the invite"],["Đã thu hồi toàn bộ quyền truy cập dữ liệu của","Revoked all data access for"],
+["Đang phối hợp (Active)","Collaborating (Active)"],["Đã từ chối","Declined"],["Đã thu hồi quyền","Access revoked"],["Chờ chuyên gia xác nhận","Awaiting specialist"],
+["Chưa có lời mời phối hợp nào. Hãy chọn chuyên gia và phạm vi dữ liệu ở trên.","No collaboration invites yet. Choose a specialist and data scope above."],
+["Chuyên gia Chấp nhận","Specialist accepts"],["Từ chối","Decline"],["Thu hồi quyền (Revoke)","Revoke access"],
+["THỊ TRƯỜNG COACH","COACH MARKETPLACE"],["COACH ĐÃ XÁC MINH","VERIFIED COACHES"],
+["Trang chủ","Home"],["Giáo án","Workout"],["Bổ sung","Supps"],["Chuyên gia","Specialists"],
+["Tháng thứ","Month"],
+], [
+["Tuần trước:","Last week:"],
+["Tiến độ buổi tập","Workout progress"],["Tổng khối lượng (Volume)","Total volume"],["Kỷ lục mới (PR)","New PRs"],["⇄ Đổi bài tương đương","⇄ Swap equivalent exercise"],["Đổi bài tương đương","Swap equivalent exercise"],
+["🛒 Danh sách đi chợ","🛒 Grocery list"],["So sánh tiến độ","Progress comparison"],["Cân nặng:","Weight:"],["Vòng eo:","Waist:"],
+["Tải lên từ 2 ảnh tiến độ trở lên để tự động ghép so sánh Trước – Sau tại đây.","Upload 2 or more progress photos to automatically build a Before – After comparison here."],
+["Ngủ 7.5h, đã quen kỹ thuật Bench Press và Squat, không còn đau mỏi lưng.","Slept 7.5h, now used to Bench Press and Squat technique, no more back soreness."],
+["Ngày đầu tuần tập thử, Coach chỉnh tư thế rất kỹ.","First day of the trial week, the Coach corrected my posture very carefully."],
+["Ngủ đủ 7.5h, sức mạnh Bench Press tăng đều.","Slept a full 7.5h, Bench Press strength rising steadily."],
+["Ngủ 7.5h, Bench Press lên được 65kg x 8 khá nhẹ.","Slept 7.5h, Bench Press reached 65kg x 8 fairly easily."],
+["Tuần đầu làm quen giáo án mới, hơi mỏi vai nhẹ.","First week on the new program, slight shoulder soreness."],
+["Coach Trần Minh","Coach Tran Minh"],["Coach Liêm Lưu","Coach Liem Luu"],["Coach Liêm","Coach Liem"],
+["Chào Minh Anh! Hôm nay ngày 4/7 tuần tập thử, em hoàn thành bài Bench Press rồi bấm Check-in nhé. Nếu trưa nay ăn ngoài văn phòng thì bấm '✨ Đổi món' trên thực đơn!","Hi Minh Anh! It's day 4/7 of your trial week — finish the Bench Press, then hit Check-in. If you're eating out at the office today, tap '✨ Swap meal' on your meal plan!"],
+["Chào Minh Anh! Tuần này em tăng nhẹ 2.5kg ở bài Bench Press và thử bấm nút 'AI Đổi món' nếu trưa nay ăn cơm văn phòng nhé.","Hi Minh Anh! This week add 2.5kg to the Bench Press, and try the 'AI Swap meal' button if you're having office lunch today."],
+["Chào bạn! Tuần này mình tăng nhẹ mức tạ ở bài Bench Press nhé.","Hi! This week let's slightly increase the weight on Bench Press."],
+["Dạ em nhận rồi, em sẽ ghi lại từng set ạ.","Got it, I'll log every set."],
+["[Video Form-Check: bench_press_set2.mp4] Em gửi clip set 2 nhờ anh kiểm tra góc khuỷu tay giúp em ạ!","[Video Form-Check: bench_press_set2.mp4] Sending my set 2 clip — could you check my elbow angle?"],
+["[Video Form-Check: squat_set2.mp4] Em gửi clip squat tuần này nhờ anh xem giúp độ sâu ạ!","[Video Form-Check: squat_set2.mp4] Sending this week's squat clip — could you check my depth?"],
+["[Video Form-Check: incline_press_95kg.mp4] Em gửi clip bài Incline Press 95kg x 6 reps RPE 9 ạ!","[Video Form-Check: incline_press_95kg.mp4] Sending my Incline Press clip, 95kg x 6 reps at RPE 9!"],
+["Anh ơi hôm nay phòng đông quá không có ghế Bench Press, em bấm Đổi bài tương đương sang Dumbbell Floor Press nhé!","The gym is packed today and there's no Bench Press station, so I'll use Swap equivalent exercise and switch to Dumbbell Floor Press!"],
+["GÓI ĐANG KÍCH HOẠT • NGÀY 4/7 TUẦN TẬP THỬ (299.000Đ)","ACTIVE PLAN • DAY 4/7 OF TRIAL WEEK (299,000Đ)"],
+["Quyền lợi tuần thử: ✓ Giáo án cá nhân • ✓ Chat 1-1 • ✓ 1 phiên rà Form/Thực đơn","Trial benefits: ✓ Personal program • ✓ 1-1 chat • ✓ 1 Form/Meal review"],
+["Hoàn 100% nếu Coach không phản hồi trong 24h. Sau ngày 7 có thể nâng cấp gói tháng","100% refund if the Coach doesn't respond within 24h. After day 7 you can upgrade to the monthly plan"],
+["Nâng cấp gói tháng →","Upgrade to monthly plan →"],["Đang theo dõi","Tracking"],
+["Đã tua nhanh +7 ngày","Fast-forwarded +7 days"],["(Tổng +7 ngày)","(Total +7 days)"],["(Tổng +14 ngày)","(Total +14 days)"],
+["— cập nhật biểu đồ cân nặng & cảnh báo Retention!","— weight chart & Retention alerts updated!"],
+["Mô phỏng sau","Simulated after"],["ngày: tiến độ bám sát mục tiêu.","days: progress is on track."],
+["Đã đổi món Việt mẫu (chế độ cục bộ — kết nối /api/ai trên Vercel để dùng Gemini thật).","Swapped to a sample Vietnamese meal (local mode — connect /api/ai on Vercel to use real Gemini)."],
+["Đang dùng bản nháp cục bộ (deploy kèm GEMINI_API_KEY trên Vercel để chạy Gemini AI trực tiếp).","Using a local draft (deploy with GEMINI_API_KEY on Vercel to run Gemini AI live)."],
+["⚡ Tiết kiệm ~40 phút soạn thủ công • Chờ Coach duyệt","⚡ Saves ~40 min of manual drafting • Awaiting Coach approval"],
+["Có thể chỉnh sửa trực tiếp JSON bên dưới trước khi áp dụng","You can edit the JSON below directly before applying"],
+["Xem trước giáo án nhóm cơ:","Program preview for muscle group:"],["bài tập)","exercises)"],
+["Xem trước thực đơn AI soạn","AI meal plan preview"],["Xem trước lịch Supplements","Supplement schedule preview"],
+["✨ AI Tóm tắt Check-in (Human-in-the-loop)","✨ AI Check-in Summary (Human-in-the-loop)"],
+["Tiến độ ổn định — Coach có thể duyệt giữ nguyên macro hiện tại và tăng nhẹ 2.5kg ở bài tập chính tuần tới.","Steady progress — the Coach can approve keeping current macros and adding 2.5kg on the main lift next week."],
+["Tiến độ ổn định","Steady progress"],["Cảnh báo giữ chân","Retention alert"],["Cần Coach chú ý","Needs Coach attention"],
+["Năng lượng đang thấp — Coach nên cân nhắc giữ nguyên hoặc tăng nhẹ 100–150 kcal carb quanh buổi tập và kiểm tra giấc ngủ.","Energy is low — the Coach should consider keeping macros or adding 100–150 kcal of carbs around training, and check sleep."],
+["Cân nặng hiện tại","Current weight"],["thay đổi","change"],["so với mốc đầu","vs. the starting point"],["Mức năng lượng:","Energy level:"],
+["Gợi ý cho Coach duyệt:","Suggestion for the Coach to approve:"],
+["Cần ít nhất 1 lần Check-in để AI phân tích.","At least 1 check-in is needed for AI analysis."],["Đang phân tích...","Analyzing..."],
+["Coach OS Demo 2.0: Quản lý 3 học viên thực tế, gửi nhắc giữ chân 1-click & xem trước bản nháp AI trực quan!","Coach OS Demo 2.0: Manage 3 realistic clients, send 1-click retention nudges & preview AI drafts visually!"],
+["Client Demo 2.0: Thử tick Done vào 1 set tạ để bật đồng hồ nghỉ & tính PR, hoặc chuyển sang Coach OS View ở thanh trên!","Client Demo 2.0: Tick Done on a set to start the rest timer & track PRs, or switch to Coach OS View in the bar above!"],
+["Coach OS Demo • Đồng bộ chéo với Client","Coach OS Demo • Cross-synced with Client"],["Client 1-1 Demo • Minh Anh (Tuần tập thử)","Client 1-1 Demo • Minh Anh (Trial week)"],
+["Client Demo • Đầy đủ dữ liệu mẫu","Client Demo • Full sample data"],
+["Hồ sơ đang mở:","Open profile:"],["⏩ +7 ngày mô phỏng","⏩ +7 simulated days"],
+["Minh Anh (Tuần tập thử)","Minh Anh (Trial week)"],["Quang Huy (Cảnh báo giữ chân)","Quang Huy (Retention alert)"],["Hoàng Nam (Thi đấu Men's Physique)","Hoang Nam (Men's Physique contest)"],
+["Giảm mỡ & Tăng cơ nền tảng (Người mới)","Fat loss & foundation muscle gain (Beginner)"],["Giảm mỡ & Tăng cơ nền tảng","Fat loss & foundation muscle gain"],["Tăng cơ nền tảng","Foundation muscle gain"],
+["Contest Prep • Siết mỡ giữ cơ","Contest Prep • Cutting while keeping muscle"],["Siết mỡ giữ cơ","Cutting while keeping muscle"],
+["⚡ Gửi mẫu nhắc check-in 1-click","⚡ Send 1-click check-in reminder"],
+["học viên mẫu","sample clients"],["cảnh báo Retention","Retention alerts"],["ngày mô phỏng","simulated days"],
+["Đang xem dưới góc nhìn Chuyên gia được mời: chỉ mở khóa Dinh dưỡng & Check-in theo quyền Client cấp!","Viewing as an invited Specialist: only Nutrition & Check-in are unlocked per the Client's permissions!"],
+["Specialist View • Phạm vi được cấp quyền","Specialist View • Granted scope"],["Chuyên gia không được Client cấp quyền xem mục này","The Client has not granted the Specialist access to this section"],
+["Học viên mới","New client"],["Học viên trung cấp","Intermediate client"],["Học viên nâng cao","Advanced client"],["Học viên Demo","Demo client"],["Học viên mẫu (Demo)","Sample client (Demo)"],["Học viên mẫu","Sample client"],
+["Chưa có tin nhắn. Bắt đầu trao đổi tại đây.","No messages yet. Start the conversation here."],["Chưa có thông báo trong nhóm.","No announcements in the group yet."],
+["Đang ở Coach Demo. Dữ liệu chỉ dùng để mô phỏng, không lưu Cloud.","In Coach Demo. Data is for simulation only and is not saved to the Cloud."],
+["Đang ở Client Demo với đầy đủ dữ liệu mẫu (Workout, Meals AI, Check-in, Chat).","In Client Demo with full sample data (Workout, Meals AI, Check-in, Chat)."],
+["học viên demo • Ưu tiên ghép theo số tháng kinh nghiệm","demo clients • Matching prioritised by months of experience"],
+["học viên • Cảnh báo dựa trên mốc cập nhật hồ sơ/check-in gần nhất","clients • Alerts based on the latest profile/check-in update"],
+["Demo mode: dữ liệu chưa được lưu Cloud.","Demo mode: data is not saved to the Cloud."],
+["Không lưu được","Could not save"],["Hãy chạy file SQL đi kèm.","Please run the accompanying SQL file."],
+["Đã đồng bộ Workout, Logs, Meals và Supplements lên SQL.","Workout, Logs, Meals and Supplements synced to SQL."],
+["Không gửi được tin nhắn:","Could not send message:"],
+["Đã lưu style imprint trên trình duyệt này.","Style imprint saved in this browser."],["JSON chưa hợp lệ. Hãy kiểm tra bản nháp trước khi áp dụng.","Invalid JSON. Please check the draft before applying."],
+["Bản nháp Workout thiếu muscleGroup hoặc exercises.","The Workout draft is missing muscleGroup or exercises."],["Bản nháp Meals phải là một danh sách.","The Meals draft must be a list."],["Bản nháp Supplement phải là một danh sách.","The Supplement draft must be a list."],
+["Đã áp dụng bản nháp. Coach cần rà soát trước khi gửi học viên.","Draft applied. The Coach should review it before sending to the client."],
+["Đã áp dụng bản nháp! Bấm '🏋️ Client View' trên thanh Demo để xem ngay dưới góc nhìn học viên.","Draft applied! Click '🏋️ Client View' in the Demo bar to see it from the client's side."],
+["Dumbbell Floor Press (Tập tại nhà)","Dumbbell Floor Press (Home workout)"],["Push-up / Hít đất chậm 3-1-1","Push-up / Slow push-up 3-1-1"],["Pull-up trợ lực / Dây kháng lực","Assisted pull-up / Resistance band"],
+["Inverted Row (Tại nhà)","Inverted Row (At home)"],["Goblet Squat (Tạ đơn)","Goblet Squat (Dumbbell)"],["Bodyweight Split Squat (Tại nhà)","Bodyweight Split Squat (At home)"],["(Thay thế tại nhà)","(Home substitute)"],
+["Cơm tấm sườn nướng bỏ mỡ (150g cơm + 130g sườn nạc + dưa leo)","Grilled pork broken rice, fat trimmed (150g rice + 130g lean pork chop + cucumber)"],["Cơm tấm sườn nướng bỏ mỡ (150g cơm + 130g sườn nạc)","Grilled pork broken rice, fat trimmed (150g rice + 130g lean pork chop)"],
+["Phở bò tái ít bánh (140g thịt bò tái + 150g bánh phở + rau thơm)","Rare beef pho, less noodles (140g rare beef + 150g pho noodles + herbs)"],
+["Bún thịt nướng nạc ít mỡ (130g thịt nướng + 160g bún + rau sống)","Lean grilled pork vermicelli (130g grilled pork + 160g vermicelli + fresh greens)"],
+["150g cá hồi áp chảo + 180g khoai lang luộc + rau luộc","150g pan-seared salmon + 180g boiled sweet potato + boiled vegetables"],
+["3 quả trứng ốp la ít dầu + 2 lát bánh mì nguyên cám + 1 hộp sữa chua Hy Lạp","3 fried eggs in little oil + 2 slices whole-grain bread + 1 Greek yogurt"],
+["Đã đổi sang bài tập tương đương:","Swapped to an equivalent exercise:"],["Đang đổi...","Swapping..."],["AI đã đổi món Việt tương đương macro!","AI swapped to a Vietnamese meal with equivalent macros!"],
+["AI đang phân tích ảnh bữa ăn Việt...","AI is analyzing the Vietnamese meal photo..."],["Bữa AI Scan (Demo)","AI Scan meal (Demo)"],["Bữa AI Scan","AI Scan meal"],["Món ăn Việt (AI nhận diện)","Vietnamese dish (AI detected)"],
+["AI đã nhận diện món ăn và tự điền vào bảng Meals!","AI recognized the dish and filled in the Meals table!"],
+["Đã thêm bữa ăn mô phỏng từ ảnh (triển khai /api/ai kèm GEMINI_API_KEY để nhận diện ảnh thật).","Added a simulated meal from the photo (deploy /api/ai with GEMINI_API_KEY for real recognition)."],
+["⏳ Đang gọi Gemini AI (/api/ai) soạn bản nháp theo phong cách Coach...","⏳ Calling Gemini AI (/api/ai) to draft in the Coach's style..."],
+["Gemini AI đã tạo bản nháp! Coach hãy rà soát rồi bấm Áp dụng.","Gemini AI created a draft! Coach, please review it and click Apply."],
+["Nhờ Coach xem giúp góc lưng & độ sâu giúp em nhé!","Could you check my back angle & depth, Coach?"],
+["Đã đính kèm thông tin clip Form-check — bấm Gửi để gửi vào khung Chat 1-1.","Form-check clip info attached — click Send to post it in the 1-1 chat."],
+["Bữa 1","Meal 1"],["Bữa 2","Meal 2"],["Bữa 3","Meal 3"],["Bữa 4","Meal 4"],
+["150g ức gà + 180g cơm trắng + 100g bông cải xanh","150g chicken breast + 180g white rice + 100g broccoli"],["150g thịt bò nạc + 200g khoai lang luộc","150g lean beef + 200g boiled sweet potato"],
+["150g ức gà áp chảo + 180g cơm trắng + 100g bông cải xanh","150g pan-seared chicken breast + 180g white rice + 100g broccoli"],["150g thịt bò nạc + 200g khoai lang luộc + salad","150g lean beef + 200g boiled sweet potato + salad"],
+["150g thịt bò nạc + 200g khoai lang luộc + salad dầu giấm","150g lean beef + 200g boiled sweet potato + vinaigrette salad"],
+["4 quả trứng gà + 2 lát bánh mì nguyên cám + 1 hộp sữa chua Hy Lạp","4 eggs + 2 slices whole-grain bread + 1 Greek yogurt"],["200g ức gà + 220g cơm trắng + rau củ luộc","200g chicken breast + 220g white rice + boiled vegetables"],
+["180g cá hồi áp chảo + 200g khoai lang + măng tây","180g pan-seared salmon + 200g sweet potato + asparagus"],
+["200g lòng trắng trứng + 50g yến mạch + 1 quả chuối","200g egg whites + 50g oats + 1 banana"],["200g ức gà hấp + 150g cơm gạo lứt + 150g bông cải","200g steamed chicken breast + 150g brown rice + 150g broccoli"],
+["200g cá diêu hồng hấp + 150g khoai lang trắng","200g steamed tilapia + 150g white sweet potato"],["180g thăn nội bò + 200g rau xanh","180g beef tenderloin + 200g leafy greens"],
+["Nguồn protein nạc + carb dễ tiêu + trái cây","Lean protein + easy-to-digest carbs + fruit"],["Thịt/cá + cơm hoặc khoai + rau","Meat/fish + rice or potato + vegetables"],["Sữa chua/ whey + yến mạch + trái cây","Yogurt / whey + oats + fruit"],["Protein nạc + carb + chất béo tốt","Lean protein + carbs + healthy fats"],
+["Ngay sau tập","Right after training"],["Sau tập","After training"],["Pha với 250ml nước lọc","Mix with 250ml water"],["Bất kỳ lúc nào trong ngày","Any time of day"],["Bất kỳ lúc nào","Any time"],
+["Uống đủ 2.5–3L nước/ngày","Drink 2.5–3L of water/day"],["Duy trì đều hằng ngày","Take consistently every day"],["Chỉ dùng bổ sung nếu bữa ăn thiếu đạm","Only supplement if meals fall short on protein"],["Bổ sung khi bữa ăn chưa đủ đạm","Use when meals lack protein"],
+["Giai đoạn siết 4 tuần cuối","Final 4-week cutting phase"],["2 viên","2 capsules"],["Trước ngủ","Before bed"],["Hỗ trợ phục hồi hệ thần kinh","Supports nervous-system recovery"],
+["Trước tập nếu phù hợp","Before training if suitable"],["Cần rà soát dung nạp và chống chỉ định trước khi duyệt","Review tolerance and contraindications before approval"],["Theo nhãn sản phẩm / đánh giá của Coach","Per product label / Coach's assessment"],
+["Theo lượng protein còn thiếu từ khẩu phần","Based on the protein still missing from the diet"],["Khi thuận tiện trong ngày","Whenever convenient during the day"],["Thực phẩm bổ sung, không thay thế bữa ăn","A supplement, not a meal replacement"],
+["Coach xác nhận mức phù hợp và tình trạng sức khỏe","Coach confirms a suitable amount and your health status"],["Thời điểm thuận tiện, duy trì đều","Any convenient time, take consistently"],["3–5 g/ngày","3–5 g/day"],
+["Tuần này tăng ca hơi nhiều nên bỏ lỡ 1 buổi chân.","Worked a lot of overtime this week and missed one leg session."],
+["Dạ tuần vừa rồi công ty em chạy dự án nên em chưa kịp cập nhật cân nặng ạ.","My company was running a project last week so I didn't get to update my weight."],
+["Độ nét lưng và vai giữa lên rõ, giữ sức mạnh Bench 105kg.","Back and side-delt definition improved clearly, Bench strength held at 105kg."],["Giảm đều 0.9kg/tuần đúng lộ trình Peak Week.","Losing a steady 0.9kg/week, right on the Peak Week schedule."],
+["Tiến độ siết rất nét! Giữ nguyên lượng carb tuần này và gửi clip Front Double Biceps sau buổi ngực nhé.","Cutting progress looks sharp! Keep carbs the same this week and send a Front Double Biceps clip after chest day."],
+["Tuần tập thử 7 ngày (299.000đ) • Ngày 4/7","7-day trial week (299,000đ) • Day 4/7"],["Gói đồng hành 1-1 Tháng thứ 3 (2.800.000đ/tháng)","1-1 coaching plan • Month 3 (2,800,000đ/month)"],["Gói Chuyên sâu Thi đấu (3.800.000đ/tháng)","Contest Advanced plan (3,800,000đ/month)"],
+["Phạm Gia Bảo (Phục hồi & Dinh dưỡng)","Pham Gia Bao (Recovery & Nutrition)"],
+["Coach OS (Nhắc tự động đã duyệt)","Coach OS (Approved auto-reminder)"],["Đã chuyển sang hồ sơ:","Switched to profile:"],["Đã gửi tin nhắn nhắc giữ chân tới","Retention reminder sent to"],
+["Đã khôi phục toàn bộ dữ liệu Demo về trạng thái ban đầu!","All Demo data has been reset to its initial state!"],
+["⏱ Hết giờ nghỉ! Sẵn sàng vào set tiếp theo.","⏱ Rest over! Get ready for the next set."],["Nghỉ phục hồi ATP trước set tiếp theo","Resting to recover ATP before the next set"],
+["🛒 Danh sách nguyên liệu đi chợ tự động (từ thực đơn hiện tại)","🛒 Auto grocery ingredient list (from the current meal plan)"],
+["Huấn luyện theo dữ liệu: mức tạ, RPE và tempo được theo dõi từng set để điều chỉnh giáo án và dinh dưỡng mỗi tuần.","Data-driven coaching: weight, RPE and tempo are tracked every set to adjust training and nutrition each week."],
+["Tăng cơ","Muscle gain"],["Sửa kỹ thuật","Technique correction"],["Thi đấu IFBB","IFBB contest"],["Siết mỡ","Cutting"],["Giảm mỡ bền vững","Sustainable fat loss"],["Giảm mỡ","Fat loss"],
+["Tỷ lệ V-Taper","V-Taper proportions"],["Thi đấu","Competition"],["Quản lý phục hồi","Recovery management"],["Nền tảng thể lực","Fitness foundation"],["Hiệu chỉnh tư thế","Posture correction"],["Dân văn phòng","Office workers"],
+["Ăn chay / Thuần chay","Vegetarian / Vegan"],["Cơm văn phòng / Ăn ngoài","Office lunch / Eating out"],["Ngân sách tiết kiệm","Budget-friendly"],["Giảm mỡ & Tăng cơ","Fat loss & muscle gain"],
+["Tập tại nhà","Home workouts"],["Làm ca / Giờ linh hoạt","Shift work / Flexible hours"],["Ngủ ít / Phục hồi","Low sleep / Recovery"],["Người mới từ số 0","Beginners from zero"],
+["Cardio & Chạy bộ","Cardio & Running"],["Phân tích số liệu","Data analysis"],["Thể thao phối hợp","Multi-sport"],["Phục hồi chấn thương","Injury recovery"],["Đau lưng / Cổ vai gáy","Back / Neck & shoulder pain"],["Chuyên gia phối hợp","Collaborating specialist"],
+["Thẻ IFBB Pro Men's Physique","IFBB Pro Card Men's Physique"],["Thẻ IFBB Pro","IFBB Pro Card"],["Huy chương Vàng Men's Physique Quốc tế","International Men's Physique Gold Medal"],
+["Vô địch Thể hình Quốc gia, hạng 80kg","National Bodybuilding Champion, 80kg class"],["Liên đoàn Cử tạ & Thể hình VN","Vietnam Weightlifting & Bodybuilding Federation"],["Chứng chỉ Dinh dưỡng Thể thao Quốc tế","International Sports Nutrition Certificate"],
+["Chứng chỉ Huấn luyện Viên Thể hình Chuyên nghiệp","Professional Bodybuilding Coach Certificate"],["VĐV Chuyên nghiệp Men's Physique","Professional Men's Physique Athlete"],["Chứng chỉ HLV Cá nhân & Cơ sinh học","Personal Trainer & Biomechanics Certificate"],
+["Kiện tướng Thể hình Quốc gia & Thế giới","National & World Bodybuilding Master"],["HCV Giải Vô địch Thể hình Thế giới","Gold Medal, World Bodybuilding Championship"],["7x Pro • 10 Điểm vòng loại đỉnh cao","7x Pro • 10 elite qualifying points"],["Top 3 Giải Chuyên nghiệp Châu Á","Top 3 at the Asian Professional Championship"],
+["Chứng chỉ HLV Cá nhân NASM-CPT","NASM-CPT Personal Trainer Certificate"],["Chứng nhận Hiệu chỉnh Vận động (CES)","Corrective Exercise Specialist (CES)"],["Chứng chỉ Dinh dưỡng Precision Nutrition Level 1 (PN1)","Precision Nutrition Level 1 (PN1) Certificate"],
+["Chứng chỉ HLV Cá nhân ACE-CPT","ACE-CPT Personal Trainer Certificate"],["Chứng chỉ HLV Cá nhân Quốc tế NSCA-CPT","NSCA-CPT International Personal Trainer Certificate"],["Chuyên viên Huấn luyện Kháng lực Tại nhà","Home Resistance Training Specialist"],
+["Chứng chỉ Huấn luyện Chạy bộ UESCA","UESCA Running Coach Certificate"],["Nhà Sinh lý học Vận động ACSM-EP","ACSM-EP Exercise Physiologist"],["Thạc sĩ Y học Thể thao","Master's in Sports Medicine"],["Đại học Y Dược / Sports Medicine Board","University of Medicine & Pharmacy / Sports Medicine Board"],["Chứng chỉ Hiệu chỉnh Vận động NASM-CES","NASM-CES Corrective Exercise Certificate"],
+["PT phù hợp người mới","PT suited to beginners"],
+["Đồng hành xây dựng nền tảng sức mạnh và thẩm mỹ bền vững cho người tập trung cấp đến nâng cao. Chú trọng kỹ thuật chuẩn xác và khả năng duy trì quanh năm.","Supports building lasting strength and aesthetics for intermediate to advanced lifters, with a focus on precise technique and year-round sustainability."],
+["Tập trung tối ưu tỷ lệ vai – lưng – eo theo tiêu chuẩn Men's Physique.","Focuses on optimizing shoulder–back–waist proportions to Men's Physique standards."],
+["Chuyên kèm người mới bắt đầu từ con số 0 (0–3 tháng), dân văn phòng đau mỏi cổ vai gáy và người muốn giảm mỡ an toàn không nhịn ăn cực đoan.","Specializes in coaching true beginners (0–3 months), office workers with neck & shoulder pain, and people who want to lose fat safely without extreme fasting."],
+["Thiết kế giáo án 30–45 phút tại nhà (bodyweight, dây kháng lực hoặc tạ đơn) cho người làm ca kíp, ngủ dưới 6 tiếng hoặc không có thời gian đến phòng gym.","Designs 30–45 minute home programs (bodyweight, resistance bands or dumbbells) for shift workers, people sleeping under 6 hours, or those with no time to get to the gym."],
+["Huấn luyện dựa trên chỉ số vận động hằng ngày (số bước, vùng nhịp tim Zone 2, TDEE) kết hợp tập kháng lực giúp giảm mỡ bền vững và tăng sức bền tim mạch.","Coaching based on daily activity metrics (steps, Zone 2 heart rate, TDEE) combined with resistance training for sustainable fat loss and better cardiovascular endurance."],
+["Thạc sĩ Y học Thể thao & Chuyên gia Hiệu chỉnh Vận động (NASM-CES).","Master's in Sports Medicine & Corrective Exercise Specialist (NASM-CES)."],
+["Hoàng Nam • 16 tuần","Hoang Nam • 16 weeks"],["Giáo án phân kỳ rất rõ, mỗi tuần nhìn biểu đồ tạ và cân nặng đều đi đúng hướng, không bị mệt mỏi quá sức.","The periodized program is very clear — every week the weight and bodyweight charts move the right way, with no overreaching."],
+["Minh Tuấn • Contest Prep","Minh Tuan • Contest Prep"],["Coach chỉnh từng chi tiết posing và kiểm soát carb tuần cuối cực chuẩn.","The Coach fine-tuned every posing detail and controlled final-week carbs perfectly."],
+["Đức Anh • 12 tuần","Duc Anh • 12 weeks"],["Vai và lưng trên cải thiện rõ rệt sau 3 tháng, Coach phản hồi clip tập rất nhanh.","Shoulders and upper back improved noticeably after 3 months, and the Coach replies to training clips very quickly."],
+["Quốc Bảo • 8 tuần","Quoc Bao • 8 weeks"],["Thực đơn dễ ăn, toàn món Việt quen thuộc nên mình theo được 100%.","Easy-to-eat meal plan with familiar Vietnamese dishes, so I could follow it 100%."],
+["Thành Đạt • 20 tuần","Thanh Dat • 20 weeks"],["Cách Coach tính toán khối lượng tập giúp mình không bị chấn thương vai như trước nữa.","The way the Coach calculates training volume means I no longer get shoulder injuries like before."],
+["Hữu Phước • 10 tuần","Huu Phuoc • 10 weeks"],["Được thầy sửa kỹ thuật từng bài cơ bản thấy vào cơ khác hẳn.","Having each basic lift corrected made the muscle engagement completely different."],
+["Thu Hà • Mới tập 8 tuần","Thu Ha • Beginner, 8 weeks"],["Mình chưa từng bước chân vào phòng gym bao giờ, nhờ Coach hướng dẫn từng chút mà giảm được 4.5kg rất nhẹ nhàng.","I'd never set foot in a gym, and with the Coach guiding me step by step I lost 4.5kg very comfortably."],
+["Minh Anh • 6 tuần","Minh Anh • 6 weeks"],["Hết hẳn đau lưng dưới khi ngồi văn phòng, thực đơn cơm nhà siêu dễ làm.","My lower-back pain from office sitting is gone, and the home-cooked meal plan is super easy."],
+["Lan Phương • Ăn chay 10 tuần","Lan Phuong • Vegetarian, 10 weeks"],["Mình ăn chay trường và hay đặt đồ ăn ngoài, nhờ Coach Vy thiết kế thực đơn đậu hũ, nấm, sữa hạt mà giảm 4kg vẫn khỏe.","I'm fully vegetarian and often order takeout; Coach Vy designed a tofu, mushroom and nut-milk menu and I lost 4kg while staying healthy."],
+["Hoàng Phúc • Làm ca đêm 8 tuần","Hoang Phuc • Night shift, 8 weeks"],["Lịch làm ca của mình đổi liên tục, Coach Khánh chia bài tập tại nhà 35 phút cực kỳ dễ theo.","My shift schedule keeps changing; Coach Khanh split the home workouts into 35 minutes and they're very easy to follow."],
+["Minh Khôi • 12 tuần","Minh Khoi • 12 weeks"],["Mình thích chạy bộ và đá bóng cuối tuần, Coach Quân sắp xếp lịch tạ + cardio không hề bị quá tải khớp gối.","I like running and weekend football; Coach Quan arranged weights + cardio so my knees never got overloaded."],
+["Anh Tú • Thoát vị nhẹ L4-L5","Anh Tu • Mild L4-L5 herniation"],["Tập 10 tuần cùng Coach Bảo mình hết hẳn tê mỏi lưng dưới và quay lại tập Squat an toàn.","After 10 weeks with Coach Bao my lower-back numbness is gone and I'm back to squatting safely."],
+["Checklist 4 chỉ số cần kiểm tra trước khi tăng khối lượng tập (Volume)","4-point checklist before increasing training volume"],["Cách chia đạm cho người đi làm bận rộn ăn cơm văn phòng","How to split protein for busy office workers eating office lunches"],
+["3 lỗi sai phổ biến khi tập Lateral Raise khiến cầu vai trên bị mỏi thay vì vai giữa","3 common Lateral Raise mistakes that tire the upper traps instead of the side delts"],["Khi nào nên dùng Deload Week để bứt phá mức tạ mới?","When should you use a Deload Week to break through to new weights?"],
+["Phân tích chỉ số RPE trong giáo án Hypertrophy","Analyzing RPE in a Hypertrophy program"],["Nguyên tắc vàng giữ cột sống an toàn khi Squat và Deadlift","Golden rules for keeping the spine safe in Squat and Deadlift"],
+["Lộ trình 3 buổi/tuần cho người mới chưa từng cầm tạ","A 3-session/week roadmap for people who've never held a weight"],["Gợi ý 7 bữa ăn văn phòng dưới 60.000đ vẫn đạt 35g Protein","7 office meal ideas under 60,000đ that still hit 35g protein"],
+["Cách điều chỉnh cường độ tập khi đêm hôm trước bạn chỉ ngủ được 5 tiếng","How to adjust training intensity when you slept only 5 hours the night before"],["Kết hợp 8.000 bước/ngày và 3 buổi tạ để đốt mỡ mà không mất cơ","Combine 8,000 steps/day and 3 lifting sessions to burn fat without losing muscle"],
+["5 bài kích hoạt cơ mông & lõi trước khi tập cho người ngồi văn phòng 8–10 tiếng","5 glute & core activation drills before training for people sitting 8–10 hours"]
+]);
+  const VN = /[àáảãạăằắẳẵặâầấẩẫậèéẻẽẹêềếểễệìíỉĩịòóỏõọôồốổỗộơờớởỡợùúủũụưừứửữựỳýỷỹỵđ]/i;
+  const exact = new Map(DICT.map(([a, b]) => [a.trim(), b.trim()]));
+  const NOSUB = new Set(["không","không có","Không có","Chọn","Hủy","Tất cả","Đã tua nhanh +7 ngày"]);
+  const subs = DICT.filter(([a]) => VN.test(a) && a.trim().length >= 2 && !NOSUB.has(a.trim())).map(([a, b]) => [a, b]).sort((x, y) => y[0].length - x[0].length);
+  const cache = new Map();
+  const comma = n => n.replace(/\./g, ",");
+  const PRE = [
+    [/(\d+) học viên mẫu • (\d+) cảnh báo Retention \(\+(\d+) ngày mô phỏng\)/g, "$1 sample clients • $2 Retention alerts (+$3 simulated days)"],
+    [/(\d+) học viên demo • Ưu tiên ghép theo số tháng kinh nghiệm/g, "$1 demo clients • Matching prioritised by months of experience"],
+    [/(\d+) học viên • Cảnh báo dựa trên mốc cập nhật hồ sơ\/check-in gần nhất/g, "$1 clients • Alerts based on the latest profile/check-in update"],
+  ];
+  const POST = [
+    [/Đã tua nhanh \+(\d+) ngày \(Tổng \+(\d+) ngày\)/g, "Fast-forwarded +$1 days (Total +$2 days)"],
+    [/Mô phỏng sau \+(\d+) ngày: tiến độ bám sát mục tiêu\./g, "Simulated after +$1 days: progress is on track."],
+    [/Chào ([^!]+)! Mình thấy đã (\d+) ngày bạn chưa cập nhật check-in\. Hôm nay bạn chỉ cần nhập nhanh cân nặng và mức năng lượng để mình điều chỉnh lịch tuần tới nhẹ nhàng hơn nhé!/g, "Hi $1! It's been $2 days since your last check-in. Today just quickly enter your weight and energy level so I can gently adjust next week's schedule!"],
+    [/Cân nặng hiện tại ([\d.]+) kg \(thay đổi ([+-]?[\d.]+) kg so với mốc đầu\)\. Mức năng lượng: (\S+)\./g, "Current weight $1 kg (change $2 kg vs. the starting point). Energy level: $3."],
+    [/(\d[\d.,]*)\s*triệu/g, "$1 million"],
+    [/(\d{1,3}(?:\.\d{3})+)\s?(đ|Đ|VNĐ|vnđ)/g, (m, n, u) => comma(n) + u],
+    [/\/\s*tháng/g, "/month"], [/\/\s*ngày/g, "/day"], [/\/\s*tuần/g, "/week"], [/(\d+)\s*buổi\/tuần/g, "$1 sessions/week"],
+    [/(\d+)\s*tháng tập/g, "$1 months training"],
+    [/(\d+)\s*tháng/g, (m, n) => n + (n === "1" ? " month" : " months")],
+    [/(\d+)\s*ngày/g, (m, n) => n + (n === "1" ? " day" : " days")],
+    [/(\d+)\s*tuần/g, (m, n) => n + (n === "1" ? " week" : " weeks")],
+    [/(\d+)\s*phút/g, "$1 min"], [/(\d+)\s*giờ/g, "$1 h"],
+    [/(\d+)\s*bài tập/g, "$1 exercises"], [/(\d+)\s*bài/g, "$1 exercises"],
+    [/(\d+)\s*bữa/g, "$1 meals"], [/(\d+)\s*học viên/g, "$1 clients"], [/(\d+)\s*món/g, "$1 items"], [/(\d+)\s*viên/g, "$1 capsules"],
+    [/(\d+)\s*lượt/g, "$1 uses"], [/(\d+)\s*quả/g, "$1"], [/(\d+)\s*lát/g, "$1 slices"],
+  ];
+  function tx(s) {
+    if (s == null) return s;
+    const t = s.trim(); if (!t) return s;
+    if (cache.has(t)) return s.replace(t, cache.get(t));
+    let out = exact.get(t);
+    if (out === undefined) {
+      if (!VN.test(t)) { cache.set(t, t); return s; }
+      out = t;
+      PRE.concat(POST.slice(0, 4)).forEach(([re, rep]) => { out = out.replace(re, rep); });
+      for (const [a, b] of subs) { if (out.includes(a)) out = out.split(a).join(b); }
+      POST.forEach(([re, rep]) => { out = out.replace(re, rep); });
+      out = out.replace(/\s{2,}/g, " ");
+    }
+    cache.set(t, out);
+    return s.replace(t, out);
+  }
+  const isEN = () => (typeof currentLang !== "undefined" ? currentLang : "vi") === "en";
+  const SKIP = new Set(["SCRIPT", "STYLE", "NOSCRIPT"]);
+  const ATTRS = ["placeholder", "title", "aria-label", "alt"];
+  window.__i18nMissing = new Set();
+
+  function doText(n) {
+    if (!n.parentElement || SKIP.has(n.parentElement.tagName)) return;
+    const v = n.nodeValue;
+    if (n.__i18nEn !== undefined && v === n.__i18nEn) return;           // already translated by us
+    if (!VN.test(v) && !exact.has(v.trim())) return;
+    const en = tx(v);
+    if (en !== v) { n.__i18nVi = v; n.__i18nEn = en; n.nodeValue = en; }
+    if (VN.test(en)) window.__i18nMissing.add(en.trim());
+  }
+  function doEl(el) {
+    ATTRS.forEach(a => {
+      const v = el.getAttribute && el.getAttribute(a); if (!v) return;
+      if (el.dataset && el.dataset["i18nEn" + a] === v) return;
+      if (VN.test(v) || exact.has(v.trim())) { const en = tx(v); if (en !== v) { el.dataset["i18nOrig" + a] = v; el.dataset["i18nEn" + a] = en; el.setAttribute(a, en); } }
+    });
+    if ((el.tagName === "INPUT" || el.tagName === "TEXTAREA") && el.type !== "password") {
+      const v = el.value;
+      if (v && v === el.defaultValue && el.__i18nViVal === undefined && (VN.test(v) || exact.has(v.trim()))) {
+        const en = tx(v); if (en !== v) { el.__i18nViVal = v; el.__i18nEnVal = en; el.value = en; }
+      }
+    }
+  }
+  function walk(root) {
+    if (!root) return;
+    if (root.nodeType === 3) return doText(root);
+    if (root.nodeType !== 1 || SKIP.has(root.tagName)) return;
+    doEl(root);
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT);
+    let n; while ((n = w.nextNode())) { if (n.nodeType === 3) doText(n); else if (!SKIP.has(n.tagName)) doEl(n); }
+  }
+  function restore(root) {
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT);
+    let n; while ((n = w.nextNode())) {
+      if (n.nodeType === 3) { if (n.__i18nVi !== undefined && n.nodeValue === n.__i18nEn) n.nodeValue = n.__i18nVi; n.__i18nVi = n.__i18nEn = undefined; }
+      else {
+        ATTRS.forEach(a => { const k = "i18nOrig" + a; if (n.dataset && n.dataset[k]) { if (n.getAttribute(a) === n.dataset["i18nEn" + a]) n.setAttribute(a, n.dataset[k]); delete n.dataset[k]; delete n.dataset["i18nEn" + a]; } });
+        if (n.__i18nViVal !== undefined) { if (n.value === n.__i18nEnVal) n.value = n.__i18nViVal; n.__i18nViVal = n.__i18nEnVal = undefined; }
+      }
+    }
+  }
+
+  const OBS = { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTRS };
+  let pending = new Set(), raf = 0, obs;
+  function flush() {
+    raf = 0; if (!isEN()) { pending.clear(); return; }
+    obs.disconnect();
+    pending.forEach(n => { if (n.isConnected) walk(n); }); pending.clear();
+    document.title = tx(document.title);
+    obs.observe(document.body, OBS);
+  }
+  obs = new MutationObserver(muts => {
+    if (!isEN()) return;
+    muts.forEach(m => {
+      if (m.type === "attributes") pending.add(m.target);
+      else if (m.type === "characterData") { if (m.target.__i18nEn !== m.target.nodeValue) pending.add(m.target); }
+      else m.addedNodes.forEach(n => pending.add(n));
+    });
+    if (pending.size && !raf) raf = requestAnimationFrame(flush);
+  });
+  function apply() {
+    obs.disconnect();
+    if (isEN()) walk(document.body); else restore(document.body);
+    obs.observe(document.body, OBS);
+  }
+
+  // hook language switch + dialogs
+  const _set = window.setLanguage;
+  if (typeof _set === "function") window.setLanguage = function () { const r = _set.apply(this, arguments); apply(); return r; };
+  ["alert", "confirm", "prompt"].forEach(k => { const o = window[k].bind(window); window[k] = (m, ...r) => o(isEN() ? tx(String(m)) : m, ...r); });
+  window.i18nTx = tx; window.i18nApply = apply;
+  apply();
+  window.addEventListener("load", () => setTimeout(apply, 200));
+})();
+
+</script>
 </body>
 </html>
